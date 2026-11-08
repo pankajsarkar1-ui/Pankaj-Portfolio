@@ -153,16 +153,19 @@ export default function OrderTrackingPage() {
           <div className="mt-[48px] flex min-w-0 flex-col gap-[80px] sm:mt-[80px] sm:gap-[136px]">
             {/* ── problem ───────────────────────────────────── */}
             <section id="problem" className="flex scroll-mt-[96px] flex-col gap-[28px] sm:gap-[40px]">
-              <div className="flex flex-col gap-[16px] sm:gap-[20px]">
-                <Heading>{c.problem.heading}</Heading>
+              {/* the heading sets the question up and it lands right under it;
+                  the context follows the payoff rather than splitting the two */}
+              <div className="flex flex-col gap-[20px] sm:gap-[28px]">
+                <div className="flex flex-col gap-[10px] sm:gap-[14px]">
+                  <Heading>{c.problem.heading}</Heading>
+                  <p className="font-display text-[40px] leading-[0.98] font-bold tracking-[-0.03em] text-accent text-balance sm:text-[72px]">
+                    {c.problem.question}
+                  </p>
+                </div>
                 <p className="max-w-[58ch] text-[16px] leading-[1.6] text-ink-body sm:text-[18px]">
                   {c.problem.lede}
                 </p>
               </div>
-
-              <p className="font-display text-[40px] leading-[0.98] font-bold tracking-[-0.03em] text-accent text-balance sm:text-[72px]">
-                {c.problem.question}
-              </p>
 
               <div className="flex flex-col gap-[48px] sm:gap-[64px]">
                 {/* the moment — what waiting on a parcel actually feels like, and

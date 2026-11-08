@@ -108,6 +108,7 @@ Route: `/work/order-tracking`. Page: `src/app/work/order-tracking/page.tsx`. Cop
 3. **Iteration section** → placeholder added before Anatomy. *Removed in the site cleanup (§5h); comes back only with the real story.*
 4. **Selectable map views** → `MapViews.tsx`. *Since the cleanup it is static: one real image (macro) with the three behaviours listed beside it, because Micro/Delay had no images of their own.*
 5. **Typography** → Anek headings / Satoshi body (see §4).
+6. **Problem opener** → "Where is my package?" now sits directly under "3M+ users a day. One question." (heading sets it up, question lands next); the lede paragraph moved below the question. Uncommitted.
 
 ---
 
