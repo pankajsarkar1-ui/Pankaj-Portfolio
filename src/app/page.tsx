@@ -1,5 +1,4 @@
 import { AiExperiments } from "@/components/sections/AiExperiments";
-import { BeyondWork } from "@/components/sections/BeyondWork";
 import { Contact } from "@/components/sections/Contact";
 import { Experience } from "@/components/sections/Experience";
 import { Intro } from "@/components/Intro";
@@ -37,9 +36,7 @@ export default function Home() {
       {/* Full-bleed: the wavy slab spans the viewport. */}
       <AiExperiments />
 
-      <Column>
-        <BeyondWork />
-      </Column>
+      {/* the life outside work lives on About; here the page closes on the career */}
       <Column>
         <Experience />
       </Column>

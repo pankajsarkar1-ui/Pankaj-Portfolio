@@ -72,6 +72,15 @@ export function Hero() {
             ))}
           </h1>
 
+          {/* Stays put while the headline above changes with the deck: the
+              work is the reason to keep scrolling, whichever card is up. */}
+          <p
+            style={{ animationDelay: `${afterRole - 60}ms` }}
+            className={`max-w-[440px] text-[15px] leading-[1.55] text-ink-body text-pretty sm:text-[17px] ${RISE}`}
+          >
+            {site.proof}
+          </p>
+
           <a
             href="#work"
             aria-label="Jump to selected works"
@@ -100,7 +109,7 @@ export function Hero() {
         <PhotoStack
           cards={heroCards}
           onActiveChange={setActive}
-          className="mx-auto w-full max-w-[340px] sm:max-w-[480px] lg:mx-0 lg:ml-auto lg:max-w-[640px] lg:flex-1"
+          className="mx-auto w-full max-w-[240px] sm:max-w-[480px] lg:mx-0 lg:ml-auto lg:max-w-[640px] lg:flex-1"
         />
       </div>
       </div>

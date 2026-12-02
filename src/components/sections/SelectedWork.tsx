@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { BannerCard } from "@/components/BannerCard";
 import { SectionLabel } from "@/components/SectionLabel";
 import { projects } from "@/content/projects";
+import { AppHighlights } from "./AppHighlights";
 
 function ScrollReveal({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -26,7 +27,9 @@ function ScrollReveal({ children }: { children: React.ReactNode }) {
         setVisible(true);
         observer.disconnect();
       },
-      { threshold: 0.15 },
+      // any sliver counts, so the first card peeking in under the hero on a
+      // phone is already drawn rather than a blank gap
+      { threshold: 0 },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -57,6 +60,10 @@ export function SelectedWork() {
             <BannerCard project={project} />
           </ScrollReveal>
         ))}
+      </div>
+
+      <div className="mt-[16px] sm:mt-[28px]">
+        <AppHighlights />
       </div>
     </section>
   );

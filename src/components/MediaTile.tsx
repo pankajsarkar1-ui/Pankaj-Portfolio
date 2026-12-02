@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { MediaCard } from "@/content/aiExperiments";
 
 const PLAY_ICON = "/assets/ai/play.svg";
@@ -21,13 +21,34 @@ export function MediaTile({
   onOpen?: () => void;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  /** The clip itself is fetched only once the tile nears the screen; until
+   *  then the poster stands in, so the homepage doesn't download every video
+   *  in the gallery on first load. */
+  const [near, setNear] = useState(false);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNear(true);
+        observer.disconnect();
+      },
+      { rootMargin: "300px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   // The `autoPlay` attribute starts playback; this only pauses clips that are
   // off screen so a row of them doesn't decode all at once, and resumes when
   // the tab comes back. Honours prefers-reduced-motion by staying on the poster.
+  // Runs once the clip has a source: an earlier pause() would clear the
+  // element's autoplay, so playback is started here rather than left to it.
   useEffect(() => {
     const el = videoRef.current;
-    if (!el) return;
+    if (!el || !near) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       el.pause();
       return;
@@ -53,7 +74,7 @@ export function MediaTile({
       observer.disconnect();
       document.removeEventListener("visibilitychange", sync);
     };
-  }, []);
+  }, [near]);
 
   const isMedia = variant === "media";
   // Both galleries shrink their tiles on small screens via a scale set on the
@@ -72,18 +93,18 @@ export function MediaTile({
         width: `calc(${card.width}px * ${k})`,
         flex: `0 0 calc(${card.width}px * ${k})`,
       }}
-      className={`group relative overflow-hidden bg-[#141414] transition-transform duration-300 ease-out will-change-transform hover:z-20 hover:scale-[1.05] motion-reduce:transition-none motion-reduce:hover:scale-100 ${shell}`}
+      className={`group relative overflow-hidden ${isMedia ? "bg-[#141414]" : "bg-[#e9e9e7]"} transition-transform duration-300 ease-out will-change-transform hover:z-20 hover:scale-[1.05] motion-reduce:transition-none motion-reduce:hover:scale-100 ${shell}`}
     >
       {card.video ? (
         <video
           ref={videoRef}
-          src={card.video}
+          src={near ? card.video : undefined}
           poster={card.poster}
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
+          preload={near ? "auto" : "none"}
           aria-label={card.caption}
           className="absolute inset-0 size-full object-cover"
         />

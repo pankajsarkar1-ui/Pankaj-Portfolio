@@ -66,6 +66,11 @@ export function Experience() {
                   {row.title}
                 </p>
                 <p className="text-[13px] text-ink-muted sm:text-[17.333px]">{row.org}</p>
+                {row.note ? (
+                  <p className="mt-[4px] text-[13px] leading-[1.5] text-ink-body sm:mt-[6px] sm:text-[15px]">
+                    {row.note}
+                  </p>
+                ) : null}
               </div>
             </li>
           ))}

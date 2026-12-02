@@ -10,6 +10,9 @@ export const site = {
   role: "Senior Product Designer at Delhivery",
   summary:
     "I lead mobile design for one of India's largest logistics platforms — from courier booking to order tracking.",
+  /** Under the hero headline: the proof, in one line. */
+  proof:
+    "Every screen of the Delhivery app passes through my desk, seen by 3M+ people a day.",
   summaryLines: [
     "I lead mobile design for one of India's largest logistics platforms",
   ],

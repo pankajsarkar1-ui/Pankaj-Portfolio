@@ -17,7 +17,7 @@ import { MARK_BOX, MARK_STRETCH, markPath } from "@/components/mark";
 /** Long enough to read as deliberate rather than a flicker. */
 const MIN_MS = 750;
 /** However slow the network, the page is never held longer than this. */
-const CAP_MS = 4000;
+const CAP_MS = 1200;
 /** Progress parks here until the page is actually ready, then completes. */
 const HOLD_AT = 0.9;
 /** Steepness of the fill's approach to the hold — higher surges harder. */
@@ -103,12 +103,22 @@ export function Intro() {
      */
     bail = window.setTimeout(finish, CAP_MS + 1200);
 
+    // The hero needs its fonts and its markup, not every image further down,
+    // so the curtain waits for DOMContentLoaded rather than the full load.
     const loaded =
-      document.readyState === "complete"
+      document.readyState !== "loading"
         ? Promise.resolve()
         : new Promise<void>((r) =>
-            window.addEventListener("load", () => r(), { once: true }),
+            document.addEventListener("DOMContentLoaded", () => r(), { once: true }),
           );
+
+    // Any click, tap or key lifts the curtain at once.
+    const skip = () => {
+      root.dataset.state = "leaving";
+      window.setTimeout(finish, 200);
+    };
+    window.addEventListener("pointerdown", skip, { once: true });
+    window.addEventListener("keydown", skip, { once: true });
     void Promise.race([
       Promise.all([document.fonts?.ready, loaded]),
       new Promise((r) => setTimeout(r, CAP_MS)),
@@ -167,6 +177,8 @@ export function Intro() {
     return () => {
       if (raf) cancelAnimationFrame(raf);
       if (bail) window.clearTimeout(bail);
+      window.removeEventListener("pointerdown", skip);
+      window.removeEventListener("keydown", skip);
     };
   }, [playing]);
 

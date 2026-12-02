@@ -143,7 +143,12 @@ export function LevelCardAnimation({
   const crownIdx = Math.min(3, levelStep);
   const level = crownIdx + 1;
   const remaining = Math.max(0, level * 5 - refers);
-  const { x: px, y: py } = p;
+  // The tilt and parallax answer the mouse over the desktop card only. On a
+  // phone a finger's pointermove would tilt it too (while scrolling past, or on
+  // a tap), so there the card stays flat and still and a tap opens the study.
+  const tilts = hovered && !contained;
+  const px = tilts ? p.x : 0;
+  const py = tilts ? p.y : 0;
   // Desktop follows the cursor; the mobile crop shows a static, pulsing hint
   // instead, since there is no pointer to trail and tap is the whole point.
   // The tip asks you to tap the card, so it only trails the cursor while the
@@ -182,7 +187,9 @@ export function LevelCardAnimation({
               position: "relative",
               width: STAGE.w,
               height: STAGE.h,
-              borderRadius: 34,
+              // In the phone crop the card's corners read at the same 16px as
+              // the other banners' artwork; the stage is scaled, so divide.
+              borderRadius: contained ? 16 / scale : 34,
               overflow: "hidden",
               transformStyle: "preserve-3d",
               transform: `perspective(900px) rotateY(${px * 5}deg) rotateX(${-py * 4}deg)`,
@@ -341,7 +348,10 @@ export function LevelCardAnimation({
                           objectFit: "contain",
                           display: "block",
                           filter: "drop-shadow(0 8px 26px rgba(255,190,40,.5))",
-                          animation: "rlSwap 130ms ease-out",
+                          // pops in only on a level-up; at Level 1 it is simply
+                          // there (the phone card freezes animations on their
+                          // first frame, which would leave it at 15%)
+                          animation: crownIdx > 0 ? "rlSwap 130ms ease-out" : undefined,
                         }}
                       />
                     </div>

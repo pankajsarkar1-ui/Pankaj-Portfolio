@@ -4,6 +4,8 @@ export type ExperienceRow = {
   org: string;
   /** School years: on the homepage list, left off the About timeline. */
   school?: boolean;
+  /** What the role produced, in a line (homepage list only). */
+  note?: string;
 };
 
 export type ExperienceTab = {
@@ -14,7 +16,7 @@ export type ExperienceTab = {
   rows: ExperienceRow[];
 };
 
-export const experience = {
+export const experience: { label: string; title: string; tabs: ExperienceTab[] } = {
   label: "EXPERIENCE",
   title: "The road so far",
   tabs: [
@@ -23,10 +25,10 @@ export const experience = {
       label: "Professional",
       periodWidth: 240,
       rows: [
-        { period: "2023 Nov — Now", title: "Sr. Product Designer", org: "Delhivery · Bengaluru" },
-        { period: "2020 Oct — 2021 July", title: "Product Designer", org: "Alternative Minds" },
-        { period: "2020 Mar — 2020 Sep", title: "UI & Visual Designer", org: "Maxmobility" },
-        { period: "2018 Oct — 2020 Feb", title: "Junior Designer", org: "Vawsum" },
+        { period: "2023 Nov — Now", title: "Sr. Product Designer", org: "Delhivery · Bengaluru", note: "Order Tracking, Delhivery Local, Cross Border, PTL, courier booking, Refer & Earn, Coins" },
+        { period: "2020 Oct — 2021 July", title: "Product Designer", org: "Alternative Minds", note: "Yore, a fintech app, and the company website from concept to launch" },
+        { period: "2020 Mar — 2020 Sep", title: "UI & Visual Designer", org: "Maxmobility", note: "Brand book and app screens for Go-Commerce" },
+        { period: "2018 Oct — 2020 Feb", title: "Junior Designer", org: "Vawsum", note: "A school app revamp: exams, attendance and inventory" },
       ],
     },
     {
@@ -40,5 +42,5 @@ export const experience = {
         { period: "2005 — 2010", title: "Secondary", org: "Belakoba High School, WB", school: true },
       ],
     },
-  ] satisfies ExperienceTab[],
+  ],
 };

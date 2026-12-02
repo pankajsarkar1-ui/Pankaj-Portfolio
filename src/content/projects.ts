@@ -65,9 +65,8 @@ export const projects: Project[] = [
   {
     id: "order-tracking",
     title: "Live Order\nTracking",
-    subtitle:
-      "Track all your shipments from e-commerce sites and couriers in one place",
-    readLabel: "4 min read →",
+    subtitle: "Redesigned tracking for 3M+ daily users. Won Delhivery's Bar Raiser award.",
+    readLabel: "Read case study · 4 min →",
     href: "/work/order-tracking",
     design: { w: 1000, h: 437 },
     theme: {
@@ -94,8 +93,8 @@ export const projects: Project[] = [
   {
     id: "delhivery-coins",
     title: "Delhivery\nCoins",
-    subtitle: "Score some shiny coins with every order you deliver",
-    readLabel: "3 min read →",
+    subtitle: "A loyalty programme built so coins get redeemed, not just earned.",
+    readLabel: "Read case study · 3 min →",
     href: "/work/delhivery-coins",
     design: { w: 1000, h: 438 },
     theme: {
@@ -117,8 +116,8 @@ export const projects: Project[] = [
   {
     id: "refer-and-earn",
     title: "Refer & Earn",
-    subtitle: "Tell your friends and family about us and start making some cash!",
-    readLabel: "4 min read →",
+    subtitle: "Gamified referrals that bring in 6,000+ new users every month.",
+    readLabel: "Read case study · 4 min →",
     href: "/work/refer-and-earn",
     design: { w: 1000, h: 438 },
     theme: {
@@ -134,5 +133,47 @@ export const projects: Project[] = [
       box: { x: 560, y: 70, w: 340, h: 314 },
       hides: [],
     },
+  },
+];
+
+/**
+ * The rest of the app, under the three banners: three pieces of work without
+ * a case study yet, each led by its result. Figures are Pankaj's own.
+ */
+export type AppHighlight = {
+  id: string;
+  stat: string;
+  statLabel: string;
+  title: string;
+  body: string;
+  /** The tile's colour: its number, a faint wash behind it, and its tag. */
+  tone: string;
+};
+
+export const appHighlights: AppHighlight[] = [
+  {
+    id: "delhivery-local",
+    stat: "₹60 Cr",
+    statLabel: "ARR today",
+    title: "Delhivery Local",
+    tone: "#4354EE",
+    body: "Intracity courier, designed from zero through field research, then multi-stop deliveries.",
+  },
+  {
+    id: "courier-booking",
+    stat: "50%",
+    statLabel: "adoption",
+    title: "Courier booking",
+    tone: "#0B8A5F",
+    body: "The courier booking experience, revamped end to end.",
+  },
+  {
+    id: "cross-border",
+    // no figures yet; the stat says what it was instead
+    stat: "0 → 1",
+    statLabel: "international booking",
+    title: "Cross Border",
+    tone: "#7220BF",
+    body: "The entire international courier booking journey, designed for the app.",
   },
 ];
