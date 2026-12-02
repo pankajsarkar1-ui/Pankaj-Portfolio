@@ -2,7 +2,26 @@
 
 > **Purpose:** A living record of this working session so the work can be continued
 > from any account/machine. Claude maintains and updates this file automatically;
-> share it to resume elsewhere. **Last updated:** 2026-10-02.
+> share it to resume elsewhere. **Last updated:** 2026-12-03.
+
+---
+
+## 0. START HERE (state as of 2026-12-03)
+
+**To resume on another account:** open the project folder in Claude Code and say
+*"Read CONVERSATION_LOG.md and continue from where we left off."* Read §0, §1, §2, §6 first.
+
+- **Live site:** https://www.sarkarpankaj.com (custom domain on Vercel, apex → www). Vercel auto-deploys `main`.
+- **Last pushed commits:** `cb662ce` (landing-page review round, details in §5 "Landing-page review fixes") and the Work page hero visual commit on top of it. Everything is pushed; only `public/assets/delhivery-logo.png` is left untracked on purpose.
+- **Open questions for the user:**
+  1. Courier booking tile: "50%" vs "+50%" (rate or increase?). CV says 60% — update the CV.
+  2. Refer & Earn: card says 6,000+ new users/month (matches case study); CV says 11,000+ active in 3 months.
+  3. Cross Border tile shows "0 → 1" until real data arrives.
+  4. Testimonial: needs a real quote (name + role) — never invent one.
+  5. Add the NBT internship (World Book Fair 2023) to "The road so far"?
+  6. Turn on Analytics in Vercel → project → Analytics after the push.
+  7. Hackathon place: About photo says "2nd Prize", CV says 3rd. Stamp caption "Enna Ernaux" vs CV's NDWBF 50th stamp.
+- **Local builds:** `next build` (Turbopack) fails locally on Google Fonts at HEAD too — not caused by recent work; Vercel builds fine. Use `npx next build --webpack` to verify locally.
 
 ---
 
@@ -30,7 +49,7 @@ Typical loop: user gives a UI request → Claude edits source → verifies on lo
 
 ---
 
-## 3. Commit state (as of last update)
+## 3. Commit state (historical — see §0 for the current state)
 
 Branch `main`, pushed to `origin/main` (+ this log). The session's work is
 **committed and pushed** — a fresh clone now has all of it. Commits added this
@@ -101,6 +120,26 @@ Route: `/work/order-tracking`. Page: `src/app/work/order-tracking/page.tsx`. Cop
 **Section rail order** (`SECTIONS` in page.tsx): Problem · Goals · Research · The turn · Anatomy · The flow · Edge cases · Impact. (The Iteration placeholder was removed in the site cleanup; add it back with real content.)
 
 **Case components** (`src/components/case/`): `PlatformShots`, `EtaDrift`, `StoryTrack`, `JourneyRail`, `TicketBars`, `CaseIcons`, `AnnotatedCard`, and the new **`MapViews`**.
+
+### Landing-page review fixes (committed `cb662ce`)
+- **Hero proof line** under the rotating headline (`site.proof` in `site.ts`): "Every screen of the Delhivery app passes through my desk, seen by 3M+ people a day." (user's pick; ₹60 Cr deliberately left out of the hero). Stays fixed while the deck swaps headlines.
+- **Project card subtitles** now state role + outcome (`projects.ts`): Bar Raiser + 3M+; coins "redeemed, not just earned"; Refer & Earn 6,000+/month (matches its case study; CV says 11,000+ active in 3 months — user to reconcile).
+- **Share preview:** `src/app/opengraph-image.tsx` (1200×630, built at build time with Anek/Satoshi from `src/app/_og/`, portrait from `public/assets/hero/portrait.png`); `metadataBase` + openGraph/twitter in `layout.tsx`. Applies to every route.
+- **Videos load on approach:** `MediaTile` sets the video `src` only within 300px of the viewport (`preload="none"` before); play/pause effect keyed on `near` because an earlier `pause()` clears autoplay.
+- **Homepage order:** Experience now before Beyond Work.
+- **Beyond Work tiles** placeholder is light grey (`#e9e9e7`); AI tiles keep `#141414` on the dark slab.
+- Kept by choice: "Will update soon" Utility tab.
+- **Round 2 (user: "make the changes"):**
+  - `AppHighlights.tsx` ("More from the app", under the banners; data `appHighlights` in `projects.ts`): ₹60 Cr Local, 50% adoption courier booking (user's figure; CV says 60%), Cross Border 0→1 international booking (no data yet; replaced Onboarding), each "Case study coming", "All work →" to /work. Phones: lead tile full row, other two paired; 3 across from sm. Each tile has a `tone` (Local #4354EE, booking #0B8A5F, cross border #7220BF): coloured stat, faint tinted wash + border, tinted tag. (Not the case-study footer `components/MoreWork.tsx`.)
+  - Banner pills: "Read case study · N min →".
+  - Phones: hero deck max-w 240px; `ScrollReveal` threshold 0 so the first card peeks in at the fold.
+  - Experience rows carry a `note` (what the role produced), homepage list only; `experience` typed as `ExperienceTab[]`.
+  - Beyond Work removed from the homepage (still on About and /work; `sections/BeyondWork.tsx` now unused, kept).
+  - Intro: waits for DOMContentLoaded + fonts (not full load), cap 1200ms, any pointerdown/keydown skips; gate failsafe 3s.
+  - `@vercel/analytics` added (`<Analytics />` in layout). Needs enabling in Vercel → project → Analytics.
+  - Skipped: a testimonial — needs a real quote from the user.
+- **Work page hero visual (committed):** `src/components/WorkHeroArt.tsx`, beside the headline from md (stacked under it on phones). It shows the headline's three words as a pile of real pieces: *shipped* = Order Tracking screen in a `Phone` with a blue glow, *sketched* = the colourful `beyond/artist/quick-sketch.jpg` as a photo print with pink tape, *played with* = the looping `ai` coins animation (`coins-animation.mp4`) in a yellow frame with blue tape. Colour round (user: "looks so black and white"): each word has its own colour in `VERB_INK` (blue #4354EE, pink #E5407A, orange #E27400). The handwritten (Caveat) labels use those colours on their own top layer (sized in `cqw`), and `MarkedHeadline` puts a matching highlighter mark behind each word in the h1. A soft pink/blue/yellow wash and a few marker doodles sit behind the pile. Hovering fans the pile out. Each piece is a button that switches to Product / Visual / Experiments and scrolls to the tabs (`#work-views`). Checked at 1440 and 375.
+- **Refer & Earn level card (`LevelCardAnimation.tsx`):** tilt/parallax only while the desktop card is hovered (phones: flat and still, tap opens the case study; desktop at rest no longer tilts with the cursor elsewhere). Phone crop corners = 16px (`16 / scale`) to match the other banners. Crown's `rlSwap` runs only on level-up — the phone card's paused animations had frozen it at 15% opacity.
 
 ### Recent work this session
 1. **Favicon** → theme-aware SVG from the logo mark (`src/app/icon.svg`); deleted `favicon.ico`.
@@ -550,7 +589,7 @@ section `3269:96992–96998`).
 - **Mono labels elsewhere:** the IBM Plex Mono face still appears on small data labels (ETA-drift axis, platform labels, Before/After, some chips). User changed the rail only; open whether to convert these to Satoshi too.
 - **Rail font exception:** see §4 note.
 - **`public/assets/delhivery-logo.png`:** untracked, unreferenced — decision still open (keep/remove).
-- **Commit:** session work is committed and pushed (`origin/main` at `6be4fb1`); nothing pending to push except later edits to this log.
+- **Commit:** see §0 — everything is pushed.
 
 ---
 

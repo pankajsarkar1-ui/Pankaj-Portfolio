@@ -7,6 +7,7 @@ import { BannerCard } from "@/components/BannerCard";
 import { Lightbox } from "@/components/Lightbox";
 import { Nav } from "@/components/Nav";
 import { TabChips } from "@/components/TabChips";
+import { MarkedHeadline, WorkHeroArt } from "@/components/WorkHeroArt";
 import { Phone } from "@/components/case/Phone";
 import type { MediaTab } from "@/content/aiExperiments";
 import { projects } from "@/content/projects";
@@ -60,18 +61,27 @@ export function WorkExplorer() {
       <section id="top" className="flex flex-col">
         <Nav />
         {/* sized like the homepage hero's headline, so the pages read as one set */}
-        <div className="flex flex-col gap-[14px] rounded-b-[var(--radius-card)] rounded-t-[calc(var(--radius-card)*var(--dock,0))] border border-shell-border border-t-[color-mix(in_srgb,var(--color-shell-border)_calc(var(--dock,0)*100%),transparent)] bg-white px-[16px] py-[37px] sm:flex-row sm:items-end sm:justify-between sm:gap-[40px] sm:px-[32px] sm:py-[48px] lg:px-[6.4%]">
-          <h1 className="font-display max-w-[22ch] text-[28px] leading-[36px] font-bold tracking-[-1px] text-balance text-ink sm:text-[48px] sm:leading-[1.12] sm:tracking-[-0.0426em]">
-            {work.headline}
-          </h1>
-          <p className="max-w-[40ch] text-[15px] leading-[1.55] text-ink-body sm:pb-[6px] sm:text-[17px]">
-            {work.intro}
-          </p>
+        <div className="flex flex-col gap-[40px] rounded-b-[var(--radius-card)] rounded-t-[calc(var(--radius-card)*var(--dock,0))] border border-shell-border border-t-[color-mix(in_srgb,var(--color-shell-border)_calc(var(--dock,0)*100%),transparent)] bg-white px-[16px] pt-[37px] pb-[56px] sm:px-[32px] sm:py-[48px] md:flex-row md:items-center md:justify-between md:gap-[48px] lg:px-[6.4%]">
+          <div className="flex flex-col gap-[14px] sm:gap-[20px]">
+            <h1 className="font-display max-w-[22ch] text-[28px] leading-[36px] font-bold tracking-[-1px] text-balance text-ink sm:text-[48px] sm:leading-[1.12] sm:tracking-[-0.0426em]">
+              <MarkedHeadline text={work.headline} />
+            </h1>
+            <p className="max-w-[40ch] text-[15px] leading-[1.55] text-ink-body sm:text-[17px]">{work.intro}</p>
+          </div>
+          {/* the headline's three verbs, as a pile of real pieces */}
+          <div className="md:w-[42%] md:max-w-[440px] md:shrink-0 md:pb-[28px]">
+            <WorkHeroArt
+              onPick={(id) => {
+                goTo(id);
+                document.getElementById("work-views")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
+            />
+          </div>
         </div>
       </section>
 
       {/* the four views, under the hero rather than inside it */}
-      <div className="flex flex-wrap items-center justify-between gap-x-[16px] gap-y-[10px]">
+      <div id="work-views" className="flex scroll-mt-[96px] flex-wrap items-center justify-between gap-x-[16px] gap-y-[10px]">
         <TabChips tabs={work.tabs} activeId={tab} onChange={goTo} scroll ariaLabel="Kind of work" />
         <span className="text-[13px] text-ink-muted sm:text-[14px]">
           {COUNTS[tab]} {tab === "selected" ? "case studies" : "pieces"}
