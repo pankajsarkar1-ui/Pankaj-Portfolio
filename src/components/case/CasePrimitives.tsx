@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Fragment } from "react";
 import { BackLink } from "@/components/BackLink";
 import { Logo } from "@/components/Logo";
 import { site } from "@/content/site";
@@ -113,5 +114,49 @@ export function CaseHeroNav() {
         <span className="sr-only">{site.name} — home</span>
       </Link>
     </nav>
+  );
+}
+
+/**
+ * The case study's facts (role, scale, platforms, duration) as a ruled
+ * strip: four columns on desktop, two by two on phones. On landing its rules
+ * draw in (top and bottom sweep across, the dividers drop) and each fact
+ * settles; see .intro-x / .intro-y / .intro-rise in globals.css.
+ */
+export function FactStrip({ meta }: { meta: readonly { label: string; value: string }[] }) {
+  return (
+    <dl className="relative grid grid-cols-2 sm:grid-cols-4">
+      <span aria-hidden style={{ "--d": "420ms" } as React.CSSProperties} className="intro-x absolute inset-x-0 top-0 h-px bg-shell-border" />
+      <span aria-hidden style={{ "--d": "560ms" } as React.CSSProperties} className="intro-x absolute inset-x-0 bottom-0 h-px bg-shell-border" />
+      {meta.map((m, i) => (
+        <div
+          key={m.label}
+          style={{ "--d": `${760 + i * 90}ms` } as React.CSSProperties}
+          className={`relative flex flex-col gap-[6px] py-[18px] sm:py-[22px] ${i % 2 === 1 ? "pl-[16px]" : ""} ${i > 0 ? "sm:pl-[24px]" : ""}`}
+        >
+          <span
+            aria-hidden
+            className={`intro-y absolute inset-y-0 left-0 w-px bg-shell-border ${i % 2 === 1 ? "" : "max-sm:hidden"} ${i === 0 ? "sm:hidden" : ""}`}
+          />
+          {i > 1 ? <span aria-hidden className="intro-x absolute inset-x-0 top-0 h-px bg-shell-border sm:hidden" /> : null}
+          <dt className="intro-rise text-[12px] text-ink-body sm:text-[13px]">{m.label}</dt>
+          <dd className="intro-rise font-display text-[16px] leading-[1.25] font-bold text-ink sm:text-[18px]">
+            {/* the display face sets " · " tight, so the dots get their own room */}
+            {m.value.split(" · ").map((part, j) => (
+              <Fragment key={part}>
+                {/* <wbr> lets a long list wrap at a dot on narrow phones */}
+                {j > 0 ? (
+                  <>
+                    <span className="mx-[0.28em] text-ink-muted">·</span>
+                    <wbr />
+                  </>
+                ) : null}
+                {part}
+              </Fragment>
+            ))}
+          </dd>
+        </div>
+      ))}
+    </dl>
   );
 }

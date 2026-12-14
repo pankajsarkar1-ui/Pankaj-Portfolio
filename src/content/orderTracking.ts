@@ -24,14 +24,14 @@ export const orderTracking = {
     question: "Where is my package?",
     moment: {
       line: "A festive gift, 50 km from home, sitting still for days.",
-      lead: "All the page could say:",
+      lead: "Tracking page · Day 1",
       status: "In transit",
-      detail: "Last scanned at the hub · 3 days ago",
+      detail: "Last scanned in Mumbai · Monday",
     },
     thread: {
       title: "Every silence becomes a ticket",
       tally: "Five messages. Zero answers.",
-      body: "Each stock reply bought another follow-up. Support had nothing better to send — no readable view of what came next, only the last scan.",
+      body: "“In transit” was all the tracking page could say, so the customer asked. Each stock reply bought another follow-up. Support had nothing better to send — no readable view of what came next, only the last scan.",
       caption: "Paraphrased from real escalations.",
       messages: [
         { from: "customer", day: "Day 1", text: "Where is my package? It's been in transit since Monday." },

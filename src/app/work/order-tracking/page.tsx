@@ -1,12 +1,11 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import { Fragment } from "react";
 import Image from "next/image";
 import { AnnotatedCard } from "@/components/AnnotatedCard";
 import { CaseNav, type CaseSection } from "@/components/CaseNav";
 import { MoreWork } from "@/components/MoreWork";
 import { Icon, type IconName } from "@/components/case/CaseIcons";
-import { Band, CaseHeroNav, Heading, Shell } from "@/components/case/CasePrimitives";
+import { Band, CaseHeroNav, FactStrip, Heading, Shell } from "@/components/case/CasePrimitives";
 import { EscalationThread } from "@/components/case/EscalationThread";
 import { EtaDrift } from "@/components/case/EtaDrift";
 import { TicketShapes, TrustShapes } from "@/components/case/GoalShapes";
@@ -110,41 +109,7 @@ export default function OrderTrackingPage() {
             </div>
 
             {/* the facts, as a ruled strip with the values set large */}
-            {/* its rules are drawn on landing: top and bottom sweep across, then
-                the dividers drop in, then each fact settles */}
-            <dl className="relative grid grid-cols-2 sm:grid-cols-4">
-              <span aria-hidden style={{ "--d": "420ms" } as CSSProperties} className="intro-x absolute inset-x-0 top-0 h-px bg-shell-border" />
-              <span aria-hidden style={{ "--d": "560ms" } as CSSProperties} className="intro-x absolute inset-x-0 bottom-0 h-px bg-shell-border" />
-              {c.meta.map((m, i) => (
-                <div
-                  key={m.label}
-                  style={{ "--d": `${760 + i * 90}ms` } as CSSProperties}
-                  className={`relative flex flex-col gap-[6px] py-[18px] sm:py-[22px] ${i % 2 === 1 ? "pl-[16px]" : ""} ${i > 0 ? "sm:pl-[24px]" : ""}`}
-                >
-                  <span
-                    aria-hidden
-                    className={`intro-y absolute inset-y-0 left-0 w-px bg-shell-border ${i % 2 === 1 ? "" : "max-sm:hidden"} ${i === 0 ? "sm:hidden" : ""}`}
-                  />
-                  {i > 1 ? <span aria-hidden className="intro-x absolute inset-x-0 top-0 h-px bg-shell-border sm:hidden" /> : null}
-                  <dt className="intro-rise text-[12px] text-ink-body sm:text-[13px]">{m.label}</dt>
-                  <dd className="intro-rise font-display text-[16px] leading-[1.25] font-bold text-ink sm:text-[18px]">
-                    {/* the display face sets " · " tight, so the dots get their own room */}
-                    {m.value.split(" · ").map((part, j) => (
-                      <Fragment key={part}>
-                        {/* <wbr> lets a long list wrap at a dot on narrow phones */}
-                        {j > 0 ? (
-                          <>
-                            <span className="mx-[0.28em] text-ink-muted">·</span>
-                            <wbr />
-                          </>
-                        ) : null}
-                        {part}
-                      </Fragment>
-                    ))}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <FactStrip meta={c.meta} />
           </div>
 
           {/* the five states a parcel moves through, as one journey */}
@@ -177,28 +142,8 @@ export default function OrderTrackingPage() {
               </div>
 
               <div className="flex flex-col gap-[48px] sm:gap-[64px]">
-                {/* the moment — what waiting on a parcel actually feels like, and
-                    all the old page had to say about it */}
-                <div className="grid gap-[22px] lg:grid-cols-2 lg:items-center lg:gap-[56px]">
-                  <h3 className="font-display max-w-[16ch] text-[22px] leading-[1.15] font-bold tracking-[-0.02em] text-ink sm:text-[28px]">
-                    {c.problem.moment.line}
-                  </h3>
-                  <div className="flex flex-col gap-[10px]">
-                    <span className="text-[15px] text-ink-body">{c.problem.moment.lead}</span>
-                    {/* the status as the old page showed it */}
-                    <div className="flex w-fit items-center gap-[14px] rounded-[16px] border border-shell-border bg-white py-[14px] pr-[22px] pl-[16px] shadow-[0_14px_30px_-18px_rgba(0,0,0,0.3)]">
-                      <span className="grid size-[40px] shrink-0 place-items-center rounded-full bg-beyond-surface text-ink-body">
-                        <Icon name="delay" className="size-[20px]" />
-                      </span>
-                      <div className="flex flex-col gap-[2px]">
-                        <p className="text-[16px] font-semibold text-ink">{c.problem.moment.status}</p>
-                        <p className="text-[13px] text-ink-body">{c.problem.moment.detail}</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <EscalationThread {...c.problem.thread} />
+                {/* the moment and the thread it set off, as one scenario */}
+                <EscalationThread moment={c.problem.moment} {...c.problem.thread} />
                 <PlatformShots
                   title={c.problem.platforms.title}
                   caption={c.problem.platforms.caption}

@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { CaseNav, type CaseSection } from "@/components/CaseNav";
 import { MoreWork } from "@/components/MoreWork";
-import { Band, BAND_STRIP, CaseHeroNav, Heading, Intro, Lede, STRIP, Shell } from "@/components/case/CasePrimitives";
+import { Band, BAND_STRIP, CaseHeroNav, FactStrip, Heading, Intro, Lede, STRIP, Shell } from "@/components/case/CasePrimitives";
+import { CaseBanner } from "@/components/case/CaseBanner";
 import { CostBars } from "@/components/case/CostBars";
 import { Phone } from "@/components/case/Phone";
 import { referAndEarn as c } from "@/content/referAndEarn";
@@ -83,63 +84,24 @@ export default function ReferAndEarnPage() {
         <div className="mt-[16px] flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-shell-border bg-white sm:mt-[28px]">
           <CaseHeroNav />
 
-          <div className="flex flex-col gap-[18px] px-[16px] pt-[36px] sm:gap-[24px] sm:px-[48px] sm:pt-[64px]">
+          <div className="flex flex-col gap-[40px] px-[16px] pt-[32px] sm:gap-[64px] sm:px-[48px] sm:pt-[56px]">
+            <div className="flex flex-col gap-[18px] sm:gap-[24px]">
             <h1 style={{ "--d": "260ms" } as CSSProperties} className="intro-rise font-display max-w-[14ch] text-[40px] leading-[0.98] font-bold tracking-[-0.03em] text-ink sm:text-[72px]">
               {c.title}
             </h1>
             <p style={{ "--d": "380ms" } as CSSProperties} className="intro-rise max-w-[52ch] text-[15px] leading-[1.6] text-ink-body sm:text-[18px]">{c.subtitle}</p>
 
-            {/* the rule draws in on landing, then each fact settles */}
-            <dl className="relative mt-[8px] grid grid-cols-2 gap-x-[20px] gap-y-[18px] pt-[24px] sm:grid-cols-4 sm:gap-x-[28px]">
-              <span aria-hidden style={{ "--d": "460ms" } as CSSProperties} className="intro-x absolute inset-x-0 top-0 h-px bg-shell-border" />
-              {c.meta.map((m, i) => (
-                <div key={m.label} style={{ "--d": `${640 + i * 90}ms` } as CSSProperties} className="intro-rise flex flex-col gap-[4px]">
-                  <dt className="text-[12px] text-ink-body sm:text-[13px]">{m.label}</dt>
-                  <dd className="text-[15px] font-semibold text-ink sm:text-[16px]">{m.value}</dd>
-                </div>
-              ))}
-            </dl>
+            </div>
+
+            <FactStrip meta={c.meta} />
           </div>
 
-          {/* the project's own purple, three screens and two crowns */}
-          <div style={{ "--d": "860ms" } as CSSProperties} className={`intro-rise relative mt-[32px] h-[300px] overflow-hidden sm:mt-[48px] sm:h-[540px] ${PURPLE}`}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- decorative, sized in % */}
-            <img src="/assets/work/grid.svg" alt="" aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 w-full select-none" />
-            <div className="absolute inset-x-0 top-[36px] flex items-start justify-center gap-[14px] sm:top-[56px] sm:gap-[36px]">
-              {c.hero.map((s, i) => {
-                const centre = i === 1;
-                return (
-                  <div
-                    key={s.src}
-                    style={{ transform: `rotate(${(i - 1) * 7}deg) translateY(${centre ? 0 : 28}px)` }}
-                    className={`shrink-0 ${centre ? "w-[142px] sm:w-[260px]" : "w-[120px] sm:w-[220px]"}`}
-                  >
-                    <Phone
-                      src={s.src}
-                      alt={s.alt}
-                      priority={centre}
-                      sizes={centre ? "(max-width: 640px) 142px, 260px" : "(max-width: 640px) 120px, 220px"}
-                    />
-                  </div>
-                );
-              })}
-            </div>
-            {/* the first crown and the last, either side of the fan */}
-            <Image
-              src={c.crowns[0].src}
-              alt=""
-              width={c.crowns[0].w}
-              height={c.crowns[0].h}
-              sizes="(max-width: 640px) 72px, 150px"
-              className="absolute bottom-[18px] left-[calc(50%-210px)] w-[72px] -rotate-12 drop-shadow-[0_16px_24px_rgba(0,0,0,0.35)] sm:bottom-[40px] sm:left-[calc(50%-400px)] sm:w-[150px]"
-            />
-            <Image
-              src={c.crowns[3].src}
-              alt=""
-              width={c.crowns[3].w}
-              height={c.crowns[3].h}
-              sizes="(max-width: 640px) 72px, 140px"
-              className="absolute right-[calc(50%-210px)] bottom-[24px] w-[72px] rotate-12 drop-shadow-[0_16px_24px_rgba(0,0,0,0.35)] sm:right-[calc(50%-400px)] sm:bottom-[48px] sm:w-[140px]"
+          {/* the project's banner: the referral home and milestone journey, and a truck full of crowns */}
+          <div style={{ "--d": "860ms" } as CSSProperties} className="intro-rise">
+            <CaseBanner
+              desktop="/assets/work/refer/banner-desktop.webp"
+              mobile="/assets/work/refer/banner-mobile-v2.webp"
+              alt="Two Refer and Earn screens: earn ₹100 for each referral with a share code, and the Level 4 milestone journey, beside a truck loaded with crowns on its route"
             />
           </div>
         </div>
