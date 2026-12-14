@@ -49,7 +49,7 @@ export function StoryTrack({
 
             <div className="flex min-w-0 flex-col gap-[6px] pt-[2px] lg:pt-0">
               <h3
-                className={`font-display text-[18px] leading-[1.2] font-bold sm:text-[22px] ${
+                className={`font-display text-[17px] leading-[1.2] font-bold sm:text-[20px] ${
                   b.tone === "twist"
                     ? "text-accent"
                     : b.tone === "rejected"

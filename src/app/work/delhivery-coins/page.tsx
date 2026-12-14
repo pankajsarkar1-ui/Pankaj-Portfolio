@@ -58,14 +58,16 @@ export default function DelhiveryCoinsPage() {
           <CaseHeroNav />
 
           <div className="flex flex-col gap-[18px] px-[16px] pt-[36px] sm:gap-[24px] sm:px-[48px] sm:pt-[64px]">
-            <h1 className="font-display max-w-[14ch] text-[40px] leading-[0.98] font-bold tracking-[-0.03em] text-ink sm:text-[72px]">
+            <h1 style={{ "--d": "260ms" } as CSSProperties} className="intro-rise font-display max-w-[14ch] text-[40px] leading-[0.98] font-bold tracking-[-0.03em] text-ink sm:text-[72px]">
               {c.title}
             </h1>
-            <p className="max-w-[52ch] text-[15px] leading-[1.6] text-ink-body sm:text-[18px]">{c.subtitle}</p>
+            <p style={{ "--d": "380ms" } as CSSProperties} className="intro-rise max-w-[52ch] text-[15px] leading-[1.6] text-ink-body sm:text-[18px]">{c.subtitle}</p>
 
-            <dl className="mt-[8px] grid grid-cols-2 gap-x-[20px] gap-y-[18px] border-t border-shell-border pt-[24px] sm:grid-cols-4 sm:gap-x-[28px]">
-              {c.meta.map((m) => (
-                <div key={m.label} className="flex flex-col gap-[4px]">
+            {/* the rule draws in on landing, then each fact settles */}
+            <dl className="relative mt-[8px] grid grid-cols-2 gap-x-[20px] gap-y-[18px] pt-[24px] sm:grid-cols-4 sm:gap-x-[28px]">
+              <span aria-hidden style={{ "--d": "460ms" } as CSSProperties} className="intro-x absolute inset-x-0 top-0 h-px bg-shell-border" />
+              {c.meta.map((m, i) => (
+                <div key={m.label} style={{ "--d": `${640 + i * 90}ms` } as CSSProperties} className="intro-rise flex flex-col gap-[4px]">
                   <dt className="text-[12px] text-ink-body sm:text-[13px]">{m.label}</dt>
                   <dd className="text-[15px] font-semibold text-ink sm:text-[16px]">{m.value}</dd>
                 </div>
@@ -74,7 +76,7 @@ export default function DelhiveryCoinsPage() {
           </div>
 
           {/* the project's own coral, three screens fanned out of it */}
-          <div className={`relative mt-[32px] h-[300px] overflow-hidden sm:mt-[48px] sm:h-[540px] ${CORAL}`}>
+          <div style={{ "--d": "860ms" } as CSSProperties} className={`intro-rise relative mt-[32px] h-[300px] overflow-hidden sm:mt-[48px] sm:h-[540px] ${CORAL}`}>
             {/* eslint-disable-next-line @next/next/no-img-element -- decorative, sized in % */}
             <img
               src="/assets/work/grid.svg"

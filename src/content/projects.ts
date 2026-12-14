@@ -64,7 +64,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "order-tracking",
-    title: "Live Order\nTracking",
+    title: "Order Tracking\nSystem",
     subtitle: "Redesigned tracking for 3M+ daily users. Won Delhivery's Bar Raiser award.",
     readLabel: "Read case study · 4 min →",
     href: "/work/order-tracking",

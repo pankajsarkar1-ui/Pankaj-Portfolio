@@ -74,8 +74,8 @@ export function BannerCard({ project }: { project: Project }) {
     "--pad-t": cq(74, w),
     "--pad-l": cq(70, w),
     "--pad-b": cq(93, w),
-    "--title-size": `clamp(22px, ${cq(64, w)}, 64px)`,
-    "--body-size": `clamp(10px, ${cq(14, w)}, 15px)`,
+    "--title-size": `clamp(18px, ${cq(51.2, w)}, 51.2px)`, // 20% under the original 64
+    "--body-size": `clamp(12px, calc(${cq(14, w)} + 2px), 17px)`, // +2px on the original
     "--body-width": cq(340, w),
     // Behind the portrait artwork only; the banner itself keeps theme.bg.
     "--art-bg": theme.bgMobile ?? "transparent",
@@ -209,14 +209,12 @@ export function BannerCard({ project }: { project: Project }) {
           the two never collide as the card scales down. */}
       <div className="relative flex flex-col px-[25px] pt-[52px] pb-[37px] sm:absolute sm:inset-y-0 sm:left-0 sm:w-[54%] sm:justify-between sm:px-0 sm:pt-[var(--pad-t)] sm:pb-[var(--pad-b)] sm:pl-[var(--pad-l)]">
         <div className="flex flex-col gap-[4px] sm:gap-[14px]">
-          <h3
-            style={{ color: theme.title }}
-            className="font-display text-[32px] leading-[40px] font-extrabold tracking-[-0.024em] sm:text-[length:var(--title-size)] sm:leading-[0.98] sm:tracking-[-0.01em] sm:whitespace-pre-line"
+          <h3 className="font-display text-white text-[32px] leading-[40px] font-extrabold tracking-[-0.024em] sm:text-[length:var(--title-size)] sm:leading-[0.98] sm:tracking-[-0.01em] sm:whitespace-pre-line"
           >
             {project.title}
           </h3>
           {/* cqw (not %) on the wrap width so it tracks the card, giving two lines. */}
-          <p className="text-[14px] font-light text-white/90 sm:max-w-[var(--body-width)] sm:text-[length:var(--body-size)]">
+          <p className="text-[14px] font-normal text-white/90 sm:max-w-[var(--body-width)] sm:text-[length:var(--body-size)]">
             {project.subtitle}
           </p>
         </div>

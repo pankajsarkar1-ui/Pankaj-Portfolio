@@ -5,8 +5,7 @@ import { site } from "@/content/site";
 
 /**
  * The share card: what LinkedIn, WhatsApp and Slack show when the site is
- * pasted. Rendered once at build time in the site's own type (Anek headline,
- * Satoshi body), from the portrait card the hero deck already uses.
+ * pasted. Rendered once at build time in the site's own type (Satoshi throughout), from the portrait card the hero deck already uses.
  */
 export const alt = `${site.name} — ${site.role}`;
 export const size = { width: 1200, height: 630 };
@@ -15,8 +14,8 @@ export const contentType = "image/png";
 const file = (p: string) => readFile(join(process.cwd(), p));
 
 export default async function OpenGraphImage() {
-  const [anek, satoshi, satoshiMedium, portrait] = await Promise.all([
-    file("src/app/_og/AnekLatin-Bold.ttf"),
+  const [satoshiBold, satoshi, satoshiMedium, portrait] = await Promise.all([
+    file("src/app/_og/Satoshi-Bold.otf"),
     file("src/app/_og/Satoshi-Regular.otf"),
     file("src/app/_og/Satoshi-Medium.otf"),
     file("public/assets/hero/portrait.png"),
@@ -45,7 +44,7 @@ export default async function OpenGraphImage() {
                 display: "flex",
                 flexDirection: "column",
                 marginTop: 14,
-                fontFamily: "Anek",
+                fontWeight: 700,
                 fontSize: 66,
                 lineHeight: 1.02,
                 letterSpacing: -2,
@@ -70,7 +69,7 @@ export default async function OpenGraphImage() {
     {
       ...size,
       fonts: [
-        { name: "Anek", data: anek, weight: 700, style: "normal" },
+        { name: "Satoshi", data: satoshiBold, weight: 700, style: "normal" },
         { name: "Satoshi", data: satoshi, weight: 400, style: "normal" },
         { name: "Satoshi", data: satoshiMedium, weight: 500, style: "normal" },
       ],

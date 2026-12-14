@@ -2,7 +2,7 @@
 
 > **Purpose:** A living record of this working session so the work can be continued
 > from any account/machine. Claude maintains and updates this file automatically;
-> share it to resume elsewhere. **Last updated:** 2026-12-03.
+> share it to resume elsewhere. **Last updated:** 2026-12-14.
 
 ---
 
@@ -12,7 +12,7 @@
 *"Read CONVERSATION_LOG.md and continue from where we left off."* Read §0, §1, §2, §6 first.
 
 - **Live site:** https://www.sarkarpankaj.com (custom domain on Vercel, apex → www). Vercel auto-deploys `main`.
-- **Last pushed commits:** `cb662ce` (landing-page review round, details in §5 "Landing-page review fixes") and the Work page hero visual commit on top of it. Everything is pushed; only `public/assets/delhivery-logo.png` is left untracked on purpose.
+- **Last pushed commit:** "Satoshi everywhere, Order Tracking hero and Goals rework, arc Work hero, Back link" (2026-12-14), covering every "uncommitted, 2026-12-14" entry below; they are all pushed now. Only `public/assets/delhivery-logo.png` is left untracked on purpose.
 - **Open questions for the user:**
   1. Courier booking tile: "50%" vs "+50%" (rate or increase?). CV says 60% — update the CV.
   2. Refer & Earn: card says 6,000+ new users/month (matches case study); CV says 11,000+ active in 3 months.
@@ -44,7 +44,7 @@ Typical loop: user gives a UI request → Claude edits source → verifies on lo
 
 - **Public repo / privacy:** screenshots on the site must have personal data (home addresses, phone numbers) cropped or blurred before publishing. The site is public.
 - **Dark mode:** a full dark-mode module exists but is **switched off**. Keep it disabled until the user explicitly says **"bring back"**. Re-enable steps live in `src/components/theme/README.md`.
-- **Typography rule (current):** **Anek Devanagari** for headings/titles **only**; **Satoshi** for body and all smaller text. (See §4.)
+- **Typography rule (current, since 2026-12-14):** **Satoshi everywhere** (user: "change the entire website with satoshi font"). Only exception: Caveat for the handwritten "Hi," on About. (See §4.)
 - **Maintain this log:** keep `CONVERSATION_LOG.md` updated as work progresses so the session can be handed off. Share it on request.
 
 ---
@@ -105,17 +105,57 @@ pre-existing).
 
 ## 4. Typography system (current)
 
-- **Headings/titles:** `font-display` → Anek Devanagari (`--font-display: var(--font-anek), …`). Used only on headings (bold/semibold, large sizes).
-- **Body + smaller text:** default `font-sans` → Satoshi (`--font-sans: var(--font-satoshi), var(--font-inter), …`).
-- **Satoshi** is self-hosted via `next/font/local` in `layout.tsx`, weights **400 / 500 / 700**, files in `src/app/fonts/*.woff2`. Source OTFs came from `/Users/pankaj/Documents/Folio/Assets/Type/satoshi.zip`.
-- **Removed:** the old `translate-y-[0.18–0.19em]` Anek baseline nudges on small UI labels (Nav, PillNav, TabChips) — Satoshi has symmetric metrics and sits centered without them.
-- **Note / open question:** the Order Tracking section rail was set to *Anek regular* one turn, then to Satoshi the next (because "Anek only for headings"). It is currently **Satoshi**. If the user wants the rail to stay Anek as a deliberate exception, change `font-sans` → `font-display` on the rail `<a>` in `CaseNav.tsx:73`.
+- **Satoshi is the only typeface** (2026-12-14). `--font-sans`, `--font-display` and `--font-mono` in globals.css all point at `--font-satoshi`, so the existing `font-display` / `font-mono` classes keep working but render Satoshi.
+- Self-hosted via `next/font/local` in `layout.tsx`: 300, 400, 400 italic, 500, 500 italic, 700, 700 italic, 900. Files are in `src/app/fonts/*.woff2`. The new weights were converted from the user's `~/Downloads/satoshi.zip` with fontTools (same set as `Assets/Type/satoshi.zip`).
+- Removed: Anek Devanagari, Inter, Manrope, Plus Jakarta Sans, IBM Plex Sans/Mono, DM Sans, Poppins. The three banner-card animations (`TrackingAnimation`, `LevelCardAnimation`, `CoinCardAnimation`) now use Satoshi too.
+- Share card (`opengraph-image.tsx`): Satoshi Bold headline (`src/app/_og/Satoshi-Bold.otf`); `AnekLatin-Bold.ttf` deleted.
+- Kept by choice: Caveat for the About "Hi," handwriting (user confirmed 2026-12-14: keep it handwritten).
+- Satoshi sets wider than Anek. All pages were checked at 1440 and 390: no clipped headings and no sideways scroll. The Order Tracking meta value "Android · iOS · Web" now wraps at the dots (`<wbr>`) on phones.
 
 ---
 
 ## 5. Order Tracking case study — structure
 
 Route: `/work/order-tracking`. Page: `src/app/work/order-tracking/page.tsx`. Copy: `src/content/orderTracking.ts`.
+
+**Hero redesign (uncommitted; user: "looks very vanilla"):** the title now shares a row with `src/components/case/RouteHero.tsx` from lg (stacked below that). It shows a parcel riding a route across a faint Maharashtra map, Nashik → Nanded → a pulsing pin at Wardha (the places on the case-study screens). The covered road draws in (`routeDraw` keyframes in globals.css), the parcel moves with SVG `animateMotion` to 70% of the way, and an "Expected delivery · 28 Oct · 2 days left" card lands beside it. A "Live in the Delhivery app" chip with a pinging dot sits above the h1. The meta row is now a ruled 4-up strip (2×2 on phones) with values in the display face, and " · " separators get their own spacing. The blue band of five tilted, bare screens (user: "looks very bad") is rebuilt in `src/components/case/TrackingStates.tsx`, still as a banner (a journey-strip version was rejected: the user wants a banner). The blue is now lit from above (radial #5b6bff → #3a49e6 → #2330b0) with the grid floor at 30%. The five states (placed, pickup today, on the way, arriving today, delivered) stand in a shallow arc: the centre phone is largest, and the others step down to 0.9 and 0.8 with small drops and ±2.5°/±5° tilts. Each screen is in a real dark bezel with a soft deep shadow, cropped to its top (9:19) and running off the bottom edge. Phones show the middle three. Coins and Refer & Earn still use the old plain hero.
+
+**Route hero map (pushed 2026-12-14):** `RouteHero.tsx` was first redrawn as a street-level city map with lollipop pins. The user then said it was too zoomed in for parcels crossing India and sent a regional maps-app view, so it is now at **regional scale**: mint land #eaf4f1 with greener terrain patches, the Godavari and Wainganga, dotted state borders, pale highways #c4cdf1, state names (MAHARASHTRA, TELANGANA, MADHYA PRADESH, CHHATTISGARH) and city dots and labels (Aurangabad, Amravati, Nagpur, Yavatmal, Chandrapur, Karimnagar, Raipur; positions approximate). The route follows highways: Nashik → Aurangabad → Nanded hub → Yavatmal → Wardha, with the parcel at 70%. Lollipop pins kept and scaled down: blue #2397fa for pickup, red #ee1c3a for the drop with a pulse. Tags: "Nashik · Picked up", "Nanded hub", "Drop · Wardha". Checked at 820 and 390.
+
+**Hero spacing pass (pushed 2026-12-14; user: spacing off, facts too big, sections almost clashing):** hero column gap 32/40 → 40/64px, title-to-map gap lg 48 → 72px; the facts strip values went from 18/24 to 16/18px with a rule above and below and tighter padding; the phone banner sits 40/72px below the strip (was 8/16). Map labels de-cluttered: "Nashik · Picked up" above its pin, "Nanded hub" to the left of the hub (no longer under the ETA card), "Drop · Wardha" over its pin, MAHARASHTRA moved to the bottom-left, Telangana label dropped (its border stays).
+
+**Case hero landing animation (pushed 2026-12-14; user: "construct the lines" + "subtle apple style"):** new `.intro-rise` / `.intro-x` / `.intro-y` in globals.css. Rise = fade + 16px up + 10px blur clearing, 1.1s, ease-out-expo. Draw = a 1px rule scaling from 0, left or top origin. Delays come in through the `--d` CSS variable. The order:
+- 0ms: the nav rule draws.
+- 120 / 180ms: Back and the logo rise.
+- 260 / 360 / 480ms: the tag, title and subtitle rise.
+- 420 / 560ms: the facts strip's top and bottom rules draw.
+- 760ms + 90ms each: the dividers drop in and each fact settles.
+- 900ms: the banner rises.
+
+The facts strip's borders are now absolutely placed 1px spans, so they can be drawn. Reduced motion turns it all off. `CaseHeroNav` is shared. Coins and Refer & Earn got the same treatment on the user's yes: title at 260ms, subtitle at 380, the facts rule draws at 460, the facts rise at 640 + 90ms each, and the coral/purple band rises at 860.
+
+**/work hero: centred arc (pushed 2026-12-14; after a reference with photos fanned on an arc above a centred headline):** the hero is now centred. The intro subtext is removed (`work.intro` still feeds the page's meta description). The headline uses the homepage h1 sizes (28 / 48 / lg `clamp(30px,2.7vw,48px)`). On lg it tucks up under the arc's crown (`lg:-mt-[11%]`); below lg it sits under the arc. `WorkHeroArt.tsx` was rewritten: 7 cards (5 on phones) swing about one pivot far below the row (`origin-[50%_var(--pivot)] rotate-[var(--a)]`), so they tilt and drop along a curve. Angles ±17/34/51°; cards 12.5% wide with a 3.3-card pivot from md, 19% with 2.6 on phones. Media: mountain sketches, Comin'21 still, quick sketch, tracking phone (crown), exploding-shapes clip, coins phone, Nayan Sukh painting. Each opens its tab. A faint ring of radial ticks traces the arc (md+). The previous hand-of-three-cards version is replaced. Later in the session: the cards are dealt in right to left (`dealIn` keyframe in globals.css: from 28px right, 14px down, 6° tilt and 6px blur, 95ms apart). On scroll the fan closes: a scroll listener sets `--s` from 1 down to 0.72 over the first 60% of the viewport, ease-out, and every card rotates by `--a × --s`. Off under reduced motion.
+
+**Project card type (pushed 2026-12-14):** card titles are white on all three banner cards (`BannerCard.tsx`) and the "more work" cards (`MoreWork.tsx`). The per-project `theme.title` colours (lime, yellow, coral) in `projects.ts` are no longer used for titles. Card subtext went from light (300) to regular (400). Desktop (landscape) card titles cut 20%: `--title-size` max 64 → 51.2px (45px on the 1440 page). Phones unchanged at 32px. Desktop subtext +2px: `--body-size` is `clamp(12px, cq(14) + 2px, 17px)` (12.3 → 14.3px on the 1440 page); phones stay 14px.
+
+**One name for the project (pushed 2026-12-14):** the cards said "Live Order Tracking" while the case study says "Order Tracking System". Now "Order Tracking System" everywhere: `src/content/projects.ts` (homepage and /work card, "Order Tracking\nSystem") and `src/content/work.ts`. Keep these in step with `orderTracking.ts` `title`.
+
+**"All work" → "Back" (pushed 2026-12-14; user: "make it just back. and land on the previous page"):** new `src/components/BackLink.tsx`. `BackLink` is a Link to `/work` that, when the visitor came from another page of this site, does `router.back()` instead (lands on the previous page at its scroll position). `NavMemory`, mounted in `layout.tsx`, keeps `folio:path` / `folio:prev` in sessionStorage. Keyed on the path, not a counter, because React runs effects twice in dev. A same-origin `document.referrer` also counts. Arriving cold (shared link, new tab), Back falls back to /work. Used in the hero bar (`CaseHeroNav`) and the sticky rail's back CTA (`CaseNav`) on all three case studies. Tested: home → case → Back lands on home; new tab → Back goes to /work; /work → case → Back returns to /work.
+
+**Route map hidden (pushed 2026-12-14; user: "hide map"):** `<RouteHero />` is no longer rendered in the Order Tracking hero, so the title, tag and subtitle stand alone above the facts strip. `RouteHero.tsx` (the regional map) is kept in the repo, unimported, in case it comes back.
+
+**Hero banner swapped for the Figma one (pushed 2026-12-14):** the user exported their banner (Figma "Practice DS", node 1603-88406; Figma MCP was not signed in, so they pasted it) and it replaces the PopScreens phone banner. `public/assets/work/tracking/banner-desktop.webp` (2000×990, re-exported once): picking up + rain-delayed "on the way" screens, a truck on its route to the right. `TrackingStates.tsx` is now just that image in a rounded, ringed tile; phones show the user's own tall export, `banner-mobile.webp` (1218×2000: the two screens on top, the truck underneath), below `sm`. No border ring on the tile (user asked). PopScreens is still used by Anatomy, Edge cases and the Goals card. Screens show the sample name Nikhil Ranka and an AWB, same as the existing exports; no address or phone number.
+
+**Order Tracking type scale (pushed 2026-12-14; user: "there is no font hierarchy"):** too many heads sat at 40-48px, so every level shouted. Now, desktop (phone): page title 72 (40) → display statements 56 (32), e.g. "Where is my package?" → section `Heading` 40 (26) → `Heading lead` / sub-heads 28 (22) for set-up lines like "A festive gift…" and "Five messages. Zero answers." → block titles 22 (18) → small card titles 20 (17) → body 16 → captions 13. The escalation thread's "Every silence becomes a ticket" is now a 13-14px grey kicker. Stat numbers 72 → 56. `Heading` (CasePrimitives) gained a `lead` prop; it is shared, so the other case studies' section heads also dropped from 48 to 40.
+
+**Goals cards redesigned (pushed 2026-12-14):** after finance-site references (bold flat shapes cropped by the card edge; a phone breaking out of a card). The two cards are now stacked full width. `src/components/case/GoalShapes.tsx`: `TicketShapes` (lime #c6f36b slab, ink pebble, blue dot, pen loop; sliced to cover the right 44%, and a 120px strip under the copy on phones) and `TrustShapes` (fixed-size lime quarter disc top-right, coral #ff7d6e ring off the bottom-right, a pulse squiggle on lg only; fixed sizes because that card's height swings). The "Earn trust" card holds a `PopScreens` phone (03 on the way, rotated 3°) that runs past the card's top and bottom on lg (`-my-[96px]`, card `lg:my-[40px]`) and past the bottom on phones, with its tracking card lifting off to the left. Checked at 1440, 708 and 390.
+
+**Pop-out screens (pushed 2026-12-14):** from a reference clip the user sent (a finance landing page whose phone screens overlap on a lime panel, with a card and buttons lifted off the screens), the arc of five phones was replaced. New engine `src/components/case/PopScreens.tsx` + `.pop-*` styles/keyframes in globals.css: bare screens in a thin dark bezel, placed in % of a fixed-aspect stage; "pieces" are crops of the same export (box in export px) that sit exactly over their own pixels, then lift on a springy ease, scale up and float, while the group drifts in 3D (`popDrift`). Lifts are in cqw of the phone. Starts when 20% in view; loops pause off-screen; reduced motion shows the end state. Used in three places:
+  - `TrackingStates.tsx` (hero banner): blue panel, phones break out of it top and bottom. Desktop: pickup (Call Executive pops), on the way in front (tracking card pops left, Drop: Wardha pin tile pops up-right), delivered (Book Again slides out below). Phones: pickup + on the way only.
+  - Anatomy "Assembled": the on-the-way screen with the map, the tracking card and a timeline row lifting off.
+  - Edge cases: the delay screen on an accent-soft panel, with the Delay Alert banner, the rain chip and the "Order has left Nanded" timeline row lifting off. Copy column no longer sticky (centred instead).
+  Crop boxes were measured from the exports (the user's screens, no new assets). Checked at 1440 and 390.
+  **Toned down (same day; user: "tone it down, the blue is too in your face", pointed at the canvas-design skill, which is for static poster art; took its restraint rules: limited palette, margins, no collisions, quiet labels, refine rather than add):** panels are now a pale blue tint (#f3f4fe → #e9ecfc, hairline ring) in the hero and Edge cases; one lift per phone (hero: only the tracking card off the middle phone; Call Executive, the pin and Book Again removed); smaller offsets, scale ≤1.04 (rain chip 1.15), no overshoot (ease-out 1.3s); float 1cqw/5s; drift ±2°/28s; softer navy shadows; tilts ±2°. Hero phones carry quiet labels underneath (01 Picking up today · 02 On the way · 03 Delivered, `label` prop, `.pop-label`). Anatomy: map + card only. Edge: alert banner + rain chip only.
 
 **Section rail order** (`SECTIONS` in page.tsx): Problem · Goals · Research · The turn · Anatomy · The flow · Edge cases · Impact. (The Iteration placeholder was removed in the site cleanup; add it back with real content.)
 
@@ -138,7 +178,7 @@ Route: `/work/order-tracking`. Page: `src/app/work/order-tracking/page.tsx`. Cop
   - Intro: waits for DOMContentLoaded + fonts (not full load), cap 1200ms, any pointerdown/keydown skips; gate failsafe 3s.
   - `@vercel/analytics` added (`<Analytics />` in layout). Needs enabling in Vercel → project → Analytics.
   - Skipped: a testimonial — needs a real quote from the user.
-- **Work page hero visual (committed):** `src/components/WorkHeroArt.tsx`, beside the headline from md (stacked under it on phones). It shows the headline's three words as a pile of real pieces: *shipped* = Order Tracking screen in a `Phone` with a blue glow, *sketched* = the colourful `beyond/artist/quick-sketch.jpg` as a photo print with pink tape, *played with* = the looping `ai` coins animation (`coins-animation.mp4`) in a yellow frame with blue tape. Colour round (user: "looks so black and white"): each word has its own colour in `VERB_INK` (blue #4354EE, pink #E5407A, orange #E27400). The handwritten (Caveat) labels use those colours on their own top layer (sized in `cqw`), and `MarkedHeadline` puts a matching highlighter mark behind each word in the h1. A soft pink/blue/yellow wash and a few marker doodles sit behind the pile. Hovering fans the pile out. Each piece is a button that switches to Product / Visual / Experiments and scrolls to the tabs (`#work-views`). Checked at 1440 and 375.
+- **Work page hero visual — redone (uncommitted):** the user called the pile with tape, doodles, handwriting and headline highlights "very cheap". `src/components/WorkHeroArt.tsx` is now three equal 3:4 cards fanned like a hand, with no ornament and no labels (the tab chips below name them). Left is the painting `beyond/artist/quick-sketch.jpg`, full bleed. The centre card, in front, is the tracking screen in a `Phone` on a soft mist gradient (white to #e2e5ec; the banner blue was dropped because the user found it unattractive). Right is the looping `exploding-shapes.mp4` on black. Hovering spreads the hand, and each card opens its tab. `MarkedHeadline`/`VERB_INK` are removed, so the h1 is plain again. Checked at 1440 and 375.
 - **Refer & Earn level card (`LevelCardAnimation.tsx`):** tilt/parallax only while the desktop card is hovered (phones: flat and still, tap opens the case study; desktop at rest no longer tilts with the cursor elsewhere). Phone crop corners = 16px (`16 / scale`) to match the other banners. Crown's `rlSwap` runs only on level-up — the phone card's paused animations had frozen it at 15% opacity.
 
 ### Recent work this session

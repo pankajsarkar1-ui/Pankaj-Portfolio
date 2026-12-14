@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-const FONT = "var(--font-plex), system-ui, sans-serif";
+const FONT = "var(--font-satoshi), system-ui, sans-serif";
 const STAGE = { w: 420, h: 440 };
 const MAX_REFERS = 20;
 

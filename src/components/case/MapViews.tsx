@@ -42,7 +42,7 @@ export function MapViews({
 
       <div className="flex min-w-0 flex-1 flex-col gap-[26px]">
         <div className="flex flex-col gap-[8px]">
-          <h3 className="font-display text-[22px] leading-[1.1] font-bold text-ink sm:text-[28px]">
+          <h3 className="font-display text-[18px] leading-[1.2] font-bold text-ink sm:text-[22px]">
             {title}
           </h3>
           <p className="text-[15px] leading-[1.6] text-ink-body sm:text-[18px]">{body}</p>

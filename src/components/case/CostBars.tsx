@@ -21,9 +21,9 @@ export function CostBars({
     <figure className="flex flex-col gap-[28px] rounded-[var(--radius-tile)] border border-shell-border bg-white p-[24px] sm:gap-[32px] sm:p-[40px]">
       <div className="flex flex-col gap-[12px]">
         <div className="flex flex-wrap items-baseline justify-between gap-x-[16px] gap-y-[4px]">
-          <span className="font-display text-[18px] font-bold text-ink sm:text-[22px]">{paid.label}</span>
+          <span className="font-display text-[17px] font-bold text-ink sm:text-[20px]">{paid.label}</span>
           <span className="text-[15px] text-ink-body sm:text-[16px]">
-            <span className="font-display text-[22px] font-bold text-ink sm:text-[28px]">{paid.value}</span> {paid.unit}
+            <span className="font-display text-[18px] font-bold text-ink sm:text-[22px]">{paid.value}</span> {paid.unit}
           </span>
         </div>
         <div className="h-[18px] w-full overflow-hidden rounded-full bg-[#eef0f4] sm:h-[22px]" aria-hidden>
@@ -36,9 +36,9 @@ export function CostBars({
 
       <div className="flex flex-col gap-[12px]">
         <div className="flex flex-wrap items-baseline justify-between gap-x-[16px] gap-y-[4px]">
-          <span className="font-display text-[18px] font-bold text-ink sm:text-[22px]">{referral.label}</span>
+          <span className="font-display text-[17px] font-bold text-ink sm:text-[20px]">{referral.label}</span>
           <span className="text-[15px] text-ink-body sm:text-[16px]">
-            <span className="font-display text-[22px] font-bold text-accent sm:text-[28px]">{referral.value}</span> {referral.unit}
+            <span className="font-display text-[18px] font-bold text-accent sm:text-[22px]">{referral.value}</span> {referral.unit}
           </span>
         </div>
         <div className="h-[18px] w-full overflow-hidden rounded-full bg-[#eef0f4] sm:h-[22px]" aria-hidden>

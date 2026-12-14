@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  /* Body and all smaller text. */
-  --font-sans: var(--font-satoshi), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  /* Headings and titles only. */
-  --font-display: var(--font-anek), var(--font-inter), ui-sans-serif, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
+  /* One typeface for the whole site. `display` and `mono` stay as names so
+     the classes keep working; both are Satoshi now. */
+  --font-sans: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
   --font-hand: var(--font-caveat), "Comic Sans MS", cursive;
 
   /* Case study accent — the Order Tracking banner's own blue/green, so the
@@ -287,6 +287,118 @@ body {
   62% { transform: translateY(-28%); }
   68% { transform: translateY(-26%); }
   100% { transform: translateY(0); }
+}
+
+/* Order Tracking hero: the covered road draws in, the drop pin pings */
+@keyframes routeDraw {
+  from { stroke-dashoffset: 100; }
+}
+@keyframes routePing {
+  0% { transform: scale(0.6); opacity: 0.5; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* ─── pop-out screens (Order Tracking, PopScreens.tsx) ───────────────
+   Phones rise in, then parts of their UI lift off the screen, grow and
+   float beside them; the whole group drifts slowly in 3D. A piece's lift is
+   in its phone's width (cqw), so the layout holds at any size.            */
+.pop-stage { perspective: 2000px; }
+.pop-drift { transform-style: preserve-3d; }
+.pop-stage[data-in="true"] .pop-drift { animation: popDrift 28s ease-in-out 2s infinite; }
+.pop-screen {
+  position: absolute;
+  container-type: inline-size;
+  transform-style: preserve-3d;
+  opacity: 0;
+  transform: translate3d(0, 6%, 0) rotate(var(--rot));
+  transition:
+    opacity 0.8s ease var(--d),
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) var(--d);
+}
+.pop-stage[data-in="true"] .pop-screen { opacity: 1; transform: rotate(var(--rot)); }
+.pop-glass {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9cqw;
+  background: #fff;
+  outline: 1.4cqw solid #121926;
+  box-shadow:
+    0 2cqw 4cqw -2cqw rgba(18, 25, 38, 0.18),
+    0 12cqw 24cqw -12cqw rgba(18, 25, 38, 0.3);
+}
+.pop-piece {
+  position: absolute;
+  transform-style: preserve-3d;
+  transition:
+    transform 1.3s cubic-bezier(0.22, 1, 0.36, 1) var(--d),
+    opacity 0.35s ease var(--d);
+}
+.pop-piece[data-from] { opacity: 0; }
+.pop-stage[data-in="true"] .pop-piece {
+  opacity: 1;
+  transform: translate3d(calc(var(--tx) * 1cqw), calc(var(--ty) * 1cqw), var(--tz)) scale(var(--s)) rotate(var(--r));
+}
+.pop-chip {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 0 rgba(10, 16, 60, 0);
+  transition: box-shadow 0.9s ease var(--d);
+}
+.pop-stage[data-in="true"] .pop-chip {
+  box-shadow:
+    0 1cqw 2.4cqw -1cqw rgba(18, 25, 38, 0.14),
+    0 6cqw 14cqw -6cqw rgba(18, 25, 38, 0.28);
+}
+.pop-stage[data-in="true"] .pop-float {
+  animation: popFloat 5s ease-in-out infinite alternate;
+  animation-delay: var(--fd);
+}
+.pop-label {
+  margin-top: 7cqw;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--color-ink-body);
+  transform: rotate(calc(var(--rot) * -1));
+}
+.pop-label b { display: block; font-weight: 600; color: var(--color-ink); font-size: 13px; }
+.pop-stage[data-live="false"] .pop-drift,
+.pop-stage[data-live="false"] .pop-float { animation-play-state: paused; }
+@keyframes popDrift {
+  0%, 100% { transform: rotateX(0deg) rotateY(0deg); }
+  35% { transform: rotateX(1.5deg) rotateY(-2deg); }
+  70% { transform: rotateX(-1deg) rotateY(1.5deg); }
+}
+@keyframes popFloat {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -1cqw, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pop-screen, .pop-piece, .pop-chip { transition: none; }
+  .pop-stage .pop-drift, .pop-stage .pop-float { animation: none !important; }
+}
+
+/* Case study landing: the hero's rules draw themselves in, then the copy
+   settles out of a soft blur, a beat apart (Apple-style: slow ease-out, no
+   bounce). Delays come in through --d. */
+@keyframes introRise {
+  from { opacity: 0; transform: translateY(16px); filter: blur(10px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes introDrawX { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes introDrawY { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.intro-rise { animation: introRise 1.1s cubic-bezier(.16,1,.3,1) var(--d, 0ms) both; }
+.intro-x { transform-origin: left; animation: introDrawX 1.1s cubic-bezier(.65,0,.35,1) var(--d, 0ms) both; }
+.intro-y { transform-origin: top; animation: introDrawY 0.8s cubic-bezier(.65,0,.35,1) var(--d, 0ms) both; }
+@media (prefers-reduced-motion: reduce) {
+  .intro-rise, .intro-x, .intro-y { animation: none; }
+}
+
+/* Work hero arc: each card is dealt in from the right */
+@keyframes dealIn {
+  from { opacity: 0; transform: translate(28px, 14px) rotate(6deg); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
 }
 
 @keyframes heroRise {

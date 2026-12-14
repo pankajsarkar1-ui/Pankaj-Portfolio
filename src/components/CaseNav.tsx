@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { BackLink } from "./BackLink";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "./case/CaseIcons";
 
@@ -13,7 +13,7 @@ export type CaseSection = { id: string; label: string };
  * still take the highlight. The active chip is kept scrolled into view so the
  * rail stays useful once it overflows on narrow screens.
  *
- * Once the rail is stuck to the top — the point where the hero's own "All work"
+ * Once the rail is stuck to the top — the point where the hero's own "Back"
  * button has scrolled away — a back CTA unfurls at its left so the way out is
  * never more than a glance away.
  */
@@ -76,8 +76,7 @@ export function CaseNav({ sections }: { sections: readonly CaseSection[] }) {
         }`}
       >
         <div className="overflow-hidden">
-          <Link
-            href="/work"
+          <BackLink
             aria-hidden={!stuck}
             tabIndex={stuck ? undefined : -1}
             className={`flex h-full items-center gap-[8px] pr-[14px] pl-[16px] text-[15px] font-medium whitespace-nowrap text-ink-nav transition-opacity duration-300 hover:text-ink sm:pl-[20px] sm:text-[16px] ${
@@ -85,8 +84,8 @@ export function CaseNav({ sections }: { sections: readonly CaseSection[] }) {
             }`}
           >
             <Icon name="arrow" className="size-[17px] rotate-180" />
-            All work
-          </Link>
+            Back
+          </BackLink>
         </div>
       </div>
 

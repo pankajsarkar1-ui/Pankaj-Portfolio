@@ -24,10 +24,10 @@ export function EscalationThread({
   return (
     <figure className="flex flex-col gap-[28px] rounded-[var(--radius-tile)] bg-beyond-surface p-[22px] sm:p-[32px] lg:grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-[56px] lg:p-[48px]">
       <figcaption className="flex flex-col gap-[16px]">
-        <h3 className="font-display text-[22px] leading-[1.1] font-bold text-ink sm:text-[28px]">
+        <h3 className="text-[13px] font-semibold tracking-[0.01em] text-ink-body sm:text-[14px]">
           {title}
         </h3>
-        <p className="font-display text-[28px] leading-[1.08] font-bold tracking-[-0.02em] text-accent sm:text-[40px]">
+        <p className="font-display text-[22px] leading-[1.15] font-bold tracking-[-0.02em] text-accent sm:text-[28px]">
           {tally}
         </p>
         <p className="max-w-[44ch] text-[15px] leading-[1.6] text-ink-body sm:text-[16px]">{body}</p>

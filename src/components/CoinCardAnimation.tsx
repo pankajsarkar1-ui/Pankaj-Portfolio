@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 /* Ported from the exported "Balance card hover animations" scene. */
 
-const FONT = "var(--font-dm-sans), system-ui, sans-serif";
+const FONT = "var(--font-satoshi), system-ui, sans-serif";
 /** Natural stage size the scene is authored at. */
 const STAGE = { w: 520, h: 312 };
 /** Multiplier on every parallax offset. */

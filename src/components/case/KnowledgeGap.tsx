@@ -22,7 +22,7 @@ export function KnowledgeGap({
   return (
     <figure className="flex flex-col gap-[28px] rounded-[var(--radius-tile)] bg-beyond-surface p-[22px] sm:p-[32px] lg:p-[48px]">
       <figcaption className="flex flex-col gap-[6px]">
-        <h3 className="font-display text-[22px] leading-[1.1] font-bold text-ink sm:text-[28px]">
+        <h3 className="font-display text-[18px] leading-[1.2] font-bold text-ink sm:text-[22px]">
           {title}
         </h3>
         <p className="max-w-[60ch] text-[15px] leading-[1.6] text-ink-body sm:text-[16px]">{caption}</p>

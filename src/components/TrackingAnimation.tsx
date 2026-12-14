@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 /* Ported from the exported "Tracking page timeline animation" scene. */
 
-const FONT = "var(--font-jakarta), system-ui, sans-serif";
+const FONT = "var(--font-satoshi), system-ui, sans-serif";
 /** Natural panel width: 420px of content plus 28px padding each side. */
 const NATURAL_W = 476;
 /** Entrance sequence (~2.8s) plus a 1s hold on the in-transit state. */

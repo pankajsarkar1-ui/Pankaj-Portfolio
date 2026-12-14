@@ -35,10 +35,7 @@ export function MoreWork({ exclude }: { exclude: string }) {
                   className="pointer-events-none absolute inset-x-0 bottom-0 w-full select-none"
                 />
 
-                <h3
-                  className="font-display relative text-[24px] leading-[1.05] font-extrabold sm:text-[32px]"
-                  style={{ color: p.theme.title }}
-                >
+                <h3 className="font-display relative text-[24px] leading-[1.05] font-extrabold text-white sm:text-[32px]">
                   {title}
                 </h3>
 

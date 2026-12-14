@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BackLink } from "@/components/BackLink";
 import { Logo } from "@/components/Logo";
 import { site } from "@/content/site";
 import { Icon } from "./CaseIcons";
@@ -17,15 +18,22 @@ export function Shell({ children }: { children: React.ReactNode }) {
 export function Heading({
   children,
   light = false,
+  lead = false,
   className = "",
 }: {
   children: React.ReactNode;
   light?: boolean;
+  /** a set-up line that a bigger statement follows: one step down */
+  lead?: boolean;
   className?: string;
 }) {
   return (
     <h2
-      className={`font-display text-[28px] leading-[1.04] font-bold tracking-[-0.03em] text-balance sm:text-[48px] ${
+      className={`font-display font-bold text-balance ${
+        lead
+          ? "text-[22px] leading-[1.15] tracking-[-0.02em] sm:text-[28px]"
+          : "text-[26px] leading-[1.08] tracking-[-0.025em] sm:text-[40px]"
+      } ${
         light ? "text-white" : "text-ink"
       } ${className}`}
     >
@@ -93,15 +101,14 @@ export function Intro({ children }: { children: React.ReactNode }) {
 export function CaseHeroNav() {
   return (
     /* gutters track the hero copy below, so the mark lines up with the title */
-    <nav className="flex items-center justify-between border-b border-nav-border px-[16px] py-[16px] sm:px-[48px] sm:py-[22px]">
-      <Link
-        href="/work"
-        className="-ml-[6px] flex items-center gap-[8px] rounded-full px-[14px] py-[8px] text-[13px] font-medium text-ink-nav transition-colors hover:bg-chip-idle hover:text-ink"
-      >
+    <nav className="relative flex items-center justify-between px-[16px] py-[16px] sm:px-[48px] sm:py-[22px]">
+      {/* the bar's rule draws in on landing */}
+      <span aria-hidden className="intro-x absolute inset-x-0 bottom-0 h-px bg-nav-border" />
+      <BackLink style={{ "--d": "120ms" } as React.CSSProperties} className="intro-rise -ml-[6px] flex items-center gap-[8px] rounded-full px-[14px] py-[8px] text-[13px] font-medium text-ink-nav transition-colors hover:bg-chip-idle hover:text-ink">
         <Icon name="arrow" className="size-[16px] rotate-180" />
-        All work
-      </Link>
-      <Link href="/" className="flex items-center text-ink">
+        Back
+      </BackLink>
+      <Link href="/" style={{ "--d": "180ms" } as React.CSSProperties} className="intro-rise flex items-center text-ink">
         <Logo className="h-[20px] w-auto sm:h-[24px]" />
         <span className="sr-only">{site.name} — home</span>
       </Link>
