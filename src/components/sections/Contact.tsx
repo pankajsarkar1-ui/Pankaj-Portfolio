@@ -66,7 +66,7 @@ const SOCIAL_ICONS: Record<
   ({ className }: { className?: string }) => React.ReactElement
 > = { linkedin: LinkedInIcon, instagram: InstagramIcon };
 
-/** The drink you pick is the length — and the honesty level — of the chat. */
+/** The drink you pick is the length - and the honesty level - of the chat. */
 const DRINKS = [
   {
     id: "coffee",
@@ -355,7 +355,7 @@ export function Contact() {
   const mailto = `${links[0].href}?subject=${encodeURIComponent(
     `Order #${drink.ticket}: ${drink.label} (${drink.time})`,
   )}&body=${encodeURIComponent(
-    `Hi Pankaj,\n\nI'd like to grab a ${drink.label.toLowerCase()} \u2014 ${drink.time.toLowerCase()}.\n\n`,
+    `Hi Pankaj,\n\nI'd like to grab a ${drink.label.toLowerCase()} - ${drink.time.toLowerCase()}.\n\n`,
   )}`;
 
   const rows = [

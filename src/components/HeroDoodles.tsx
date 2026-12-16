@@ -4,13 +4,13 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
 /**
  * Hand-drawn annotations that float over the hero. On pointer move they ride at
- * different depths — the same cursor-parallax the Delhivery Coins card uses:
+ * different depths - the same cursor-parallax the Delhivery Coins card uses:
  * the pointer is read from the window, mapped to this box, and each mark
  * translates by its own depth with a short eased follow. Pointer-transparent,
  * decorative, shown only where there's room (lg+), and it sits out entirely for
  * reduced-motion / no-hover devices.
  *
- * NOT CURRENTLY RENDERED — the hero follows a Figma design without these, but
+ * NOT CURRENTLY RENDERED - the hero follows a Figma design without these, but
  * this is kept for reference. Re-enabling it means registering the Caveat font
  * again in layout.tsx as `--font-caveat`, which was dropped once this stopped
  * being used; until then `font-hand` falls back to a system cursive.
@@ -134,7 +134,7 @@ export function HeroDoodles() {
       className="pointer-events-none absolute inset-0 z-10 hidden text-ink lg:block"
       style={{ "--mx": "0", "--my": "0" } as CSSProperties}
     >
-      {/* Product Designer — top-left, arrow curving toward the headline */}
+      {/* Product Designer - top-left, arrow curving toward the headline */}
       <Mark d={30} r={-7} delay={520} className="top-[15%] left-[4%]">
         <div className="flex flex-col items-start">
           <span className="font-hand text-[26px] leading-[0.95] font-bold whitespace-nowrap">
@@ -154,7 +154,7 @@ export function HeroDoodles() {
         </div>
       </Mark>
 
-      {/* Delhivery — top-right, arrow curving down toward the head */}
+      {/* Delhivery - top-right, arrow curving down toward the head */}
       <Mark d={34} r={6} delay={620} className="top-[11%] right-[10%]">
         <div className="flex flex-col items-end">
           <span className="font-hand text-[26px] leading-none font-bold whitespace-nowrap">
@@ -183,7 +183,7 @@ export function HeroDoodles() {
         </svg>
       </Mark>
 
-      {/* Bangalore / India — lower-right with an underline */}
+      {/* Bangalore / India - lower-right with an underline */}
       <Mark d={18} r={-3} delay={760} className="bottom-[17%] right-[4%]">
         <div className="flex flex-col items-center">
           <span className="font-hand text-[22px] leading-none font-semibold whitespace-nowrap">
@@ -202,7 +202,7 @@ export function HeroDoodles() {
         </div>
       </Mark>
 
-      {/* Scroll to see more — lower-left with a squiggle */}
+      {/* Scroll to see more - lower-left with a squiggle */}
       <Mark d={14} r={-4} delay={860} className="bottom-[9%] left-[5%]">
         <div className="flex items-end gap-[8px]">
           <span className="font-hand text-[21px] leading-[0.95] font-semibold">

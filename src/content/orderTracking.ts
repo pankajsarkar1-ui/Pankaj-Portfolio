@@ -72,11 +72,11 @@ export const orderTracking = {
     },
     platforms: {
       title: "One parcel, three stories",
-      caption: "The same delivered parcel — on delhivery.com, direct.delhivery.com and the app.",
+      caption: "The same delivered parcel - on delhivery.com, direct.delhivery.com and the app.",
     },
     drift: {
       title: "A date that keeps moving",
-      caption: "Worse than a late one — especially on a high-value parcel.",
+      caption: "Worse than a late one - especially on a high-value parcel.",
       /** Day indices on a 5 → 10 Jun axis; `promise` is null once it slips past. */
       axis: ["5 Jun", "6 Jun", "7 Jun", "8 Jun", "9 Jun", "10 Jun"],
       rows: [
@@ -164,7 +164,7 @@ export const orderTracking = {
         },
         {
           q: "Why can't the current design earn that trust?",
-          a: "It looks fine when everything goes right. The moment there's a delay it gives you nothing — and web and app don't even match.",
+          a: "It looks fine when everything goes right. The moment there's a delay it gives you nothing - and web and app don't even match.",
         },
       ],
       verdict: "A system-level revamp is needed.",
@@ -280,7 +280,7 @@ export const orderTracking = {
       },
       {
         title: "The question",
-        body: "Could a courier app carry a map — for the whole journey, not just the last mile?",
+        body: "Could a courier app carry a map - for the whole journey, not just the last mile?",
         tone: "plain",
       },
       {

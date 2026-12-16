@@ -6,7 +6,7 @@ import { useSyncExternalStore } from "react";
  * The light/dark switch. Self-contained: it flips `data-theme` on <html>
  * (which theme-dark.css keys off) and remembers the choice. To remove dark
  * mode entirely, drop this component from the nav, the `@import` in
- * globals.css, and the init script in layout.tsx — nothing else depends on it.
+ * globals.css, and the init script in layout.tsx - nothing else depends on it.
  *
  * The attribute lives outside React, so it is read as an external store: the
  * server and the first client render agree on "light", and the real value
@@ -35,7 +35,7 @@ function toggleTheme() {
   try {
     localStorage.setItem(STORAGE_KEY, next);
   } catch {
-    /* private mode / blocked storage — the choice just won't persist */
+    /* private mode / blocked storage - the choice just won't persist */
   }
   emit();
 }

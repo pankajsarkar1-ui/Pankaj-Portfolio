@@ -11,7 +11,7 @@ import { MARK_BOX, MARK_STRETCH, markPath } from "@/components/mark";
  * layout.tsx, which sets `data-intro="playing"` on <html>. That script holds
  * the page back so the hero never flashes behind this, and pauses the hero's
  * own entrance so it plays *after* the curtain lifts rather than underneath it.
- * This component only reads that flag — if it is absent, it renders nothing.
+ * This component only reads that flag - if it is absent, it renders nothing.
  */
 
 /** Long enough to read as deliberate rather than a flicker. */
@@ -20,7 +20,7 @@ const MIN_MS = 750;
 const CAP_MS = 1200;
 /** Progress parks here until the page is actually ready, then completes. */
 const HOLD_AT = 0.9;
-/** Steepness of the fill's approach to the hold — higher surges harder. */
+/** Steepness of the fill's approach to the hold - higher surges harder. */
 const FILL_K = 2.8;
 /** How long the run from the hold to full takes once the page is ready. */
 const COMPLETE_MS = 280;
@@ -84,7 +84,7 @@ export function Intro() {
 
     /**
      * The bowl only grows to the right, so on its own the mark slides sideways
-     * as it fills — 67px off centre at full stretch, which reads as a lurch
+     * as it fills - 67px off centre at full stretch, which reads as a lurch
      * rather than a load. Pulling it back by half the width it gains keeps the
      * mark centred, so it opens out from the middle instead.
      */
@@ -96,8 +96,8 @@ export function Intro() {
     };
 
     /**
-     * The curtain is drawn frame by frame, and a tab that never gets frames —
-     * backgrounded during load, say — would otherwise sit behind it forever.
+     * The curtain is drawn frame by frame, and a tab that never gets frames -
+     * backgrounded during load, say - would otherwise sit behind it forever.
      * The gate's own failsafe cannot help: it clears the attribute but cannot
      * unmount this. So dismissal is guaranteed on a timer, not on frames.
      */
@@ -140,7 +140,7 @@ export function Intro() {
 
       if (completeFrom === null) {
         // Surges away from nothing and decelerates into the hold, approaching
-        // it without arriving — the page, not the clock, decides when it does.
+        // it without arriving - the page, not the clock, decides when it does.
         shown = HOLD_AT * (1 - Math.exp((-FILL_K * elapsed) / MIN_MS));
       } else {
         // Then eases the rest of the way from wherever it had got to.

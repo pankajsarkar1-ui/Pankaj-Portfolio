@@ -8,7 +8,7 @@
   --font-mono: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
   --font-hand: var(--font-caveat), "Comic Sans MS", cursive;
 
-  /* Case study accent — the Order Tracking banner's own blue/green, so the
+  /* Case study accent - the Order Tracking banner's own blue/green, so the
      study reads as an extension of its card. */
   --color-accent: #4354ee;
   --color-accent-ink: #2b38b5;
@@ -244,7 +244,7 @@ body {
   12% { transform: translateY(-4px); }
 }
 
-/* Chai steam — wisps rise and curl, swaying one way then back before they
+/* Chai steam - wisps rise and curl, swaying one way then back before they
    thin out. --sway reverses so the trail reads as a curl, not a straight line. */
 @keyframes steamRise {
   0% { opacity: 0; transform: translate(0, 0) scaleY(0.5); }
@@ -253,7 +253,7 @@ body {
   100% { opacity: 0; transform: translate(calc(var(--sway) * -0.7), var(--dy)) scaleY(1.4); }
 }
 
-/* Coffee beans — tumble in from above the chip, spinning between --r0 and
+/* Coffee beans - tumble in from above the chip, spinning between --r0 and
    --r1 as they fall, and fade as they land. */
 @keyframes beanDrop {
   0% { opacity: 0; transform: translate(0, var(--from)) rotate(var(--r0)) scale(0.9); }
@@ -262,7 +262,7 @@ body {
   100% { opacity: 0; transform: translate(var(--dx), 20px) rotate(var(--r1)) scale(1); }
 }
 
-/* Beer fizz — each bubble rises and drifts on its own --dx/--dy, swelling
+/* Beer fizz - each bubble rises and drifts on its own --dx/--dy, swelling
    as it climbs, then bursting at the top. */
 @keyframes bubbleRise {
   0% { opacity: 0; transform: translate(0, 0) scale(0.3); }

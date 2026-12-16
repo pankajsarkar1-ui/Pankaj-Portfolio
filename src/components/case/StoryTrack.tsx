@@ -4,7 +4,7 @@ type Tone = "plain" | "rejected" | "twist";
 
 /**
  * The turn, told as a track. The rejected beat is struck through, and the gap
- * from it to the twist is dashed — the month that passed — so the sequence
+ * from it to the twist is dashed - the month that passed - so the sequence
  * reads before the copy does. Vertical on phones, horizontal from `lg`.
  */
 export function StoryTrack({

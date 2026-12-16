@@ -2,13 +2,13 @@
 
 The dark theme is built but switched off. The module files are kept here and
 the integration hooks are left in place (inert), so turning it back on is three
-small edits — nothing to rebuild.
+small edits - nothing to rebuild.
 
 ## Files (the module)
 
-- `ThemeToggle.tsx` — the sun/moon button that flips `data-theme` on `<html>`
+- `ThemeToggle.tsx` - the sun/moon button that flips `data-theme` on `<html>`
   and remembers the choice in `localStorage`.
-- `../../app/theme-dark.css` — every dark value, as token overrides under
+- `../../app/theme-dark.css` - every dark value, as token overrides under
   `html[data-theme="dark"]`, plus the `.theme-surface` rule for the few literal
   `bg-white` chrome surfaces.
 
@@ -19,11 +19,11 @@ Still present but doing nothing while disabled:
 
 ## Re-enable
 
-1. **`src/app/globals.css`** — re-add the import just under `@import "tailwindcss";`:
+1. **`src/app/globals.css`** - re-add the import just under `@import "tailwindcss";`:
    ```css
    @import "./theme-dark.css";
    ```
-2. **`src/components/Nav.tsx`** — import and render the toggle in the right-hand
+2. **`src/components/Nav.tsx`** - import and render the toggle in the right-hand
    cluster (it fades out with the cup when the mobile menu is open):
    ```tsx
    import { ThemeToggle } from "@/components/theme/ThemeToggle";
@@ -34,7 +34,7 @@ Still present but doing nothing while disabled:
      }`}
    />
    ```
-3. **`src/app/layout.tsx`** — add the pre-paint init (no white flash on reload),
+3. **`src/app/layout.tsx`** - add the pre-paint init (no white flash on reload),
    next to the intro gate:
    ```tsx
    const THEME_INIT = `(function(){try{

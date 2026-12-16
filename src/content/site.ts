@@ -9,7 +9,7 @@ export const site = {
   greeting: "Hey, I'm Pankaj Sarkar",
   role: "Senior Product Designer at Delhivery",
   summary:
-    "I lead mobile design for one of India's largest logistics platforms — from courier booking to order tracking.",
+    "I lead mobile design for one of India's largest logistics platforms - from courier booking to order tracking.",
   /** Under the hero headline: the proof, in one line. */
   proof:
     "Every screen of the Delhivery app passes through my desk, across 3M+ shipments a day.",

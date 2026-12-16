@@ -4,9 +4,9 @@ export type MediaCard = {
   /** Small line above the caption, e.g. "Logistics story · 0:34". */
   meta?: string;
   poster?: string;
-  /** Local file — autoplays muted and looping in the tile. */
+  /** Local file - autoplays muted and looping in the tile. */
   video?: string;
-  /** YouTube id — shows the poster in the tile, embeds the player in the lightbox. */
+  /** YouTube id - shows the poster in the tile, embeds the player in the lightbox. */
   youtubeId?: string;
   /** Natural card width in the Figma frame; drives flex-basis. */
   width: number;

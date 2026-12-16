@@ -1,7 +1,7 @@
 /**
  * The ETA that kept moving, plotted. Each row is a day the customer opened the
  * app: a bar from that day to the date it promised. The promised date slides
- * right — day one it lands on the first promise, day two it has moved out, and
+ * right - day one it lands on the first promise, day two it has moved out, and
  * on the day it was meant to arrive the date has run clean off the chart. That
  * last bar escapes the right edge with an arrow: the anxiety is in the exit.
  */
@@ -31,7 +31,7 @@ export function EtaDrift({
       </figcaption>
 
       <div className="flex flex-col">
-        {/* axis — day numbers, month once */}
+        {/* axis - day numbers, month once */}
         <div className="flex">
           <span className="font-mono w-[108px] shrink-0 text-[12px] text-ink-body sm:w-[150px]">
             {month}
@@ -97,7 +97,7 @@ export function EtaDrift({
                   />
 
                   {open ? (
-                    /* the date has left the chart — an arrow off the right edge */
+                    /* the date has left the chart - an arrow off the right edge */
                     <span
                       aria-hidden
                       className="absolute top-1/2 right-[-18px] -translate-y-1/2 text-ink"

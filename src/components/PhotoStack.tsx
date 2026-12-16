@@ -13,7 +13,7 @@ import type { HeroCard } from "@/content/heroCards";
  *
  * The choreography is authored at a fixed stage size (the reference's card is
  * 500×602 and every offset is tuned to it), so the whole stage is scaled to
- * whatever width it's given rather than re-deriving the numbers — the same
+ * whatever width it's given rather than re-deriving the numbers - the same
  * approach the Coins card uses.
  */
 
@@ -24,7 +24,7 @@ const STAGE = { w: 680, h: 700 };
 const ORIGIN = { x: 110, y: 60 };
 
 
-/** Resting poses, front to back — depth comes from translateZ + perspective. */
+/** Resting poses, front to back - depth comes from translateZ + perspective. */
 const SLOTS = [
   { x: 0, y: 0, z: 0, r: 0, zi: 30 },
   { x: -44, y: -30, z: -70, r: -8, zi: 20 },
@@ -42,7 +42,7 @@ const IDLE_MS = 5000;
 /** Horizontal travel that counts as a swipe rather than a stray finger. */
 const SWIPE_PX = 44;
 
-/** The mark on the dark reverse of every card — the flip's payoff. */
+/** The mark on the dark reverse of every card - the flip's payoff. */
 function Monogram() {
   return (
     <span aria-hidden style={{ color: "#faf9f5" }}>
@@ -70,7 +70,7 @@ export function PhotoStack({
   /** The one-off hint; cancelled for good the moment the deck is used. */
   const [nudging, setNudging] = useState(false);
   const usedRef = useRef(false);
-  /** Cursor-following hint, desktop only — there is no hover to catch on touch. */
+  /** Cursor-following hint, desktop only - there is no hover to catch on touch. */
   const [tip, setTip] = useState<{ x: number; y: number } | null>(null);
   const fineRef = useRef(false);
   /** In-flight swipe, and whether the last gesture already counted as one. */
@@ -156,7 +156,7 @@ export function PhotoStack({
   /**
    * Keep inviting: while the deck is on screen and the visitor has gone quiet,
    * tug it again every few seconds, the same tell as the load hint. Any real
-   * activity — a move, a key, a scroll — resets the wait, so it only fires
+   * activity - a move, a key, a scroll - resets the wait, so it only fires
    * during a genuine lull.
    */
   const busyRef = useRef(false);
@@ -220,7 +220,7 @@ export function PhotoStack({
   };
 
   /**
-   * Swipe, for touch. Either direction runs the same shuffle — the deck only
+   * Swipe, for touch. Either direction runs the same shuffle - the deck only
    * cycles one way, and a swipe that did nothing would read as broken. The
    * gesture is claimed on the move that crosses the threshold rather than on
    * release, so it answers under the finger; a mostly-vertical drag is left
@@ -272,7 +272,7 @@ export function PhotoStack({
             transform: `scale(${scale})`,
           }}
         >
-          {/* The entrance animates `transform`, so it rides its own element —
+          {/* The entrance animates `transform`, so it rides its own element -
               on the scaled wrapper it would overwrite the scale. */}
           <div
             className="ps-deck"

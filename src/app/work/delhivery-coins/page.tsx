@@ -11,7 +11,7 @@ import { delhiveryCoins as c } from "@/content/delhiveryCoins";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: `${c.title} — ${site.name}`,
+  title: `${c.title} - ${site.name}`,
   description: c.subtitle,
 };
 
@@ -123,7 +123,7 @@ export default function DelhiveryCoinsPage() {
               </div>
             </section>
 
-            {/* ── context — on navy ─────────────────────────── */}
+            {/* ── context - on navy ─────────────────────────── */}
             <section id="context" className="scroll-mt-[96px]">
               <Band tone="black" roomy>
                 <Heading light>{c.context.heading}</Heading>
@@ -140,7 +140,7 @@ export default function DelhiveryCoinsPage() {
               </Band>
             </section>
 
-            {/* ── the program — the answer, on coral ───────── */}
+            {/* ── the program - the answer, on coral ───────── */}
             <section id="program" className="scroll-mt-[96px]">
               <Band tone="plain" floor roomy className={CORAL}>
                 <Intro>
@@ -160,7 +160,7 @@ export default function DelhiveryCoinsPage() {
               </Band>
             </section>
 
-            {/* ── coin design — sketchbook to final mark ─────── */}
+            {/* ── coin design - sketchbook to final mark ─────── */}
             <section id="coin" className="scroll-mt-[96px]">
               <Band tone="cream" roomy>
                 <Intro>
@@ -206,7 +206,7 @@ export default function DelhiveryCoinsPage() {
               </Band>
             </section>
 
-            {/* ── landing page — four dark, then one light, on navy ── */}
+            {/* ── landing page - four dark, then one light, on navy ── */}
             <section id="landing" className="scroll-mt-[96px]">
               <Band tone="black" roomy>
                 <Intro>
@@ -240,7 +240,7 @@ export default function DelhiveryCoinsPage() {
               </Band>
             </section>
 
-            {/* ── checkout — one card, three rounds ──────────── */}
+            {/* ── checkout - one card, three rounds ──────────── */}
             <section id="checkout" className="flex scroll-mt-[96px] flex-col gap-[36px] sm:gap-[56px]">
               <Intro>
                 <Heading>{c.checkout.heading}</Heading>
@@ -293,7 +293,7 @@ export default function DelhiveryCoinsPage() {
               </div>
             </section>
 
-            {/* ── the experience — unlock to audit, on soft coral ── */}
+            {/* ── the experience - unlock to audit, on soft coral ── */}
             <section id="experience" className="scroll-mt-[96px]">
               <Band tone="plain" roomy className={CORAL_SOFT}>
                 <Heading className="max-w-[20ch]">{c.experience.heading}</Heading>
@@ -311,7 +311,7 @@ export default function DelhiveryCoinsPage() {
               </Band>
             </section>
 
-            {/* ── outcome — what shipped, what's open, on navy ── */}
+            {/* ── outcome - what shipped, what's open, on navy ── */}
             <section id="outcome" className="scroll-mt-[96px]">
               <Band tone="black" roomy>
                 <Heading light className="max-w-[20ch]">
@@ -328,7 +328,7 @@ export default function DelhiveryCoinsPage() {
               </Band>
             </section>
 
-            {/* ── reflection — the closing thought, back on coral ── */}
+            {/* ── reflection - the closing thought, back on coral ── */}
             <section id="reflection" className="scroll-mt-[96px]">
               <Band tone="plain" floor roomy className={CORAL}>
                 <div className="flex flex-col gap-[16px] pb-[24px] sm:pb-[56px]">

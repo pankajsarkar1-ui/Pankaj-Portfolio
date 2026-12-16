@@ -24,7 +24,7 @@ export type PopPiece = {
   r: number;
   /** where it ends up: offset in % of the phone's width, scale, tilt */
   to: { x: number; y: number; s?: number; rot?: number; z?: number };
-  /** start somewhere else (export px), hidden, and appear as it lifts — for
+  /** start somewhere else (export px), hidden, and appear as it lifts - for
       parts that live below the visible crop */
   from?: readonly [number, number];
   delay?: number;

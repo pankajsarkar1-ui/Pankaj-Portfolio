@@ -12,7 +12,7 @@ export type BannerLayer = {
   h: number;
   /** Baked-in rotation applied via CSS (deg). Stripes are upright PNGs rotated 30°. */
   rotate?: number;
-  /** transform-origin x/y in % (defaults 0,0) — pivots rotation at the frame's corner. */
+  /** transform-origin x/y in % (defaults 0,0) - pivots rotation at the frame's corner. */
   originX?: number;
   originY?: number;
   /**
@@ -42,7 +42,7 @@ export type Project = {
   /**
    * Below `sm` the banner turns portrait: the artwork moves into a box at the
    * top and the copy stacks under it. Rather than a second set of layers, the
-   * box is a window onto this same stage — a rect in Figma px that the card
+   * box is a window onto this same stage - a rect in Figma px that the card
    * scales up to fill the box. Its proportions also set the box's, so each
    * card's art keeps its own shape instead of being squeezed into one.
    */
@@ -55,7 +55,7 @@ export type Project = {
     /**
      * A single card lifted out of the stripe on hover, sitting exactly over its
      * baked position (render bounds, Figma px), that comes forward before the
-     * live animation reveals — bridging the static → animated handoff.
+     * live animation reveals - bridging the static → animated handoff.
      */
     lift?: { src: string; x: number; y: number; w: number; h: number };
   };
@@ -76,7 +76,7 @@ export const projects: Project[] = [
     },
     // Two upright card stripes exported from Figma (transparent gaps), rotated
     // 30° in CSS and placed so their top-left maps to the Figma instance origin.
-    // On hover they slide along their own axis — S1 (left) up, s2 (right) down.
+    // On hover they slide along their own axis - S1 (left) up, s2 (right) down.
     // s2 renders first (behind); S1 paints on top, matching Figma z-order.
     // S1's PNG has a 60px left margin, offset via originX so it pivots correctly.
     layers: [
@@ -101,7 +101,7 @@ export const projects: Project[] = [
       bg: "#FF6C6C",
       title: "#FFF375",
     },
-    // Coins has no baked static — CoinCardAnimation renders continuously (still
+    // Coins has no baked static - CoinCardAnimation renders continuously (still
     // frame at rest, pointer parallax on hover), so there is no swap to smooth.
     layers: [],
     // The balance card fills the box, so the crop is the animation box itself.

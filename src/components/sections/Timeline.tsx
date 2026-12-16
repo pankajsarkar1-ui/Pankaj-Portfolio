@@ -50,7 +50,7 @@ type Stop = {
 const STOPS: Stop[] = experience.tabs
   .flatMap((tab) =>
     tab.rows.filter((row) => !row.school).map((row) => {
-      const [a, b] = row.period.split("—");
+      const [a, b] = row.period.split(" - ");
       const start = point(a)!;
       const end = point(b);
       const now = end === null;
@@ -60,7 +60,7 @@ const STOPS: Stop[] = experience.tabs
         kind: tab.id === "education" ? ("study" as const) : ("work" as const),
         title: row.title,
         org: row.org,
-        period: row.period.replace("—", "–"),
+        period: row.period,
         year: Math.floor(start.at),
         span: now ? "" : length(start.at, endAt),
         now,

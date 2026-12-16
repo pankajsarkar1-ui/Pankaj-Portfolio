@@ -2,7 +2,7 @@ import { site } from "./site";
 
 /**
  * The hero deck. Each card carries its own headline, so shuffling the stack
- * swaps the line beside it — the first is the day job, the rest are not.
+ * swaps the line beside it - the first is the day job, the rest are not.
  */
 export const heroCards = [
   {

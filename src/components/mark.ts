@@ -1,5 +1,5 @@
 /**
- * Geometry for the personal mark — a geometric lowercase "p" whose bowl can be
+ * Geometry for the personal mark - a geometric lowercase "p" whose bowl can be
  * drawn out to any length. Shared by the nav logo (which stretches on hover)
  * and the homepage intro (which stretches it as a progress bar), so the two
  * cannot drift apart.

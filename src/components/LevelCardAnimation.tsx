@@ -48,7 +48,7 @@ export function LevelCardAnimation({
   /**
    * True when the card sits in the tight mobile crop rather than the roomy
    * landscape banner. The hover "pop" grows the stage 15% from its top-left
-   * corner — fine when the card has space around it, but in the crop it shoves
+   * corner - fine when the card has space around it, but in the crop it shoves
    * the right-hand crown and the summary card past the window edge. So the pop
    * is dropped here; the stage just fills the frame.
    */
@@ -404,7 +404,7 @@ export function LevelCardAnimation({
               </div>
             )}
 
-            {/* A pulsing nudge to tap — mobile only, where there is no hover. */}
+            {/* A pulsing nudge to tap - mobile only, where there is no hover. */}
             {showTapHint ? (
               <div
                 style={{

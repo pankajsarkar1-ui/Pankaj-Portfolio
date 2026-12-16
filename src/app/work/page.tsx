@@ -6,7 +6,7 @@ import { site } from "@/content/site";
 import { work } from "@/content/work";
 
 export const metadata: Metadata = {
-  title: `Work — ${site.name}`,
+  title: `Work - ${site.name}`,
   description: work.intro,
 };
 

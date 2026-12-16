@@ -13,7 +13,7 @@ const cq = (value: number, width: number) => `${(value / width) * 100}cqw`;
 
 /**
  * Below `sm` the card is portrait and its artwork sits in a tight crop window.
- * Some animations behave differently in that box, so they need to know — read
+ * Some animations behave differently in that box, so they need to know - read
  * as an external store to keep the server and first client render in step
  * (both `false`), with the real value arriving without a hydration mismatch.
  */
@@ -27,8 +27,8 @@ const readPortrait = () => window.matchMedia(PORTRAIT_MQ).matches;
 const portraitOnServer = () => false;
 
 /**
- * The banner is one card in two shapes. Landscape from `sm` up — artwork across
- * the whole card with the copy over it — and portrait below, where the artwork
+ * The banner is one card in two shapes. Landscape from `sm` up - artwork across
+ * the whole card with the copy over it - and portrait below, where the artwork
  * sits in a box at the top and the copy stacks underneath.
  *
  * Both draw the same stage. The portrait box is a window onto it (the crop in
@@ -171,7 +171,7 @@ export function BannerCard({ project }: { project: Project }) {
           ) : null}
 
           {/* Coins & Levels render continuously (no static swap): rest = still
-              frame, hover = interactive — so there is no transition to smooth. */}
+              frame, hover = interactive - so there is no transition to smooth. */}
           {anim && (anim.kind === "coins" || anim.kind === "levels" || playing) ? (
             <div
               aria-hidden

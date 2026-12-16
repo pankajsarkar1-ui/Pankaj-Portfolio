@@ -19,7 +19,7 @@ import { orderTracking as c } from "@/content/orderTracking";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: `${c.title} — ${site.name}`,
+  title: `${c.title} - ${site.name}`,
   description: c.subtitle,
 };
 
@@ -446,7 +446,7 @@ export default function OrderTrackingPage() {
                 </ol>
 
                 <div className="mt-[36px] flex flex-col sm:mt-[56px]">
-                  {/* alter ego — as the dialogue it was */}
+                  {/* alter ego - as the dialogue it was */}
                   <div className="grid gap-[22px] border-t border-white/12 py-[30px] lg:grid-cols-[230px_1fr] lg:gap-[48px] lg:py-[44px]">
                     <h3 className="font-display text-[18px] leading-[1.2] font-bold text-white sm:text-[22px]">
                       <span className="mb-[6px] block font-mono text-[13px] font-normal text-accent-lime">{r.plan[0].step}</span>
@@ -475,7 +475,7 @@ export default function OrderTrackingPage() {
                     </div>
                   </div>
 
-                  {/* customer care — why people call, in their words */}
+                  {/* customer care - why people call, in their words */}
                   <div className="grid gap-[22px] border-t border-white/12 py-[30px] lg:grid-cols-[230px_1fr] lg:gap-[48px] lg:py-[44px]">
                     <h3 className="font-display text-[18px] leading-[1.2] font-bold text-white sm:text-[22px]">
                       <span className="mb-[6px] block font-mono text-[13px] font-normal text-accent-lime">{r.plan[1].step}</span>
@@ -520,7 +520,7 @@ export default function OrderTrackingPage() {
                     </div>
                   </div>
 
-                  {/* users — what I asked, who answered, and what the two who opened up said */}
+                  {/* users - what I asked, who answered, and what the two who opened up said */}
                   <div className="grid gap-[22px] border-t border-white/12 pt-[30px] lg:grid-cols-[230px_1fr] lg:gap-[48px] lg:pt-[44px]">
                     <h3 className="font-display text-[18px] leading-[1.2] font-bold text-white sm:text-[22px]">
                       <span className="mb-[6px] block font-mono text-[13px] font-normal text-accent-lime">{r.plan[2].step}</span>
@@ -814,7 +814,7 @@ export default function OrderTrackingPage() {
               </div>
             </section>
 
-            {/* ── impact — the question from the top, answered ──── */}
+            {/* ── impact - the question from the top, answered ──── */}
             <section id="impact" className="scroll-mt-[96px]">
               <Band tone="blue">
                 <div className="grid gap-[40px] lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-[72px]">

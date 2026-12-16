@@ -104,7 +104,7 @@ export function CaseHeroNav() {
       </BackLink>
       <Link href="/" style={{ "--d": "180ms" } as React.CSSProperties} className="intro-rise flex items-center text-ink">
         <Logo className="h-[20px] w-auto sm:h-[24px]" />
-        <span className="sr-only">{site.name} — home</span>
+        <span className="sr-only">{site.name} - home</span>
       </Link>
     </nav>
   );

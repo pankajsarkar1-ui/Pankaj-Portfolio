@@ -190,7 +190,7 @@ export function PillNav() {
             className="flex items-center rounded-full py-[7px] pr-[calc(8px*var(--p))] text-ink transition-opacity hover:opacity-70"
           >
             <Logo still className="h-[calc(16px+4px*(1-var(--p)))] w-auto sm:h-[calc(18px+6px*(1-var(--p)))]" />
-            <span className="sr-only">{site.name} — home</span>
+            <span className="sr-only">{site.name} - home</span>
           </Link>
           <span aria-hidden className="mx-[calc(4px*var(--p))] h-[18px] w-[calc(1px*var(--p))] bg-shell-border" />
         </div>

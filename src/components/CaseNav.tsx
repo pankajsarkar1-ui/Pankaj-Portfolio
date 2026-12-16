@@ -13,8 +13,8 @@ export type CaseSection = { id: string; label: string };
  * still take the highlight. The active chip is kept scrolled into view so the
  * rail stays useful once it overflows on narrow screens.
  *
- * Once the rail is stuck to the top — the point where the hero's own "Back"
- * button has scrolled away — a back CTA unfurls at its left so the way out is
+ * Once the rail is stuck to the top - the point where the hero's own "Back"
+ * button has scrolled away - a back CTA unfurls at its left so the way out is
  * never more than a glance away.
  */
 export function CaseNav({ sections }: { sections: readonly CaseSection[] }) {
@@ -68,7 +68,7 @@ export function CaseNav({ sections }: { sections: readonly CaseSection[] }) {
       aria-label="Case study sections"
       className="sticky top-0 z-30 -mx-[16px] flex items-stretch border-b border-[#ececec] bg-white/85 backdrop-blur-md sm:-mx-[20px]"
     >
-      {/* Back out — unfurls from 0 width once the rail is stuck, so the tabs
+      {/* Back out - unfurls from 0 width once the rail is stuck, so the tabs
           sit undisturbed until the hero's own back button is out of reach. */}
       <div
         className={`grid shrink-0 transition-[grid-template-columns] duration-300 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${

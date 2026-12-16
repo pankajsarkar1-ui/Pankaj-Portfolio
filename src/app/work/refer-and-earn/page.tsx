@@ -11,7 +11,7 @@ import { referAndEarn as c } from "@/content/referAndEarn";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: `${c.title} — ${site.name}`,
+  title: `${c.title} - ${site.name}`,
   description: c.subtitle,
 };
 
@@ -126,7 +126,7 @@ export default function ReferAndEarnPage() {
               </div>
             </section>
 
-            {/* ── how it works — three steps, then a game ───── */}
+            {/* ── how it works - three steps, then a game ───── */}
             <section id="solution" className="scroll-mt-[96px]">
               <Band tone="cream" roomy>
                 <Heading className="max-w-[20ch]">{c.solution.heading}</Heading>
@@ -159,7 +159,7 @@ export default function ReferAndEarnPage() {
               </Band>
             </section>
 
-            {/* ── ideation — three directions and the final, on navy ── */}
+            {/* ── ideation - three directions and the final, on navy ── */}
             <section id="ideation" className="scroll-mt-[96px]">
               <Band tone="black" roomy>
                 <Intro>
@@ -184,7 +184,7 @@ export default function ReferAndEarnPage() {
               </Band>
             </section>
 
-            {/* ── design breakdown — the whole page, annotated ── */}
+            {/* ── design breakdown - the whole page, annotated ── */}
             <section id="breakdown" className="flex scroll-mt-[96px] flex-col gap-[36px] sm:gap-[56px]">
               <Heading className="max-w-[20ch]">{c.breakdown.heading}</Heading>
               <div className="grid gap-[32px] lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start lg:gap-[64px]">
@@ -229,7 +229,7 @@ export default function ReferAndEarnPage() {
               </div>
             </section>
 
-            {/* ── levels — a crown every five, on purple ─────── */}
+            {/* ── levels - a crown every five, on purple ─────── */}
             <section id="levels" className="flex scroll-mt-[96px] flex-col gap-[48px] sm:gap-[72px]">
               <Band tone="plain" floor roomy className={PURPLE}>
                 <Intro>
@@ -269,7 +269,7 @@ export default function ReferAndEarnPage() {
               </div>
             </section>
 
-            {/* ── the new user — invite to wallet, on soft pink ── */}
+            {/* ── the new user - invite to wallet, on soft pink ── */}
             <section id="new-user" className="scroll-mt-[96px]">
               <Band tone="plain" roomy className={PINK_SOFT}>
                 <Heading className="max-w-[20ch]">{c.newUser.heading}</Heading>
@@ -281,7 +281,7 @@ export default function ReferAndEarnPage() {
               </Band>
             </section>
 
-            {/* ── touchpoints — where intent peaks ───────────── */}
+            {/* ── touchpoints - where intent peaks ───────────── */}
             <section id="touchpoints" className="flex scroll-mt-[96px] flex-col gap-[36px] sm:gap-[56px]">
               <Intro>
                 <Heading className="max-w-[20ch]">{c.touchpoints.heading}</Heading>
@@ -294,7 +294,7 @@ export default function ReferAndEarnPage() {
               </ol>
             </section>
 
-            {/* ── results — on navy ─────────────────────────── */}
+            {/* ── results - on navy ─────────────────────────── */}
             <section id="results" className="scroll-mt-[96px]">
               <Band tone="black" roomy>
                 <div className="flex flex-col gap-[12px]">
@@ -314,7 +314,7 @@ export default function ReferAndEarnPage() {
               </Band>
             </section>
 
-            {/* ── what's next — the closing thought, on purple ── */}
+            {/* ── what's next - the closing thought, on purple ── */}
             <section aria-label={c.results.next.title}>
               <Band tone="plain" floor roomy className={PURPLE}>
                 <div className="flex flex-col gap-[16px] pb-[24px] sm:pb-[56px]">

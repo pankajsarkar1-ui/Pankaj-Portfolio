@@ -203,7 +203,7 @@ function Timeline({ done }: { done: boolean }) {
         </div>
       </Row>
 
-      {/* On the Way — the row that collapses once delivered */}
+      {/* On the Way - the row that collapses once delivered */}
       <Row
         dot={
           <div
@@ -499,7 +499,7 @@ function Timeline({ done }: { done: boolean }) {
                     letterSpacing: "-.01em",
                   }}
                 >
-                  Next Stop — Adilabad
+                  Next Stop - Adilabad
                 </div>
                 <div
                   style={{

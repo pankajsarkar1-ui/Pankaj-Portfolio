@@ -1,6 +1,6 @@
 /**
  * Case study copy for Refer & Earn, from the Figma case study frame ("Refer &
- * Earn — Case study", Practice DS). Screens are 2× exports of each phone's
+ * Earn - Case study", Practice DS). Screens are 2× exports of each phone's
  * Screen node; the crowns are the transparent originals from the final design
  * file (08 - Referral, Assets). Results are the program's own Jan–May 2026 data.
  */

@@ -58,13 +58,13 @@ const INTRO_GATE = `(function(){try{
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.sarkarpankaj.com"),
-  title: `${site.name} — ${site.role}`,
+  title: `${site.name} - ${site.role}`,
   description: site.summary,
   // The share card itself comes from opengraph-image.tsx beside this file.
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: `${site.name} — ${site.role}`,
+    title: `${site.name} - ${site.role}`,
     description: site.summary,
   },
   twitter: { card: "summary_large_image" },

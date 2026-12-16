@@ -34,7 +34,7 @@ export function Nav() {
           }`}
         >
           <Logo className="h-[20px] w-auto sm:h-[24px]" />
-          <span className="sr-only">{site.name} — home</span>
+          <span className="sr-only">{site.name} - home</span>
         </Link>
 
         <ul className="hidden gap-[48px] text-[15px] font-medium text-ink-nav md:flex">
@@ -82,7 +82,7 @@ export function Nav() {
             onClick={() => setOpen(!open)}
             className="relative z-10 flex h-[36px] w-[36px] items-center justify-center rounded-full transition-colors hover:bg-[#f0f0f0] md:hidden"
           >
-            {/* Two bars that swing into an X — each rotates about its own centre
+            {/* Two bars that swing into an X - each rotates about its own centre
                 and slides to the middle, so the change is one motion, not a
                 swap. Two rungs, not three: the mark it sits beside is light. */}
             <svg width="22" height="22" viewBox="0 0 18 18" fill="none" aria-hidden>

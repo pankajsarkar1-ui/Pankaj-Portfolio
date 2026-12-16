@@ -51,7 +51,7 @@ export const beyondWork = {
         { id: "comin-21-intro", caption: "Comin’21 Intro", poster: "/assets/beyond/motion/comin-21-intro.jpg", video: "/assets/video/comin-21-intro.mp4", width: 521 },
         { id: "koshtak", caption: "Koshtak", poster: "/assets/beyond/motion/koshtak.jpg", video: "/assets/video/koshtak.mp4", width: 513 },
         { id: "exploding-shapes", caption: "Exploding Shapes", poster: "/assets/beyond/motion/exploding-shapes.jpg", video: "/assets/video/exploding-shapes.mp4", width: 289.333 },
-        { id: "koshthak-film", caption: "Koshthak — a life within the brackets", poster: "/assets/beyond/motion/koshthak-film.jpg", youtubeId: "gGpJOv8jSGs", width: 521 },
+        { id: "koshthak-film", caption: "Koshthak - a life within the brackets", poster: "/assets/beyond/motion/koshthak-film.jpg", youtubeId: "gGpJOv8jSGs", width: 521 },
         { id: "19-er-gondi", caption: "19 er gondi", poster: "/assets/beyond/motion/19-er-gondi-film.jpg", youtubeId: "_ONHIhNsmsQ", width: 521 },
       ],
     },

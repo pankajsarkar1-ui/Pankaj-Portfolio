@@ -1,6 +1,6 @@
 /**
  * Case study copy for Delhivery Coins, taken from the Figma case study frame
- * ("Delhivery Coins — Case study", Practice DS). Short lines, structured data
+ * ("Delhivery Coins - Case study", Practice DS). Short lines, structured data
  * for the visuals. Image paths point at 2× exports from that frame (coins at 3×).
  */
 
@@ -51,7 +51,7 @@ export const delhiveryCoins = {
     ],
   },
 
-  /** The program as shipped — the answer to the three numbers above. */
+  /** The program as shipped - the answer to the three numbers above. */
   program: {
     heading: "The program, in four numbers",
     body: "A weekly ₹300 order now earns 9 coins, so a shipper can redeem by their second booking.",

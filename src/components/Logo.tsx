@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { MARK_BOX, MARK_STRETCH, markPath } from "@/components/mark";
 
 /**
- * The personal mark — a geometric lowercase "p" that pulls its bowl out on
+ * The personal mark - a geometric lowercase "p" that pulls its bowl out on
  * hover and springs back on leave.
  *
  * The stretch is geometry, not a transform: scaling on X would fatten the stem

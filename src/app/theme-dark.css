@@ -6,7 +6,7 @@
    the nav, and the init script, and the site is light-only again.
 
    The already-dark sections (AI, Contact) and the brand-coloured banner
-   cards keep their own palettes — they read fine on a dark page. */
+   cards keep their own palettes - they read fine on a dark page. */
 
 html[data-theme="dark"] {
   color-scheme: dark;

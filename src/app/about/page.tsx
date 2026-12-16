@@ -8,7 +8,7 @@ import { profile } from "@/content/profile";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: `About — ${site.name}`,
+  title: `About - ${site.name}`,
   description: profile.description,
 };
 

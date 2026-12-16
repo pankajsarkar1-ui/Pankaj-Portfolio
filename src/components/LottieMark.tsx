@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import type { AnimationItem } from "lottie-web";
 
 /**
- * A small looping Lottie used as an icon — the coffee in the nav, the drinks in
+ * A small looping Lottie used as an icon - the coffee in the nav, the drinks in
  * the contact footer.
  *
  * The player is a real dependency, so it is imported lazily and the animations
@@ -13,7 +13,7 @@ import type { AnimationItem } from "lottie-web";
  * Under reduced motion it renders a single still frame and never replays.
  */
 
-/** Beat between plays — a periodic wink rather than a constant loop. */
+/** Beat between plays - a periodic wink rather than a constant loop. */
 const REPLAY_DELAY_MS = 4000;
 /**
  * Share of the frame the artwork's HEIGHT should fill once cropped.
@@ -35,7 +35,7 @@ const SAMPLES = 12;
  * The extent is measured from the drawn paths with getBoundingClientRect, not
  * getBBox: getBBox reports each element in its own user space, so results from
  * groups carrying different transforms cannot be combined, and it ignores
- * stroke — which on line art hangs outside the geometry. Sampling across frames
+ * stroke - which on line art hangs outside the geometry. Sampling across frames
  * catches parts that are not drawn at frame 0, such as trimmed steam.
  */
 function fitToArtwork(anim: AnimationItem, svg: SVGSVGElement, scale: number) {
@@ -53,9 +53,9 @@ function fitToArtwork(anim: AnimationItem, svg: SVGSVGElement, scale: number) {
 
   /**
    * Each sampled frame's own extent, rather than the union of them all. A
-   * union is set by whatever the animation does at its most extreme — the
+   * union is set by whatever the animation does at its most extreme - the
    * cheers throws out impact marks on the clink, the coffee's steam reaches
-   * its highest — and sizing to that shrinks the mark for the whole of the
+   * its highest - and sizing to that shrinks the mark for the whole of the
    * rest of the loop. The middle frame is what the eye actually settles on.
    */
   const frames: Array<{ h: number; cx: number; cy: number }> = [];
@@ -65,7 +65,7 @@ function fitToArtwork(anim: AnimationItem, svg: SVGSVGElement, scale: number) {
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     for (const path of svg.querySelectorAll("path")) {
       // Lottie parks hidden and empty shapes far off-canvas, and their rects
-      // are fractionally non-zero rather than exactly zero — left in, a single
+      // are fractionally non-zero rather than exactly zero - left in, a single
       // one of them swallows the whole measurement.
       if (path.closest("defs, clipPath, mask")) continue;
       const r = path.getBoundingClientRect();
@@ -116,7 +116,7 @@ export function LottieMark({
 }: {
   src: string;
   className?: string;
-  /** Fine trim on the fitted size — 0.8 renders the mark a fifth smaller. */
+  /** Fine trim on the fitted size - 0.8 renders the mark a fifth smaller. */
   scale?: number;
 }) {
   const hostRef = useRef<HTMLDivElement>(null);

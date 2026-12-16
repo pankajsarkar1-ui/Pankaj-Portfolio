@@ -7,7 +7,7 @@ import { site } from "@/content/site";
  * The share card: what LinkedIn, WhatsApp and Slack show when the site is
  * pasted. Rendered once at build time in the site's own type (Satoshi throughout), from the portrait card the hero deck already uses.
  */
-export const alt = `${site.name} — ${site.role}`;
+export const alt = `${site.name} - ${site.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

@@ -27,7 +27,7 @@ export function CopyButton({
     try {
       await navigator.clipboard.writeText(value);
     } catch {
-      return; // denied or unsupported — leave the mailto link as the fallback
+      return; // denied or unsupported - leave the mailto link as the fallback
     }
     setCopied(true);
     if (timer.current) clearTimeout(timer.current);
