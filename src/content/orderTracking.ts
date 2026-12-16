@@ -21,26 +21,6 @@ export const orderTracking = {
     { label: "Duration", value: "3 months" },
   ],
 
-  /** The case in three lines: what an interviewer should be able to repeat back. */
-  overview: {
-    items: [
-      {
-        label: "The problem",
-        body: "“Where is my package?” drove most of our support volume. Tracking only reported the last scan, so the moment a parcel slowed down, the page went quiet and customers contacted support.",
-      },
-      {
-        label: "What I did",
-        body: "Led research with support, operations and customers, and reframed tracking around a promise instead of a log. Designed one system for app and web: a map, a tracking card and a timeline, with a state for every way a delivery goes wrong.",
-      },
-      {
-        label: "The outcome",
-        body: "“Where is my order?” tickets fell by about 40%, and moving to Delhivery Maps cut map costs by 90%. Customers get a date they can plan around, and a reason whenever it moves.",
-      },
-    ],
-    /** DRAFT: the user confirms the team. */
-    role: "I owned the design end to end: research, framing, interaction and visual design, prototyping and handoff, working with product, engineering, customer support and operations.",
-  },
-
   problem: {
     heading: "3M+ shipments a day. One question.",
     lede: "If you've ordered from Amazon, Flipkart, Myntra or Meesho, Delhivery has probably carried a parcel to your door. The order belongs to the brand. The wait belongs to us.",

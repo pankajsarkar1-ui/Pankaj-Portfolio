@@ -6,13 +6,29 @@
  * app is the Figma Make build in public/prototypes/order-tracking, loaded with
  * ?embed=1 so it hides its own switcher and takes orders by postMessage:
  * { type: "tracking:go", index } in, "tracking:ready" / "tracking:state" out.
- * The phone keeps the app at its designed 360×780 and scales it on phones.
+ * The phone keeps the app at its designed 360×780 and scales it on phones;
+ * on desktop it scales to the window's height, so the whole player fits on screen.
  */
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Icon } from "@/components/case/CaseIcons";
 
 type State = { label: string; group: string; note: string };
+
+/** Room the phone can't use on desktop: the sticky section nav, breathing room, the link below. */
+const CHROME = 180;
+/** The framed phone's full height at scale 1: the app plus the 8px frame. */
+const PHONE_H = 796;
+
+const onResize = (cb: () => void) => {
+  window.addEventListener("resize", cb);
+  return () => window.removeEventListener("resize", cb);
+};
+/** Tablet and up: the scale that fits the phone in the window's height (null leaves the phone sizes from CSS). */
+const fitScale = () =>
+  window.matchMedia("(min-width: 640px)").matches
+    ? Math.max(0.6, Math.min(1, Math.floor(((window.innerHeight - CHROME) / PHONE_H) * 100) / 100))
+    : null;
 
 export function PrototypePlayer({
   src,
@@ -29,6 +45,7 @@ export function PrototypePlayer({
   const frame = useRef<HTMLIFrameElement>(null);
   const [active, setActive] = useState(0);
   const want = useRef(0);
+  const scale = useSyncExternalStore(onResize, fitScale, () => null);
 
   const send = useCallback((index: number) => {
     frame.current?.contentWindow?.postMessage({ type: "tracking:go", index }, window.location.origin);
@@ -65,7 +82,7 @@ export function PrototypePlayer({
         className={
           chip
             ? `flex shrink-0 snap-start items-center gap-[8px] rounded-full px-[12px] py-[8px] text-[13px] font-semibold whitespace-nowrap transition-colors ${on ? "bg-ink text-white" : "bg-white text-ink"}`
-            : `group flex w-full items-start gap-[12px] rounded-[14px] px-[12px] py-[10px] text-left transition-colors ${on ? "bg-ink text-white" : "text-ink hover:bg-white"}`
+            : `group flex w-full items-start gap-[10px] rounded-[12px] px-[10px] py-[7px] text-left transition-colors ${on ? "bg-ink text-white" : "text-ink hover:bg-white"}`
         }
       >
         <span
@@ -79,7 +96,7 @@ export function PrototypePlayer({
           s.label
         ) : (
           <span className="flex min-w-0 flex-col gap-[2px] pt-[2px]">
-            <span className="text-[15px] leading-[1.3] font-semibold">{s.label}</span>
+            <span className="text-[14px] leading-[1.3] font-semibold">{s.label}</span>
             {on ? <span className="text-[13px] leading-[1.45] text-white/70">{s.note}</span> : null}
           </span>
         )}
@@ -88,7 +105,7 @@ export function PrototypePlayer({
   };
 
   return (
-    <div className="grid gap-[28px] lg:grid-cols-[minmax(0,400px)_auto] lg:items-center lg:justify-between lg:gap-[64px]">
+    <div className="grid gap-[28px] lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-[48px]">
       {/* the intro, then the states: a list beside the phone from lg, a chip row above it before that */}
       <div className="flex min-w-0 flex-col gap-[20px] max-lg:order-1 lg:gap-[28px]">
         {children}
@@ -96,14 +113,21 @@ export function PrototypePlayer({
           {states.map((s, i) => item(s, i, true))}
         </div>
         <p className="text-[14px] leading-[1.5] text-ink-body lg:hidden">{states[active]?.note}</p>
-        <div className="flex flex-col gap-[18px] max-lg:hidden">
-          {groups.map((g) => (
-            <div key={g} className="flex flex-col gap-[4px]">
-              <span className="px-[12px] pb-[4px] font-mono text-[12px] tracking-[0.04em] text-accent uppercase">{g}</span>
-              {states.map((s, i) => (s.group === g ? item(s, i, false) : null))}
-            </div>
-          ))}
-          <div className="flex gap-[8px] px-[12px]">
+        <div className="flex flex-col gap-[16px] max-lg:hidden">
+          {/* two columns, so the list stays within the phone's height: the happy flow, then the rest */}
+          <div className="grid grid-cols-2 items-start gap-x-[8px]">
+            {[groups.slice(0, 1), groups.slice(1)].map((col, c) => (
+              <div key={c} className="flex flex-col gap-[14px]">
+                {col.map((g) => (
+                  <div key={g} className="flex flex-col gap-[2px]">
+                    <span className="px-[10px] pb-[4px] font-mono text-[12px] tracking-[0.04em] text-accent uppercase">{g}</span>
+                    {states.map((s, i) => (s.group === g ? item(s, i, false) : null))}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+          <div className="flex gap-[8px] px-[10px]">
             <button
               type="button"
               onClick={() => go(active - 1)}
@@ -126,7 +150,10 @@ export function PrototypePlayer({
 
       {/* the app, at its designed size, scaled down on phones */}
       <div className="flex flex-col items-center gap-[14px] max-lg:order-2">
-        <div className="relative h-[calc(780px*var(--s)+16px)] w-[calc(360px*var(--s)+16px)] overflow-hidden rounded-[44px] border-[8px] border-ink bg-white shadow-[0_30px_60px_-30px_rgba(0,0,0,0.45)] [--s:0.79] sm:[--s:1]">
+        <div
+          style={scale === null ? undefined : ({ "--s": scale } as React.CSSProperties)}
+          className="relative h-[calc(780px*var(--s)+16px)] w-[calc(360px*var(--s)+16px)] overflow-hidden rounded-[44px] border-[8px] border-ink bg-white shadow-[0_30px_60px_-30px_rgba(0,0,0,0.45)] [--s:0.79] sm:[--s:1]"
+        >
           <iframe
             ref={frame}
             src={`${src}?embed=1`}

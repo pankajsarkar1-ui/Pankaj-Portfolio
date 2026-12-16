@@ -24,7 +24,6 @@ export const metadata: Metadata = {
 };
 
 const SECTIONS: readonly CaseSection[] = [
-  { id: "overview", label: "Overview" },
   { id: "problem", label: "Problem" },
   { id: "goals", label: "Goals" },
   { id: "research", label: "Research" },
@@ -220,32 +219,6 @@ export default function OrderTrackingPage() {
           <CaseNav sections={SECTIONS} />
 
           <div className="mt-[48px] flex min-w-0 flex-col gap-[80px] sm:mt-[80px] sm:gap-[136px]">
-            {/* ── overview: the case in three lines ────────────── */}
-            <section id="overview" className="flex scroll-mt-[96px] flex-col gap-[20px] sm:gap-[24px]">
-              <ol className="grid gap-[12px] lg:grid-cols-3">
-                {c.overview.items.map((it, i) => {
-                  const outcome = i === c.overview.items.length - 1;
-                  return (
-                    <li
-                      key={it.label}
-                      className={`flex flex-col gap-[12px] rounded-[var(--radius-tile)] p-[22px] sm:p-[28px] ${
-                        outcome ? "bg-accent text-white" : "bg-beyond-surface text-ink"
-                      }`}
-                    >
-                      <span className={`font-mono text-[12px] tracking-[0.04em] uppercase ${outcome ? "text-accent-lime" : "text-accent"}`}>
-                        0{i + 1} · {it.label}
-                      </span>
-                      <p className={`text-[16px] leading-[1.55] ${outcome ? "text-white" : "text-ink"}`}>{it.body}</p>
-                    </li>
-                  );
-                })}
-              </ol>
-              <p className="max-w-[72ch] text-[15px] leading-[1.6] text-ink-body sm:text-[16px]">
-                <span className="font-semibold text-ink">My role. </span>
-                {c.overview.role}
-              </p>
-            </section>
-
             {/* ── problem ───────────────────────────────────── */}
             <section id="problem" className="flex scroll-mt-[96px] flex-col gap-[28px] sm:gap-[40px]">
               {/* the heading sets the question up and it lands right under it */}
