@@ -65,7 +65,7 @@ export const projects: Project[] = [
   {
     id: "order-tracking",
     title: "Unified Order\nTracking System",
-    subtitle: "Redesigned tracking for 3M+ daily users. Won Delhivery's Bar Raiser award.",
+    subtitle: "Redesigned tracking for ~300K daily users across 3M+ shipments a day. Won Delhivery's Bar Raiser award.",
     readLabel: "Read case study · 4 min →",
     href: "/work/order-tracking",
     design: { w: 1000, h: 437 },

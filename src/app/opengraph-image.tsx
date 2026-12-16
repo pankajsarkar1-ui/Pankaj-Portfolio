@@ -55,7 +55,7 @@ export default async function OpenGraphImage() {
               <span>Designer at Delhivery</span>
             </div>
             <div style={{ display: "flex", flexDirection: "column", marginTop: 28, fontSize: 28, lineHeight: 1.4, color: "#555555" }}>
-              <span>Order tracking for 3M+ people a day.</span>
+              <span>Order tracking for 3M+ shipments a day.</span>
               <span>MDes, IIT Delhi.</span>
             </div>
             <div style={{ marginTop: 44, fontSize: 26, fontWeight: 500, color: "#4354ee" }}>sarkarpankaj.com</div>

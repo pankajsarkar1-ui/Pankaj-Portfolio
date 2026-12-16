@@ -13,10 +13,10 @@ export const orderTracking = {
   slug: "order-tracking",
   title: "Unified Order Tracking System",
   subtitle:
-    "Tracking told 3M+ people a day where their parcel had been. I redesigned it to tell them when it will arrive, and why, whenever that changes.",
+    "Delhivery moves 3M+ shipments a day, and ~300K people track them on the app. Tracking told them where their parcel had been. I redesigned it to tell them when it will arrive, and why, whenever that changes.",
   meta: [
     { label: "Role", value: "Lead Product Designer" },
-    { label: "Scale", value: "3M+ daily users" },
+    { label: "Scale", value: "3M+ shipments · ~300K users a day" },
     { label: "Platforms", value: "Android · iOS · Web" },
     { label: "Duration", value: "3 months" },
   ],
@@ -34,7 +34,7 @@ export const orderTracking = {
       },
       {
         label: "The outcome",
-        body: "Ticket creation fell by half. Customers get a date they can plan around, and a reason whenever it moves.",
+        body: "“Where is my order?” tickets fell by about 40%, and moving to Delhivery Maps cut map costs by 90%. Customers get a date they can plan around, and a reason whenever it moves.",
       },
     ],
     /** DRAFT: the user confirms the team. */
@@ -42,7 +42,7 @@ export const orderTracking = {
   },
 
   problem: {
-    heading: "3M+ users a day. One question.",
+    heading: "3M+ shipments a day. One question.",
     lede: "If you've ordered from Amazon, Flipkart, Myntra or Meesho, Delhivery has probably carried a parcel to your door. The order belongs to the brand. The wait belongs to us.",
     question: "Where is my package?",
     moment: {
@@ -323,15 +323,7 @@ export const orderTracking = {
     heading: "Built from four parts",
     intro: "Direction C, built as a component system. Four parts, each answering one question, each with a state for every way a delivery goes.",
     /** Principle ids each part answers, from `insights.items`. */
-    answers: { map: [3, 2], card: [1], timeline: [2, 3], instructions: [], edge: [2] },
-    /** The assembled screen, and where each part sits on it (percent of its height). */
-    screen: {
-      src: "/assets/work/tracking/parts/screen.webp",
-      w: 360,
-      h: 1212,
-      alt: "The tracking screen: the map on top, the tracking card under it, the timeline below, and delivery instructions at the bottom",
-      bands: { map: [0.6, 24.4], card: [25, 46.6], timeline: [47.6, 86.3], instructions: [87.6, 99.8] },
-    },
+    answers: { map: [3, 2], card: [1], timeline: [2, 3], instructions: [] },
     parts: [
       {
         id: "map",
@@ -413,22 +405,7 @@ export const orderTracking = {
     ],
   },
 
-  edge: {
-    heading: "Built for when it goes wrong",
-    body: "The happy flow was never the hard part. Every edge case needed its own state — on the same three surfaces.",
-    image: "/assets/work/tracking/delay.png",
-    alt: "Delay state, with the late stretch of the timeline turned yellow",
-    cases: [
-      { id: "delay", label: "Delay" },
-      { id: "lost", label: "Lost" },
-      { id: "weight", label: "Weight mismatch" },
-      { id: "payment", label: "Incomplete payment" },
-      { id: "returns", label: "Returns" },
-      { id: "refunds", label: "Refunds" },
-      { id: "reattempt", label: "Reattempts" },
-      { id: "otp", label: "OTP" },
-    ],
-  },
+
 
   /** From the user's Figma Make prototype write-up (shipment-tracking-prototype.md). */
   prototype: {
@@ -456,22 +433,46 @@ export const orderTracking = {
     ],
   },
 
+  /** The same system on the web: delhivery.com/tracking on desktop and mobile web. */
+  web: {
+    heading: "One system, every screen",
+    body: "The same map, card and timeline run on the desktop site and on mobile web, so customers get the same answer wherever they track.",
+    desktop: {
+      src: "/assets/work/tracking/web-desktop.webp",
+      w: 1600,
+      h: 1363,
+      alt: "Tracking on delhivery.com in a desktop browser: the map with the route, the expected pickup date card and the timeline, beside a promo banner",
+      label: "Desktop web",
+    },
+    mobile: {
+      src: "/assets/work/tracking/web-mobile.webp",
+      w: 360,
+      h: 904,
+      alt: "The same tracking page on mobile web: the map, the expected pickup date card and the Tracking and Order Details tabs",
+      label: "Mobile web",
+    },
+  },
+
+  /** Outcome figures from the user's post-launch report (Delhivery, released 4 Feb). */
   impact: {
     question: "Where is my package?",
     lead: "The question that drove most of our support volume",
     answer: "now answers itself on the page.",
-    stat: "50%",
-    statLabel: "reduction in ticket creation",
-    /** The other measures from Goals; null until the user adds the figure. */
-    secondary: [
-      { label: "Tracking-page revisits per order", value: null as string | null, placeholder: "−xx%", unit: "change per order" },
-      { label: "Delivery-date accuracy", value: null as string | null, placeholder: "xx%", unit: "of dates kept" },
-      { label: "App rating", value: null as string | null, placeholder: "x.x → x.x", unit: "before → after" },
+    stat: "~40%",
+    statLabel: "fewer “where is my order?” tickets",
+    /** WISMO tickets: per day and in the month. April covers 1–19 Apr only. */
+    tickets: [
+      { month: "Dec", perDay: 4351, total: 134894, after: false },
+      { month: "Jan", perDay: 3287, total: 101927, after: false },
+      { month: "Feb", perDay: 1997, total: 55941, after: true, note: "released 4 Feb" },
+      { month: "Mar", perDay: 2104, total: 63133, after: true },
+      { month: "Apr", perDay: 2507, total: 47635, after: true, note: "1–19 Apr" },
     ],
-    shipped: [
-      { figure: "3", label: "surfaces on one system" },
-      { figure: "6", label: "journey states" },
-      { figure: "8", label: "edge-case states" },
+    launch: "Launch · 4 Feb",
+    caption: "Tickets a day. Even as volume came back in March and April, it stayed 42% below the December peak.",
+    secondary: [
+      { value: "90%", label: "lower map-provider costs", unit: "Delhivery Maps · ~$108K saved a year" },
+      { value: "~300K", label: "people track on the app every day", unit: "across 3M+ shipments a day" },
     ],
   },
 

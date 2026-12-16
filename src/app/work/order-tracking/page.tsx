@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { CaseNav, type CaseSection } from "@/components/CaseNav";
 import { MoreWork } from "@/components/MoreWork";
-import { Icon, type IconName } from "@/components/case/CaseIcons";
+import { Icon } from "@/components/case/CaseIcons";
 import { Band, CaseHeroNav, FactStrip, Heading, Shell } from "@/components/case/CasePrimitives";
 import { EscalationThread } from "@/components/case/EscalationThread";
 import { EtaDrift } from "@/components/case/EtaDrift";
@@ -11,11 +11,10 @@ import { ParcelArt, TicketsArt } from "@/components/case/GoalArt";
 import { PrototypePlayer } from "@/components/case/PrototypePlayer";
 import { KnowledgeGap } from "@/components/case/KnowledgeGap";
 import { PlatformShots } from "@/components/case/PlatformShots";
-import { ScenePlaceholder, ShotPlaceholder, Tbd } from "@/components/case/Placeholders";
-import { PopScreens } from "@/components/case/PopScreens";
+import { ScenePlaceholder, ShotPlaceholder } from "@/components/case/Placeholders";
 import { StoryTrack } from "@/components/case/StoryTrack";
 import { TrackingStates } from "@/components/case/TrackingStates";
-import { TicketBars } from "@/components/case/TicketBars";
+import { TicketTrend } from "@/components/case/TicketTrend";
 import { orderTracking as c } from "@/content/orderTracking";
 import { site } from "@/content/site";
 
@@ -36,15 +35,6 @@ const SECTIONS: readonly CaseSection[] = [
   { id: "learnings", label: "Learnings" },
 ];
 
-/**
- * Intrinsic size of each export. The screens were rendered to a common height
- * but differ in width, so these have to be exact — a shared guess reserves the
- * wrong box and every image shifts the page as it loads.
- */
-const DIMS: Record<string, { w: number; h: number }> = {
-  "/assets/work/tracking/delay.png": { w: 1092, h: 3915 },
-};
-
 function Verdict({ children }: { children: React.ReactNode }) {
   return (
     <p className="flex items-start gap-[10px] text-[16px] leading-[1.4] font-semibold text-accent-lime sm:text-[18px]">
@@ -64,35 +54,6 @@ function PartNumber({ n }: { n: number }) {
 }
 
 /** The assembled screen, with its four parts outlined and numbered. */
-function ExplodedScreen() {
-  const s = c.anatomy.screen;
-  return (
-    <figure className="relative mx-auto w-full max-w-[264px]">
-      <div className="overflow-hidden rounded-[30px] border-[6px] border-ink bg-white shadow-[0_30px_60px_-30px_rgba(0,0,0,0.45)]">
-        <Image src={s.src} alt={s.alt} width={s.w} height={s.h} sizes="264px" className="block h-auto w-full" />
-      </div>
-      {/* outlines sit inside the 6px frame, so their percents match the screenshot's */}
-      <div aria-hidden className="pointer-events-none absolute inset-[6px]">
-        {c.anatomy.parts.map((pt, i) => {
-          const [a, b] = s.bands[pt.id as keyof typeof s.bands];
-          return (
-            <span
-              key={pt.id}
-              className="absolute -inset-x-px rounded-[14px] border-2 border-accent bg-accent/[0.06]"
-              style={{ top: `${a}%`, height: `${b - a}%` }}
-            >
-              <span className="absolute top-1/2 -right-[22px] -translate-y-1/2">
-                <PartNumber n={i + 1} />
-              </span>
-            </span>
-          );
-        })}
-      </div>
-    </figure>
-  );
-}
-
-/** A part's real states from the component library, captioned; a swipe row on phones. */
 function States({
   items,
   cols,
@@ -728,33 +689,13 @@ export default function OrderTrackingPage() {
 
             </section>
 
-            {/* ── the solution: four parts, the prototype, the edges ── */}
+            {/* ── the solution: four parts, the prototype, then the web ── */}
             <div id="solution" className="flex scroll-mt-[96px] flex-col gap-[80px] sm:gap-[136px]">
             {/* ── anatomy: four parts, each a question, each with its states ── */}
             <section id="anatomy" className="flex scroll-mt-[96px] flex-col gap-[40px] sm:gap-[64px]">
               <div className="flex flex-col gap-[14px] sm:gap-[18px]">
                 <Heading>{c.anatomy.heading}</Heading>
                 <p className="max-w-[56ch] text-[16px] leading-[1.6] text-ink-body sm:text-[18px]">{c.anatomy.intro}</p>
-              </div>
-
-              {/* the screen, taken apart: each part outlined and numbered */}
-              <div className="grid gap-[32px] rounded-[var(--radius-card)] bg-beyond-surface p-[24px] sm:p-[48px] lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:items-center lg:gap-[72px] lg:p-[64px]">
-                <ExplodedScreen />
-                <ol className="flex flex-col divide-y divide-shell-border">
-                  {c.anatomy.parts.map((pt, i) => (
-                    <li key={pt.id}>
-                      <a href={`#part-${pt.id}`} className="group flex items-start gap-[16px] py-[20px] sm:gap-[20px] sm:py-[24px]">
-                        <PartNumber n={i + 1} />
-                        <span className="flex min-w-0 flex-1 flex-col gap-[6px]">
-                          <span className="font-mono text-[12px] tracking-[0.04em] text-accent uppercase">{pt.title}</span>
-                          <span className="font-display text-[18px] leading-[1.2] font-bold text-ink sm:text-[22px]">{pt.question}</span>
-                          <span className="text-[15px] leading-[1.55] text-ink-body">{pt.body}</span>
-                        </span>
-                        <Icon name="arrow" className="mt-[4px] size-[18px] shrink-0 rotate-90 text-ink-body transition-transform group-hover:translate-y-[3px]" />
-                      </a>
-                    </li>
-                  ))}
-                </ol>
               </div>
 
               {/* each part: what it answers, how it behaves, and its real states */}
@@ -816,52 +757,40 @@ export default function OrderTrackingPage() {
               </div>
             </section>
 
-            {/* ── edge cases ────────────────────────────────── */}
-            <section id="edge" className="scroll-mt-[96px]">
-              <div className="flex flex-col gap-[32px] lg:flex-row lg:items-center lg:gap-[72px]">
-                {/* the delay screen, its alert and the rain chip lifting off */}
-                <div className="mx-auto w-full max-w-[440px] shrink-0 lg:mx-0">
-                  <PopScreens
-                    aspect={0.82}
-                    stageWidth={440}
-                    panel={{ className: "rounded-[var(--radius-tile)] bg-[linear-gradient(180deg,#f3f4fe_0%,#e9ecfc_100%)] ring-1 ring-inset ring-[#e1e5fb]", top: 12, bottom: 6 }}
-                    screens={[
-                      {
-                        src: c.edge.image,
-                        ...DIMS[c.edge.image],
-                        alt: c.edge.alt,
-                        crop: 3100,
-                        x: 29, y: 2, width: 42, rot: 0,
-                        pieces: [
-                          { box: [6, 262, 1086, 468], r: 30, to: { x: -14, y: -4, s: 1.03, rot: -1.5, z: 60 } },
-                          { box: [308, 807, 801, 893], r: 43, to: { x: 20, y: 2, s: 1.15, rot: 1.5, z: 50 } },
-                        ],
-                      },
-                    ]}
-                  />
+
+            {/* ── the web: the same system on desktop and mobile web ── */}
+            <section id="web" className="scroll-mt-[96px]">
+              <div className="rounded-[var(--radius-card)] bg-beyond-surface p-[24px] sm:p-[56px]">
+                <div className="flex flex-col gap-[14px]">
+                  <Heading>{c.web.heading}</Heading>
+                  <p className="max-w-[56ch] text-[16px] leading-[1.6] text-ink-body sm:text-[18px]">{c.web.body}</p>
                 </div>
-                <div className="flex min-w-0 flex-1 flex-col gap-[24px]">
-                  <div className="flex flex-col gap-[14px]">
-                    <Answers ids={c.anatomy.answers.edge} />
-                    <Heading>{c.edge.heading}</Heading>
-                    <p className="max-w-[52ch] text-[15px] leading-[1.6] text-ink-body sm:text-[18px]">
-                      {c.edge.body}
-                    </p>
+                <figure className="mt-[32px] sm:mt-[48px]">
+                  <div className="relative pr-[16%] pb-[10%] sm:pr-[14%]">
+                    <Image
+                      src={c.web.desktop.src}
+                      width={c.web.desktop.w}
+                      height={c.web.desktop.h}
+                      alt={c.web.desktop.alt}
+                      sizes="(min-width: 1280px) 860px, 84vw"
+                      className="block h-auto w-full rounded-[10px] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.35)] ring-1 ring-black/5 sm:rounded-[14px]"
+                    />
+                    <div className="absolute right-0 bottom-0 w-[30%] max-w-[240px] overflow-hidden rounded-[16px] border-[4px] border-ink bg-white shadow-[0_30px_60px_-30px_rgba(0,0,0,0.45)] sm:rounded-[30px] sm:border-[6px]">
+                      <Image
+                        src={c.web.mobile.src}
+                        width={c.web.mobile.w}
+                        height={c.web.mobile.h}
+                        alt={c.web.mobile.alt}
+                        sizes="240px"
+                        className="block h-auto w-full"
+                      />
+                    </div>
                   </div>
-                  <ul className="grid grid-cols-2 gap-[10px] sm:grid-cols-4">
-                    {c.edge.cases.map((cs) => (
-                      <li
-                        key={cs.id}
-                        className="flex flex-col gap-[16px] rounded-[16px] bg-beyond-surface p-[16px]"
-                      >
-                        <Icon name={cs.id as IconName} className="size-[22px] text-accent" />
-                        <span className="text-[13px] leading-[1.25] font-semibold text-ink sm:text-[15px]">
-                          {cs.label}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                  <figcaption className="mt-[16px] flex justify-between gap-[16px] font-mono text-[12px] text-ink-body">
+                    <span>{c.web.desktop.label}</span>
+                    <span>{c.web.mobile.label}</span>
+                  </figcaption>
+                </figure>
               </div>
             </section>
             </div>
@@ -884,30 +813,24 @@ export default function OrderTrackingPage() {
                       </span>
                     </p>
                   </div>
-                  <TicketBars stat={c.impact.stat} label={c.impact.statLabel} />
+                  <TicketTrend
+                    stat={c.impact.stat}
+                    label={c.impact.statLabel}
+                    months={c.impact.tickets}
+                    launch={c.impact.launch}
+                    caption={c.impact.caption}
+                  />
                 </div>
 
-                {/* the other measures from Goals; dashed until the figures are in */}
-                <ul className="mt-[40px] grid gap-[12px] border-t border-white/20 pt-[32px] sm:mt-[56px] sm:pt-[44px] md:grid-cols-3">
+                {/* the other outcomes */}
+                <ul className="mt-[40px] grid gap-[12px] border-t border-white/20 pt-[32px] sm:mt-[56px] sm:pt-[44px] md:grid-cols-2">
                   {c.impact.secondary.map((m) => (
                     <li key={m.label} className="flex flex-col gap-[10px] rounded-[16px] bg-white/[0.1] p-[18px] backdrop-blur-sm sm:p-[22px]">
-                      <span className="font-display text-[32px] leading-[1] font-bold tracking-[-0.03em] text-white sm:text-[40px]">
-                        {m.value ?? <Tbd tone="dark">{m.placeholder}</Tbd>}
+                      <span className="font-display text-[32px] leading-[1] font-bold tracking-[-0.03em] text-accent-lime sm:text-[40px]">
+                        {m.value}
                       </span>
                       <span className="text-[15px] leading-[1.4] font-semibold text-white">{m.label}</span>
                       <span className="font-mono text-[12px] text-white/70">{m.unit}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                {/* what shipped */}
-                <ul className="mt-[28px] flex flex-wrap gap-x-[40px] gap-y-[16px] sm:mt-[36px]">
-                  {c.impact.shipped.map((x) => (
-                    <li key={x.label} className="flex items-baseline gap-[10px]">
-                      <span className="font-display text-[32px] leading-[1] font-bold tracking-[-0.03em] text-accent-lime sm:text-[40px]">
-                        {x.figure}
-                      </span>
-                      <span className="text-[15px] text-white/85">{x.label}</span>
                     </li>
                   ))}
                 </ul>
