@@ -19,22 +19,15 @@ export function Shell({ children }: { children: React.ReactNode }) {
 export function Heading({
   children,
   light = false,
-  lead = false,
   className = "",
 }: {
   children: React.ReactNode;
   light?: boolean;
-  /** a set-up line that a bigger statement follows: one step down */
-  lead?: boolean;
   className?: string;
 }) {
   return (
     <h2
-      className={`font-display font-bold text-balance ${
-        lead
-          ? "text-[22px] leading-[1.15] tracking-[-0.02em] sm:text-[28px]"
-          : "text-[26px] leading-[1.08] tracking-[-0.025em] sm:text-[40px]"
-      } ${
+      className={`font-display text-[26px] leading-[1.08] font-bold tracking-[-0.025em] text-balance sm:text-[40px] ${
         light ? "text-white" : "text-ink"
       } ${className}`}
     >

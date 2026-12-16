@@ -126,6 +126,96 @@ Route: `/work/order-tracking`. Page: `src/app/work/order-tracking/page.tsx`. Cop
 
 **One facts strip for all case studies (pushed 2026-12-14):** Order Tracking's ruled facts strip is now `FactStrip` in `CasePrimitives.tsx`: four columns with drawn rules and dividers, two by two on phones, values 16/18px bold. Coins and Refer & Earn use it in place of their plain top-ruled `dl`, with the same hero rhythm as Order Tracking: the title block, then a 40/64px gap, then the strip, then the band at 40/72px.
 
+**Order Tracking rebuilt as an interview case study (uncommitted, 2026-12-15):** The user said the story didn't state the exact problem, the research was unclear, and the result wasn't shown clearly. They asked for a "stellar" case study that answers interview questions, with placeholders for phone screens and vector scenes, and said to "fake it a bit". Figma MCP was still not connected, so the work used existing content.
+
+New nav: Overview · Problem · Goals · Research · Insights · Directions · Solution · Impact · Learnings.
+- **Overview** (new): a TL;DR of three cards (The problem / What I did / The outcome, with the outcome in accent blue) and a "My role" line.
+- **Problem**: the festive-gift scene placeholder sits above the story in the chat panel, via a new `scene` slot on `EscalationThread`. "Three root causes" follow as numbered chips, then each piece of evidence under a "Root cause n" eyebrow, in this order: KnowledgeGap, EtaDrift, PlatformShots. The statement band now has a "Problem statement" label, a one-line statement, who it hurts, and "The design question: How might we make tracking answer 'when' with confidence, even when the journey goes wrong?"
+- **Goals**: three metric cards added (Primary: tickets per shipment; Experience: tracking-page revisits; Guardrail: delivery-date accuracy).
+- **Research**: retitled "I went where tracking breaks."; adds an intro and four stat cells (5 failure modes, 7 interviews, 7 apps, 1 week on site). "With my alter ego" became "Questioning the brief" (label "Devil's advocate"). The customer 6 and 7 quotes carry dark scene placeholders.
+- **Insights** (new): four insight cards, each with its evidence and a principle P1–P4 (Lead with the promise / Explain every delay, in place / Show what's next, not just what's done / One system on every surface).
+- **Directions** (was "The turn"): three direction cards A/B/C with phone placeholders and pro/con; C is marked Shipped. Then the StoryTrack, then the Goa band with a team scene under "7 days in Goa".
+- **Solution** (`div#solution` wrapping anatomy, flow, a new prototype block and edge): every part carries P-chips (the `Answers` helper) from `anatomy.answers`. The flow band adds "The same system on the web" with a browser placeholder. The prototype shows three phone placeholders (Order placed, Delay alert, Map expanded), a swipe row on phones.
+- **Impact**: the real 50% bars stay. Three secondary metric cards show dashed `Tbd` placeholders (−xx%, xx%, x.x → x.x) until `impact.secondary[].value` is filled. A "shipped" row shows real counts (3 surfaces, 6 journey states, 8 edge-case states).
+- **Learnings** (new): three reflections and a "Next" line.
+- Subtitle: "Tracking told 3M+ people a day where their parcel had been. I redesigned it to tell them when it will arrive, and why, whenever that changes."
+
+New `src/components/case/Placeholders.tsx`:
+- `ScenePlaceholder` draws SVG motifs (gift/clock/phone/rain/team) in light or dark, with a "Scene" chip;
+- `ShotPlaceholder` draws a phone or browser skeleton with a "Screen" chip;
+- `Tbd` is an inline dashed figure.
+
+**Marked DRAFT in the content file, for the user to confirm:**
+- `overview.role`;
+- `turn.directions` (what versions A/B/C actually were);
+- `learnings`.
+
+Metrics have no invented numbers: missing figures are `null` and show as dashed boxes. Checked at 1440 and 375, with no overflow and no dev-overlay issues.
+
+**Goals section: no UI, new illustrations (uncommitted, 2026-12-16):** The user did not want the product UI revealed this early (the phone with the map and card in "Earn trust through clarity") and found the blob/pebble/ring shapes weak. They asked for a "goal" title. Now two equal cards (`lg:grid-cols-2`), each with an illustration on top and the label "Goal 1 · Business" / "Goal 2 · Experience" over the title and body. New `src/components/case/GoalArt.tsx`: `TicketsArt` shows support tickets as a bar chart (a tall pile "Today", a short pile, one slip at "Goal" with a lime tick), with the "Where is my package?" bubble and a dashed trend. `ParcelArt` shows an open blue parcel with dashed threads to pills for `goals.human.things` (a hope, a pride, a long-awaited watch, a book). `GoalShapes.tsx` was deleted (git rm). In the content, `goals.human` lost `lead` and `close` and gained one `body`. The `03-on-the-way.png` DIMS entry must stay, because JourneyRail uses it. Checked at 1440 and 375.
+
+**"Built from three parts" rebuilt from the Figma component library (uncommitted, 2026-12-15):** The user said the current section was bad and shared the components page (node 1:5880). The old MapViews, AnnotatedCard, timeline Piece and PopScreens "Assembled" block are gone; their imports, the `Piece` helper and `MAP_ICONS` were removed.
+
+The new layout:
+- **Overview**: the real screen (`parts/screen.webp`) in a phone frame, 70% of its height. The map, card and timeline are outlined and numbered 1–3 via `anatomy.screen.bands`. Beside it, three linked rows give each part's question: Where is it? / When will it arrive? / What happens next?
+- **One article per part** (`#part-map`, `#part-card`, `#part-timeline`):
+  - left column, sticky on desktop: number, question at 26/40, body, P-chips, three points;
+  - right panel: the part's real states in `States` (a swipe row on phones).
+
+States exported from Figma into `public/assets/work/tracking/parts/`, at 1× (the API won't upscale):
+
+| Part | States | Figma nodes |
+|---|---|---|
+| Map (grey panel) | macro, micro, delay | 45:13069, 45:13075, 45:13070 |
+| Map, extra row | rain, operations and transit disruption headers | 45:13374, 45:13373, 351:39093 |
+| Card (white panel, 2×2) | before pickup, on the way, delayed, delivered | 45:6016, 45:6013, 51:20381, 45:6014 |
+| Timeline (2×2) | out for pickup, on the way, delivery delayed, delivered | 6:8593, 7:3496, 7:5782, 7:6708 |
+
+"Delayed in transit" (7:4624) was dropped because it shows the template text "<disruption reason>". The disruption headers still say "<City>". Content now lives in `anatomy.parts[]` (title, question, body, points, states, extra); `anatomy.answers` is kept.
+
+**Problem statement band redesigned, and real screens from Figma (uncommitted, 2026-12-15):**
+- **Problem statement band**: the user liked the copy but not the layout.
+  - "when" and "why" are highlighted in lime in the heading.
+  - A `BlankAnswers` tracking card (content `problem.statement.screen`) shows "In transit" with Arriving and Reason for delay left blank, tagged When? and Why?.
+  - The three people are a numbered chain (customer → asks support → agent → can't answer → brand).
+  - The design question sits on its own lime card at heading size.
+- **Figma**: the "Figma" connector now works. The file is `a0JhvF8fi9Sb9fGzVJjLlm`; section 97:97884 holds the in-app tracking designs.
+- **Screens exported** with get_screenshot, then cropped to 9:19.5 from the top and saved as 720-wide webp in `public/assets/work/tracking/screens/`:
+  - `direction-b.webp` from 97:98211 ("Happy Flow – Without Map");
+  - `direction-c.webp` from 97:97926 (happy flow, on the way);
+  - `proto-placed.webp` from 97:97896;
+  - `proto-delay.webp` from 97:99704 (rain delay in transit);
+  - `proto-map.webp` from the right phone of 901:226971 (map expanded).
+- **Then replaced Directions with the user's own ideation screens** (`ideation-a/b/c.webp`). direction-b and direction-c were removed.
+  - A · Date and reason: the plain date card with "Package slightly delayed".
+  - B · Banner first: a "Launching soon" brand banner over the card.
+  - C · Map and journey: a Heavy Rain pin on the route, marked Shipped.
+  - Copy for all three is rewritten to match.
+- `ShotPlaceholder` now takes `src` and `alt` and shows the real screen in the phone frame. The content has `directions.items[].shot` and `prototype.screens[]` as `{label, src}`.
+- **Still placeholders**:
+  - Direction A has no frame in the file;
+  - the web screen, which isn't in the mobile file;
+  - all the scenes.
+
+**Full platform screenshots (uncommitted, 2026-12-15):** "One parcel, three stories" now uses the user's full screenshots in place of the cropped ones. They were processed with sharp (Python PIL is broken on this Mac: a missing liblzma).
+- `app-full.webp` (929×1720) has the blank grey below the helpline trimmed.
+- `order-full.webp` and `web-full.webp` (2000×1128) have the Chrome toolbar dropped, because it showed the user's avatar and the order URL.
+- Both pickup/delivery addresses and the masked phones on direct.delhivery.com, and the delivery address on delhivery.com, are blurred unreadable.
+- The IVR helpline is Delhivery's public number. The user's own name and waybill/tracking IDs stay, as before.
+
+The old `app.png`, `order.png` and `web.png` are deleted. Layout at lg: the phone sits in a 0.387fr column spanning two rows, and the two web pages stack in the 0.613fr column, so all three line up (frame 833 vs image 831 at 1440). Below lg they stack in one column, the phone at max 300px wide.
+
+**One title scale on Order Tracking (uncommitted, 2026-12-15):** The user said "All the title font sizes are different". Order Tracking titles now use five levels, phone/desktop:
+- page title 40/72;
+- statements 32/56 (the question, "7 days in Goa", the impact question, the 56 stats);
+- section titles 26/40, every `Heading`;
+- block titles 18/22 (every sub-block h3, the festive line and "Five messages. Zero answers.", "Assembled", the "a hope / a pride" list);
+- card titles 17/20.
+
+The `lead` prop on `Heading` is removed, so "3M+ users a day. One question." is now 40 like every other section title. The 22/28 block statements dropped to 18/22. Only the shared MoreWork cards (24/32) sit outside the scale. Checked in the browser: desktop sizes are 72/56/40/22/20, with no overflow at 375.
+
+**Problem story in a chat screen (uncommitted, 2026-12-15):** The user asked for the thread inside a dummy chat screen, a shorter story and fewer text sizes. `EscalationThread` now draws a mock support chat at max 360px: a status bar, a "Customer support" header, the parcel's "In transit / Last scanned in Mumbai · Monday" pinned as the order context, Day 1/2/3 divider pills (in place of a label on every message), bubbles at 13px, a closing red "Ticket escalated" note, a composer, and the "Paraphrased from real escalations" caption at the foot. The left column now uses two sizes only: the gift line and "Five messages. Zero answers." at 22/28, with one body line at 15/16 between them: "The tracking page said 'In transit' and nothing more. Support could only say the same." The "Every silence becomes a ticket" kicker and `moment.lead` were removed from the content. The columns are 1fr/1fr and vertically centred. To fit the viewport (the user asked to see it whole): the status bar is dropped and the bubbles, gaps and header are tightened. The panel is lg py 24px. On lg the phone is capped at `calc(100svh-136px)` as a flex column whose message list scrolls only if the screen is too short. At 1440×900 the panel is 667px with nothing scrolling. At 1280×720 the panel fits under the 73px sticky nav and the messages scroll by about 35px.
+
 **Refer & Earn hero banner (pushed 2026-12-15):** The purple band with fanned phones and two crowns is replaced with the user's Figma banner: the Earn ₹100 referral home and the Level 4 milestone journey, with a truck of crowns. It is saved as `public/assets/work/refer/banner-desktop.webp` (2000×990). The tall phone export followed; the user's final one is `banner-mobile-v2.webp` (1218×2000). `CaseBanner`'s `mobile` prop is now optional: without it the wide image shows at every width. `c.hero` stays as data. The referral code on screen (ARPI-000023) is sample data.
 
 **Coins hero banner (pushed 2026-12-14):** The coral band with three fanned phones under the Coins hero is replaced with the user's Figma banners: the coin balance and Book Order, Earn Coins screens, and a truck of coins on a pale sky. They are `public/assets/work/coins/banner-desktop.webp` (2000×990) and `banner-mobile-v2.webp` (1218×2000, the user's second export). The banner code is now shared as `CaseBanner` in `src/components/case/CaseBanner.tsx`, with desktop, mobile and alt props, and `TrackingStates` is a thin wrapper over it. `c.hero` in `delhiveryCoins.ts` is now unused data. On-screen data is locality names and sample amounts only, with no address or phone.
