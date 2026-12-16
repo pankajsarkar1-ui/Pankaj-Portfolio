@@ -238,10 +238,13 @@ export default function OrderTrackingPage() {
                 {/* the symptom: one parcel, and the thread it set off */}
                 <EscalationThread
                   scene={
-                    <ScenePlaceholder
-                      motif="gift"
-                      label="A festive gift, stuck at a hub 50 km from home"
-                      className="aspect-[16/10] w-full max-w-[520px]"
+                    <Image
+                      src="/assets/work/tracking/route.webp"
+                      alt="A Delhivery hub with parcels waiting, and a home 50 km away along a winding road"
+                      width={1600}
+                      height={700}
+                      sizes="(min-width: 1024px) 520px, 100vw"
+                      className="aspect-[16/7] w-full max-w-[520px] rounded-[var(--radius-tile)] object-cover ring-1 ring-shell-border"
                     />
                   }
                   moment={c.problem.moment}
@@ -431,22 +434,22 @@ export default function OrderTrackingPage() {
                   <p className="max-w-[58ch] text-[16px] leading-[1.6] text-white/80 sm:text-[18px]">{r.intro}</p>
                 </div>
 
-                {/* the research at a glance */}
-                <ul className="mt-[32px] grid gap-[10px] sm:mt-[44px] sm:grid-cols-3">
+                {/* the three steps at a glance, in the order they're told below */}
+                <ol className="mt-[32px] grid gap-[10px] sm:mt-[44px] sm:grid-cols-3">
                   {r.plan.map((x) => (
-                    <li key={x.label} className="flex flex-col gap-[8px] rounded-[16px] bg-white/[0.07] p-[18px] sm:p-[22px]">
-                      <span className="font-display text-[32px] leading-[1] font-bold tracking-[-0.03em] text-accent-lime sm:text-[40px]">
-                        {x.figure}
-                      </span>
-                      <span className="text-[14px] leading-[1.45] text-white/80 sm:text-[15px]">{x.label}</span>
+                    <li key={x.step} className="flex flex-col gap-[8px] rounded-[16px] bg-white/[0.07] p-[18px] sm:p-[22px]">
+                      <span className="font-mono text-[13px] text-accent-lime">{x.step}</span>
+                      <span className="font-display text-[18px] leading-[1.2] font-bold text-white sm:text-[20px]">{x.title}</span>
+                      <span className="text-[14px] leading-[1.45] text-white/70 sm:text-[15px]">{x.detail}</span>
                     </li>
                   ))}
-                </ul>
+                </ol>
 
                 <div className="mt-[36px] flex flex-col sm:mt-[56px]">
                   {/* alter ego — as the dialogue it was */}
                   <div className="grid gap-[22px] border-t border-white/12 py-[30px] lg:grid-cols-[230px_1fr] lg:gap-[48px] lg:py-[44px]">
                     <h3 className="font-display text-[18px] leading-[1.2] font-bold text-white sm:text-[22px]">
+                      <span className="mb-[6px] block font-mono text-[13px] font-normal text-accent-lime">{r.plan[0].step}</span>
                       {r.alterEgo.title}
                     </h3>
                     <div className="flex flex-col gap-[22px]">
@@ -472,54 +475,67 @@ export default function OrderTrackingPage() {
                     </div>
                   </div>
 
-                  {/* customer service — the failure modes, as the tickets they were */}
+                  {/* customer care — why people call, in their words */}
                   <div className="grid gap-[22px] border-t border-white/12 py-[30px] lg:grid-cols-[230px_1fr] lg:gap-[48px] lg:py-[44px]">
                     <h3 className="font-display text-[18px] leading-[1.2] font-bold text-white sm:text-[22px]">
+                      <span className="mb-[6px] block font-mono text-[13px] font-normal text-accent-lime">{r.plan[1].step}</span>
                       {r.support.title}
                     </h3>
                     <div className="flex flex-col gap-[20px]">
                       <p className="max-w-[56ch] text-[15px] leading-[1.6] text-white/80 sm:text-[16px]">
                         {r.support.body}
                       </p>
-                      <ul className="flex flex-wrap gap-[10px]">
-                        {r.support.tickets.map((t) => {
-                          const theQuestion = t === c.problem.question;
+                      <ol className="grid gap-[8px] sm:grid-cols-2">
+                        {r.support.tickets.map((t, i) => {
+                          const top = t.text === c.problem.question;
                           return (
                             <li
-                              key={t}
-                              className={`flex items-center gap-[10px] rounded-[12px] border px-[14px] py-[10px] text-[13px] sm:text-[15px] ${
-                                theQuestion
-                                  ? "border-accent-lime bg-accent-lime/10 font-semibold text-accent-lime"
-                                  : "border-white/15 text-white"
+                              key={t.text}
+                              className={`flex items-center gap-[14px] rounded-[14px] p-[12px] pr-[16px] ${
+                                top ? "bg-accent-lime text-ink sm:col-span-2" : "bg-white/[0.07] text-white"
                               }`}
                             >
                               <span
-                                aria-hidden
-                                className={`size-[6px] rounded-full ${theQuestion ? "bg-accent-lime" : "bg-white/50"}`}
-                              />
-                              {t}
+                                className={`grid size-[40px] shrink-0 place-items-center rounded-full ${
+                                  top ? "bg-ink text-accent-lime" : "bg-white/10 text-accent-lime"
+                                }`}
+                              >
+                                <Icon name={t.icon} className="size-[20px]" />
+                              </span>
+                              <span className="flex-1 text-[15px] leading-[1.35] font-semibold sm:text-[16px]">
+                                &ldquo;{t.text}&rdquo;
+                              </span>
+                              {top ? (
+                                <span className="shrink-0 rounded-full bg-ink px-[10px] py-[4px] font-mono text-[11px] text-accent-lime uppercase">
+                                  {r.support.mostAsked}
+                                </span>
+                              ) : (
+                                <span className="font-mono text-[12px] text-white/40">0{i + 1}</span>
+                              )}
                             </li>
                           );
                         })}
-                      </ul>
+                      </ol>
                       <Verdict>{r.support.verdict}</Verdict>
                     </div>
                   </div>
 
-                  {/* customers — seven conversations, five of them quiet */}
+                  {/* users — what I asked, who answered, and what the two who opened up said */}
                   <div className="grid gap-[22px] border-t border-white/12 pt-[30px] lg:grid-cols-[230px_1fr] lg:gap-[48px] lg:pt-[44px]">
                     <h3 className="font-display text-[18px] leading-[1.2] font-bold text-white sm:text-[22px]">
+                      <span className="mb-[6px] block font-mono text-[13px] font-normal text-accent-lime">{r.plan[2].step}</span>
                       {r.customers.title}
                     </h3>
-                    <div className="flex flex-col gap-[22px]">
+                    <div className="flex flex-col gap-[26px]">
+                      {/* the seven, with a key */}
                       <div className="flex flex-col gap-[14px]">
-                        <ol className="flex flex-wrap gap-[8px]" aria-label="Seven customer conversations">
+                        <ol className="flex gap-[6px] sm:gap-[8px]" aria-label="Seven customer conversations">
                           {Array.from({ length: r.customers.total }).map((_, i) => {
                             const quiet = i < r.customers.quiet;
                             return (
                               <li
                                 key={i}
-                                className={`font-mono grid size-[36px] place-items-center rounded-full text-[12px] sm:size-[40px] sm:text-[13px] ${
+                                className={`font-mono grid size-[34px] place-items-center rounded-full text-[12px] sm:size-[40px] sm:text-[13px] ${
                                   quiet ? "bg-white/10 text-white/60" : "bg-accent-lime font-semibold text-ink"
                                 }`}
                               >
@@ -528,28 +544,42 @@ export default function OrderTrackingPage() {
                             );
                           })}
                         </ol>
-                        <p className="text-[15px] leading-[1.5] text-white/80 sm:text-[16px]">
-                          The first five: &ldquo;{r.customers.quietQuote.text}&rdquo;{" "}
-                          <span className="font-semibold text-accent-lime">{r.customers.quietQuote.aside}</span>
-                        </p>
+                        <ul className="flex flex-col gap-[8px] text-[14px] leading-[1.45] sm:text-[15px]">
+                          <li className="flex items-start gap-[10px] text-white/80">
+                            <span aria-hidden className="mt-[5px] size-[10px] shrink-0 rounded-full bg-white/25" />
+                            <span>
+                              <span className="font-semibold text-white">
+                                {r.customers.quiet} of {r.customers.total}
+                              </span>{" "}
+                              {r.customers.key.quiet.toLowerCase()}: &ldquo;{r.customers.quietQuote.text}&rdquo;{" "}
+                              <span className="font-semibold text-accent-lime">{r.customers.quietQuote.aside}</span>
+                            </span>
+                          </li>
+                          <li className="flex items-start gap-[10px] text-white/80">
+                            <span aria-hidden className="mt-[5px] size-[10px] shrink-0 rounded-full bg-accent-lime" />
+                            <span>
+                              <span className="font-semibold text-white">
+                                {r.customers.total - r.customers.quiet} of {r.customers.total}
+                              </span>{" "}
+                              {r.customers.key.spoke.toLowerCase()}:
+                            </span>
+                          </li>
+                        </ul>
                       </div>
 
                       <div className="grid gap-[12px] sm:grid-cols-2">
-                        {r.customers.quotes.map((q, i) => (
+                        {r.customers.quotes.map((q) => (
                           <blockquote
                             key={q.who}
-                            className="flex flex-col gap-[14px] rounded-[16px] bg-white/[0.07] p-[12px] pb-[18px] sm:p-[14px] sm:pb-[22px]"
+                            className="flex flex-col gap-[16px] rounded-[16px] bg-white/[0.07] p-[20px] sm:p-[24px]"
                           >
-                            <ScenePlaceholder
-                              tone="dark"
-                              motif={i === 0 ? "clock" : "phone"}
-                              label={i === 0 ? "Waiting out a 2–3 hour window" : "Checking a high-value order all day"}
-                              className="aspect-[16/9] w-full"
-                            />
-                            <p className="px-[6px] font-display text-[18px] leading-[1.35] font-semibold text-white sm:px-[8px]">
+                            <span className="grid size-[44px] place-items-center rounded-full bg-accent-lime text-ink">
+                              <Icon name={q.icon} className="size-[22px]" />
+                            </span>
+                            <p className="font-display text-[18px] leading-[1.35] font-semibold text-white">
                               &ldquo;{q.text}&rdquo;
                             </p>
-                            <footer className="px-[6px] font-mono text-[12px] text-accent-lime sm:px-[8px]">{q.who}</footer>
+                            <footer className="mt-auto font-mono text-[12px] text-accent-lime">{q.who}</footer>
                           </blockquote>
                         ))}
                       </div>
@@ -767,6 +797,22 @@ export default function OrderTrackingPage() {
               </div>
             </section>
             </div>
+
+            {/* ── user testing: it happened; the findings are for conversation, not the page ── */}
+            <section id="testing" className="scroll-mt-[96px]">
+              <div className="flex flex-col gap-[20px] rounded-[var(--radius-card)] border border-dashed border-accent/40 bg-accent-soft p-[24px] sm:flex-row sm:items-center sm:gap-[32px] sm:p-[40px]">
+                <span className="grid size-[56px] shrink-0 place-items-center rounded-full bg-white text-accent ring-1 ring-accent/20">
+                  <Icon name="otp" className="size-[24px]" />
+                </span>
+                <div className="flex flex-col gap-[8px]">
+                  <span className="font-mono text-[12px] tracking-[0.04em] text-accent uppercase">{c.testing.label}</span>
+                  <h3 className="font-display text-[22px] leading-[1.15] font-bold tracking-[-0.02em] text-ink sm:text-[28px]">
+                    {c.testing.heading}
+                  </h3>
+                  <p className="max-w-[64ch] text-[15px] leading-[1.6] text-ink-body sm:text-[17px]">{c.testing.body}</p>
+                </div>
+              </div>
+            </section>
 
             {/* ── impact — the question from the top, answered ──── */}
             <section id="impact" className="scroll-mt-[96px]">

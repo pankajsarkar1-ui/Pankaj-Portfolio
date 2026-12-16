@@ -148,12 +148,12 @@ export const orderTracking = {
 
   research: {
     heading: "I went where tracking breaks.",
-    intro: "I started by questioning the brief, then went where tracking breaks: support tickets, customers mid-delivery, and the operations teams who know what happens next.",
-    /** The research at a glance; every figure is from the project. */
+    intro: "Three steps: I questioned the brief, then talked to customer care, where failures land, and to the users waiting on a parcel.",
+    /** The three steps at a glance, in the order they're told below; every figure is from the project. */
     plan: [
-      { figure: "5", label: "failure modes mapped with customer support" },
-      { figure: "7", label: "customer interviews" },
-      { figure: "7", label: "apps benchmarked, couriers to quick commerce" },
+      { step: "01", title: "Questioning the brief", detail: "Do we even need a new tracking system?" },
+      { step: "02", title: "Talking to customer care", detail: "5 failure modes mapped from their tickets" },
+      { step: "03", title: "Talking to users", detail: "7 customer interviews" },
     ],
     alterEgo: {
       title: "Questioning the brief",
@@ -170,30 +170,35 @@ export const orderTracking = {
       verdict: "A system-level revamp is needed.",
     },
     support: {
-      title: "With customer service",
-      body: "People reach CS when things go wrong — that's where the real failure modes live.",
+      title: "Talking to customer care",
+      body: "When a delivery goes wrong, people call customer care. I went through their tickets with the team to see why people call. Five reasons kept coming up:",
+      /** In plain words; "Where is my package?" matches the problem question and is marked as the most asked. */
       tickets: [
-        "Orders delayed",
-        "Fake remark from the field executive",
-        "Longer TAT than expected",
-        "Where is my package?",
-        "Package damaged",
+        { text: "Where is my package?", icon: "pin" },
+        { text: "My order is late", icon: "delay" },
+        { text: "It's taking longer than promised", icon: "route" },
+        { text: "The delivery partner posted a false update", icon: "cross" },
+        { text: "My package arrived damaged", icon: "parcel" },
       ],
-      verdict: "Design for the happy flow — and for the moment it breaks.",
+      mostAsked: "Most asked",
+      verdict: "Tracking has to work when things go right, and explain itself when they go wrong.",
     },
     customers: {
-      title: "With our customers",
+      title: "Talking to users",
       /** Seven conversations; the first five had nothing to report. */
       total: 7,
       quiet: 5,
+      key: { quiet: "Said they had no problem", spoke: "Told me what bothers them" },
       quietQuote: { text: "I don't have any problem.", aside: "What?" },
       quotes: [
         {
           who: "Customer 6",
+          icon: "delay",
           text: "The FE says he'll reach in 2–3 hours. I wait, and I can't plan anything for those 2–3 hours.",
         },
         {
           who: "Customer 7",
+          icon: "phone",
           text: "For a high-value order I check the app constantly, but I see the same information all day.",
         },
       ],
@@ -431,6 +436,13 @@ export const orderTracking = {
       alt: "The same tracking page on mobile web: the map, the expected pickup date card and the Tracking and Order Details tabs",
       label: "Mobile web",
     },
+  },
+
+  /** User testing happened after design; its findings can't be published, only discussed. */
+  testing: {
+    label: "User testing",
+    heading: "Tested with users before launch",
+    body: "We tested the design with users before release. The findings are confidential, so they aren't shared here, but I'm happy to walk you through them in conversation.",
   },
 
   /** Outcome figures from the user's post-launch report (Delhivery, released 4 Feb). */
