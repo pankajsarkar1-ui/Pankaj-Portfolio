@@ -213,7 +213,7 @@ export const orderTracking = {
     items: [
       {
         id: 1,
-        insight: "People don't want more updates. They want a date they can plan around.",
+        insight: "People don't want more updates.",
         evidence: "Customers 6 and 7: waiting out a 2–3 hour window, checking the app all day and seeing the same thing.",
         principle: "Lead with the promise",
       },
