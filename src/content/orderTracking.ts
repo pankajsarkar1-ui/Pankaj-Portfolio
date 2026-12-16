@@ -11,7 +11,7 @@
 
 export const orderTracking = {
   slug: "order-tracking",
-  title: "Order Tracking System",
+  title: "Unified Order Tracking System",
   subtitle:
     "Tracking told 3M+ people a day where their parcel had been. I redesigned it to tell them when it will arrive, and why, whenever that changes.",
   meta: [
@@ -174,7 +174,6 @@ export const orderTracking = {
       { figure: "5", label: "failure modes mapped with customer support" },
       { figure: "7", label: "customer interviews" },
       { figure: "7", label: "apps benchmarked, couriers to quick commerce" },
-      { figure: "1 week", label: "on site with support and operations" },
     ],
     alterEgo: {
       title: "Questioning the brief",
@@ -315,22 +314,23 @@ export const orderTracking = {
   execution: {
     figure: "7",
     unit: "days in Goa",
-    body: "My manager and I spent a week at our Goa head office, built entirely around the tracking page — with CS to find the underlying problems, and operations to learn what could live on the map.",
-    who: ["CS team", "Operations", "Data-driven decisions"],
+    body: "Before designing anything, my manager and I spent a week at our Goa head office. I sat with customer support to hear why people ask, talked to operations and the other stakeholders about what we really know about a parcel, and designed there, with them in the room.",
+    scene: "A week on site in Goa",
+    who: ["Customer support", "Operations", "Stakeholders", "Designed on site"],
   },
 
   anatomy: {
-    heading: "Built from three parts",
-    intro: "Direction C, built as a component system. Three parts, each answering one question, each with a state for every way a delivery goes.",
+    heading: "Built from four parts",
+    intro: "Direction C, built as a component system. Four parts, each answering one question, each with a state for every way a delivery goes.",
     /** Principle ids each part answers, from `insights.items`. */
-    answers: { map: [3, 2], card: [1], timeline: [2, 3], journeys: [4], edge: [2] },
+    answers: { map: [3, 2], card: [1], timeline: [2, 3], instructions: [], edge: [2] },
     /** The assembled screen, and where each part sits on it (percent of its height). */
     screen: {
       src: "/assets/work/tracking/parts/screen.webp",
       w: 360,
       h: 1212,
-      alt: "The tracking screen: the map on top, the tracking card under it, and the timeline below",
-      bands: { map: [0.6, 24.4], card: [25, 46.6], timeline: [47.6, 70] },
+      alt: "The tracking screen: the map on top, the tracking card under it, the timeline below, and delivery instructions at the bottom",
+      bands: { map: [0.6, 24.4], card: [25, 46.6], timeline: [47.6, 86.3], instructions: [87.6, 99.8] },
     },
     parts: [
       {
@@ -393,57 +393,24 @@ export const orderTracking = {
         ],
         extra: null,
       },
-    ],
-  },
-
-  flow: {
-    heading: "Six states, one answer",
-    intro: "The C2C journey end to end. Each state answers the same question with a little more certainty.",
-    screens: [
       {
-        src: "/assets/work/tracking/01-placed.png",
-        state: "Order placed",
-        note: "Expected pickup date, set before anything moves.",
-      },
-      {
-        src: "/assets/work/tracking/02-pickup-today.png",
-        state: "Out for pickup",
-        note: "Picking up today, executive one tap away.",
-      },
-      {
-        src: "/assets/work/tracking/03-on-the-way.png",
-        state: "On the way",
-        note: "Delivery date in bold, days left beside it.",
-      },
-      {
-        src: "/assets/work/tracking/04-out-soon.png",
-        state: "Nearly there",
-        note: "Left the facility — distance and next stop.",
-      },
-      {
-        src: "/assets/work/tracking/05-arriving-today.png",
-        state: "Out for delivery",
-        note: "Arriving today, live executive location.",
-      },
-      {
-        src: "/assets/work/tracking/06-delivered.png",
-        state: "Delivered",
-        note: "Closed out, two days early.",
+        id: "instructions",
+        title: "Delivery instructions",
+        question: "Can they find my door?",
+        body: "A door photo and a voice note, added from tracking, so the executive finds you first time.",
+        points: [
+          { title: "Asked at the right time", body: "Once it's out for delivery, a chip on the timeline points here." },
+          { title: "A photo of the door", body: "Door or main entrance, from the camera or gallery." },
+          { title: "Directions by voice", body: "Up to 30 seconds on landmarks or gate rules." },
+        ],
+        states: [
+          { src: "/assets/work/tracking/parts/di-card-empty.webp", w: 360, h: 152, label: "Nothing added" },
+          { src: "/assets/work/tracking/parts/di-card-photos.webp", w: 360, h: 178, label: "Photos added" },
+          { src: "/assets/work/tracking/parts/di-card-voice.webp", w: 360, h: 178, label: "Photos and voice" },
+        ],
+        extra: null,
       },
     ],
-    web: {
-      title: "The same system on the web",
-      body: "delhivery.com and direct.delhivery.com now tell the same story as the app: the same card, the same timeline, the same date.",
-      label: "delhivery.com tracking, redesigned",
-    },
-    journeys: {
-      title: "Two journeys, same surfaces",
-      body: "C2C starts with a pickup. B2C starts with a seller. Only the first promise changes.",
-      screens: [
-        { src: "/assets/work/tracking/b2c-seller-preparing.png", state: "Seller is preparing" },
-        { src: "/assets/work/tracking/b2c-on-the-way.png", state: "On the way" },
-      ],
-    },
   },
 
   edge: {
@@ -463,14 +430,29 @@ export const orderTracking = {
     ],
   },
 
-  /** The working prototype; the user shares it, the page holds its place. */
+  /** From the user's Figma Make prototype write-up (shipment-tracking-prototype.md). */
   prototype: {
     title: "The prototype",
-    body: "One flow from order placed to delivered, with the delay alert and the expanded map. Built to test with support agents and customers before handoff.",
-    screens: [
-      { label: "Order placed", src: "/assets/work/tracking/screens/proto-placed.webp" },
-      { label: "Delay alert", src: "/assets/work/tracking/screens/proto-delay.webp" },
-      { label: "Map, expanded", src: "/assets/work/tracking/screens/proto-map.webp" },
+    body: "A working React app, built in Figma Make. Pick a state, then use it like the real thing: drag the sheet, expand the map, record voice directions.",
+    /**
+     * The Figma Make app, built into public/ and served by this site (source in
+     * prototypes/order-tracking; rebuild with `npm run build` there).
+     */
+    src: "/prototypes/order-tracking/index.html",
+    /** The app's 12 journey states, in its own order (index = state), with what to look at in each. */
+    states: [
+      { group: "Happy flow", label: "Order placed", note: "The full route, with hubs and expected dates." },
+      { group: "Happy flow", label: "Out for pickup", note: "The executive's live position and ETA, with Call Executive." },
+      { group: "Happy flow", label: "In transit", note: "The truck between hubs: 28 Oct, 2 days left." },
+      { group: "Happy flow", label: "At nearby facility", note: "Close to home, out for delivery soon." },
+      { group: "Happy flow", label: "Out for delivery", note: "Arriving today, the executive on the route." },
+      { group: "Happy flow", label: "Delivered", note: "Two days early, in a green card." },
+      { group: "Delays", label: "Pickup delayed · rain", note: "A rain banner, and pickup moves to 25 – 26 Oct." },
+      { group: "Delays", label: "Transit delayed · rain", note: "An amber badge on the truck: 30 Oct – 1 Nov." },
+      { group: "Delays", label: "Delivery delayed · rain", note: "A missed attempt, rebooked for tomorrow, 2 – 5 PM." },
+      { group: "Delays", label: "Operation issue", note: "An orange banner and an “Operation Error” callout." },
+      { group: "Delays", label: "Network congestion", note: "A transit delay; the progress bar turns amber." },
+      { group: "Edge cases", label: "Weight mismatch", note: "On hold at Nanded: 15.1 kg weighed against 5 kg declared, released with Pay ₹105." },
     ],
   },
 

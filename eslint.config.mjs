@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // the Figma Make prototype: its own project, and its built copy in public/
+    "prototypes/**",
+    "public/prototypes/**",
   ]),
 ]);
 

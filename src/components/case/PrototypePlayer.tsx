@@ -1,0 +1,150 @@
+"use client";
+
+/**
+ * The prototype with its controls: the journey states listed beside the phone
+ * (a swipeable row of chips above it on phones), driving the app inside. The
+ * app is the Figma Make build in public/prototypes/order-tracking, loaded with
+ * ?embed=1 so it hides its own switcher and takes orders by postMessage:
+ * { type: "tracking:go", index } in, "tracking:ready" / "tracking:state" out.
+ * The phone keeps the app at its designed 360×780 and scales it on phones.
+ */
+
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { Icon } from "@/components/case/CaseIcons";
+
+type State = { label: string; group: string; note: string };
+
+export function PrototypePlayer({
+  src,
+  title,
+  states,
+  children,
+}: {
+  src: string;
+  title: string;
+  states: readonly State[];
+  /** the heading and intro, set above the states */
+  children: ReactNode;
+}) {
+  const frame = useRef<HTMLIFrameElement>(null);
+  const [active, setActive] = useState(0);
+  const want = useRef(0);
+
+  const send = useCallback((index: number) => {
+    frame.current?.contentWindow?.postMessage({ type: "tracking:go", index }, window.location.origin);
+  }, []);
+
+  const go = (index: number) => {
+    const i = Math.max(0, Math.min(states.length - 1, index));
+    want.current = i;
+    setActive(i);
+    send(i);
+  };
+
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== window.location.origin || e.source !== frame.current?.contentWindow) return;
+      const d = e.data as { type?: string; index?: unknown } | null;
+      // a pick made before the app loaded is applied once it says it's ready
+      if (d?.type === "tracking:ready" && want.current) send(want.current);
+      if (d?.type === "tracking:state" && typeof d.index === "number") setActive(d.index);
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [send]);
+
+  const groups = [...new Set(states.map((s) => s.group))];
+  const item = (s: State, i: number, chip: boolean) => {
+    const on = i === active;
+    return (
+      <button
+        key={s.label}
+        type="button"
+        onClick={() => go(i)}
+        aria-pressed={on}
+        className={
+          chip
+            ? `flex shrink-0 snap-start items-center gap-[8px] rounded-full px-[12px] py-[8px] text-[13px] font-semibold whitespace-nowrap transition-colors ${on ? "bg-ink text-white" : "bg-white text-ink"}`
+            : `group flex w-full items-start gap-[12px] rounded-[14px] px-[12px] py-[10px] text-left transition-colors ${on ? "bg-ink text-white" : "text-ink hover:bg-white"}`
+        }
+      >
+        <span
+          className={`grid size-[24px] shrink-0 place-items-center rounded-full font-mono text-[11px] ${
+            on ? "bg-white/15 text-white" : "border border-chip-idle-border bg-white text-ink-body"
+          }`}
+        >
+          {i + 1}
+        </span>
+        {chip ? (
+          s.label
+        ) : (
+          <span className="flex min-w-0 flex-col gap-[2px] pt-[2px]">
+            <span className="text-[15px] leading-[1.3] font-semibold">{s.label}</span>
+            {on ? <span className="text-[13px] leading-[1.45] text-white/70">{s.note}</span> : null}
+          </span>
+        )}
+      </button>
+    );
+  };
+
+  return (
+    <div className="grid gap-[28px] lg:grid-cols-[minmax(0,400px)_auto] lg:items-center lg:justify-between lg:gap-[64px]">
+      {/* the intro, then the states: a list beside the phone from lg, a chip row above it before that */}
+      <div className="flex min-w-0 flex-col gap-[20px] max-lg:order-1 lg:gap-[28px]">
+        {children}
+        <div className="-mx-[24px] flex snap-x snap-mandatory scroll-px-[24px] gap-[8px] overflow-x-auto px-[24px] pb-[2px] sm:scroll-px-[56px] [scrollbar-width:none] sm:-mx-[56px] sm:px-[56px] lg:hidden [&::-webkit-scrollbar]:hidden">
+          {states.map((s, i) => item(s, i, true))}
+        </div>
+        <p className="text-[14px] leading-[1.5] text-ink-body lg:hidden">{states[active]?.note}</p>
+        <div className="flex flex-col gap-[18px] max-lg:hidden">
+          {groups.map((g) => (
+            <div key={g} className="flex flex-col gap-[4px]">
+              <span className="px-[12px] pb-[4px] font-mono text-[12px] tracking-[0.04em] text-accent uppercase">{g}</span>
+              {states.map((s, i) => (s.group === g ? item(s, i, false) : null))}
+            </div>
+          ))}
+          <div className="flex gap-[8px] px-[12px]">
+            <button
+              type="button"
+              onClick={() => go(active - 1)}
+              disabled={active === 0}
+              className="rounded-full border border-chip-idle-border bg-white px-[16px] py-[8px] text-[14px] font-semibold text-ink disabled:opacity-40"
+            >
+              Previous
+            </button>
+            <button
+              type="button"
+              onClick={() => go(active + 1)}
+              disabled={active === states.length - 1}
+              className="rounded-full bg-ink px-[16px] py-[8px] text-[14px] font-semibold text-white disabled:opacity-40"
+            >
+              Next
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* the app, at its designed size, scaled down on phones */}
+      <div className="flex flex-col items-center gap-[14px] max-lg:order-2">
+        <div className="relative h-[calc(780px*var(--s)+16px)] w-[calc(360px*var(--s)+16px)] overflow-hidden rounded-[44px] border-[8px] border-ink bg-white shadow-[0_30px_60px_-30px_rgba(0,0,0,0.45)] [--s:0.79] sm:[--s:1]">
+          <iframe
+            ref={frame}
+            src={`${src}?embed=1`}
+            loading="lazy"
+            title={title}
+            className="absolute top-0 left-0 h-[780px] w-[360px] origin-top-left scale-(--s) border-0"
+          />
+        </div>
+        <a
+          href={src}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-[6px] text-[14px] font-semibold text-ink underline-offset-4 hover:underline"
+        >
+          Open full screen
+          <Icon name="arrow" className="size-[14px] -rotate-45" />
+        </a>
+      </div>
+    </div>
+  );
+}

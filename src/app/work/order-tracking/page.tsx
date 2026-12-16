@@ -8,7 +8,7 @@ import { Band, CaseHeroNav, FactStrip, Heading, Shell } from "@/components/case/
 import { EscalationThread } from "@/components/case/EscalationThread";
 import { EtaDrift } from "@/components/case/EtaDrift";
 import { ParcelArt, TicketsArt } from "@/components/case/GoalArt";
-import { JourneyRail } from "@/components/case/JourneyRail";
+import { PrototypePlayer } from "@/components/case/PrototypePlayer";
 import { KnowledgeGap } from "@/components/case/KnowledgeGap";
 import { PlatformShots } from "@/components/case/PlatformShots";
 import { ScenePlaceholder, ShotPlaceholder, Tbd } from "@/components/case/Placeholders";
@@ -42,14 +42,6 @@ const SECTIONS: readonly CaseSection[] = [
  * wrong box and every image shifts the page as it loads.
  */
 const DIMS: Record<string, { w: number; h: number }> = {
-  "/assets/work/tracking/01-placed.png": { w: 1092, h: 3006 },
-  "/assets/work/tracking/02-pickup-today.png": { w: 1092, h: 3114 },
-  "/assets/work/tracking/03-on-the-way.png": { w: 1092, h: 3636 },
-  "/assets/work/tracking/04-out-soon.png": { w: 1092, h: 3282 },
-  "/assets/work/tracking/05-arriving-today.png": { w: 1092, h: 3222 },
-  "/assets/work/tracking/06-delivered.png": { w: 1092, h: 3000 },
-  "/assets/work/tracking/b2c-on-the-way.png": { w: 1092, h: 3636 },
-  "/assets/work/tracking/b2c-seller-preparing.png": { w: 1092, h: 2550 },
   "/assets/work/tracking/delay.png": { w: 1092, h: 3915 },
 };
 
@@ -71,34 +63,31 @@ function PartNumber({ n }: { n: number }) {
   );
 }
 
-/** The assembled screen, with the map, card and timeline outlined and numbered. */
+/** The assembled screen, with its four parts outlined and numbered. */
 function ExplodedScreen() {
   const s = c.anatomy.screen;
-  const shown = 70; // percent of the screen's height kept in the frame
   return (
     <figure className="relative mx-auto w-full max-w-[264px]">
-      <div
-        className="relative overflow-hidden rounded-[30px] border-[6px] border-ink bg-white shadow-[0_30px_60px_-30px_rgba(0,0,0,0.45)]"
-        style={{ aspectRatio: `${s.w} / ${(s.h * shown) / 100}` }}
-      >
-        <Image src={s.src} alt={s.alt} width={s.w} height={s.h} sizes="264px" className="absolute top-0 left-0 block h-auto w-full" />
-        <span aria-hidden className="absolute inset-x-0 bottom-0 h-[18%] bg-gradient-to-t from-white to-transparent" />
+      <div className="overflow-hidden rounded-[30px] border-[6px] border-ink bg-white shadow-[0_30px_60px_-30px_rgba(0,0,0,0.45)]">
+        <Image src={s.src} alt={s.alt} width={s.w} height={s.h} sizes="264px" className="block h-auto w-full" />
       </div>
-      {c.anatomy.parts.map((pt, i) => {
-        const [a, b] = s.bands[pt.id as keyof typeof s.bands];
-        return (
-          <span
-            key={pt.id}
-            aria-hidden
-            className="pointer-events-none absolute inset-x-[5px] rounded-[14px] border-2 border-accent bg-accent/[0.06]"
-            style={{ top: `${(a / shown) * 100}%`, height: `${((b - a) / shown) * 100}%` }}
-          >
-            <span className="absolute top-1/2 -right-[16px] -translate-y-1/2">
-              <PartNumber n={i + 1} />
+      {/* outlines sit inside the 6px frame, so their percents match the screenshot's */}
+      <div aria-hidden className="pointer-events-none absolute inset-[6px]">
+        {c.anatomy.parts.map((pt, i) => {
+          const [a, b] = s.bands[pt.id as keyof typeof s.bands];
+          return (
+            <span
+              key={pt.id}
+              className="absolute -inset-x-px rounded-[14px] border-2 border-accent bg-accent/[0.06]"
+              style={{ top: `${a}%`, height: `${b - a}%` }}
+            >
+              <span className="absolute top-1/2 -right-[22px] -translate-y-1/2">
+                <PartNumber n={i + 1} />
+              </span>
             </span>
-          </span>
-        );
-      })}
+          );
+        })}
+      </div>
     </figure>
   );
 }
@@ -468,7 +457,38 @@ export default function OrderTrackingPage() {
             </section>
 
             {/* ── research ──────────────────────────────────── */}
-            <section id="research" className="scroll-mt-[96px]">
+            <section id="research" className="flex scroll-mt-[96px] flex-col gap-[16px] sm:gap-[20px]">
+              {/* it started on site: a week in Goa with the people who live with tracking */}
+              <Band tone="blue">
+                <div className="grid gap-[24px] lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:items-center lg:gap-[64px]">
+                  <div className="flex flex-col gap-[20px] sm:gap-[24px]">
+                    <h3 className="font-display text-[32px] leading-[1] font-bold tracking-[-0.03em] text-white sm:text-[56px]">
+                      <span className="text-accent-lime">{c.execution.figure}</span> {c.execution.unit}
+                    </h3>
+                    <ScenePlaceholder
+                      tone="dark"
+                      motif="team"
+                      label={c.execution.scene}
+                      className="aspect-[4/3] w-full"
+                    />
+                  </div>
+                  <div className="flex flex-col gap-[20px]">
+                    <p className="max-w-[56ch] text-[16px] leading-[1.6] text-white sm:text-[18px]">
+                      {c.execution.body}
+                    </p>
+                    <ul className="flex flex-wrap gap-[10px]">
+                      {c.execution.who.map((w) => (
+                        <li
+                          key={w}
+                          className="rounded-full border border-white/30 px-[15px] py-[8px] text-[13px] font-medium text-white sm:text-[13px]"
+                        >
+                          {w}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </Band>
               <Band tone="black">
                 <div className="flex flex-col gap-[14px] sm:gap-[18px]">
                   <Heading light className="max-w-[18ch]">
@@ -478,7 +498,7 @@ export default function OrderTrackingPage() {
                 </div>
 
                 {/* the research at a glance */}
-                <ul className="mt-[32px] grid grid-cols-2 gap-[10px] sm:mt-[44px] lg:grid-cols-4">
+                <ul className="mt-[32px] grid gap-[10px] sm:mt-[44px] sm:grid-cols-3">
                   {r.plan.map((x) => (
                     <li key={x.label} className="flex flex-col gap-[8px] rounded-[16px] bg-white/[0.07] p-[18px] sm:p-[22px]">
                       <span className="font-display text-[32px] leading-[1] font-bold tracking-[-0.03em] text-accent-lime sm:text-[40px]">
@@ -612,25 +632,21 @@ export default function OrderTrackingPage() {
                 <Heading>{c.insights.heading}</Heading>
                 <p className="max-w-[56ch] text-[16px] leading-[1.6] text-ink-body sm:text-[18px]">{c.insights.intro}</p>
               </div>
-              <ol className="grid gap-[12px] md:grid-cols-2">
+              <ol className="flex flex-col border-t border-shell-border">
                 {c.insights.items.map((it) => (
                   <li
                     key={it.id}
-                    className="flex flex-col justify-between gap-[24px] rounded-[var(--radius-tile)] bg-beyond-surface p-[22px] sm:p-[32px]"
+                    className="grid gap-[14px] border-b border-shell-border py-[22px] sm:py-[28px] md:grid-cols-[minmax(0,1fr)_minmax(0,280px)] md:gap-[48px]"
                   >
-                    <div className="flex flex-col gap-[12px]">
-                      <span className="font-mono text-[12px] tracking-[0.04em] text-ink-body uppercase">Insight {it.id}</span>
-                      <p className="font-display text-[18px] leading-[1.2] font-bold text-ink sm:text-[22px]">{it.insight}</p>
-                      <p className="text-[15px] leading-[1.55] text-ink-body">{it.evidence}</p>
+                    <div className="flex gap-[14px] sm:gap-[20px]">
+                      <span className="w-[16px] shrink-0 pt-[3px] font-mono text-[12px] tracking-[0.04em] text-ink-body sm:w-[18px] sm:pt-[5px]">0{it.id}</span>
+                      <div className="flex flex-col gap-[8px]">
+                        <p className="font-display text-[18px] leading-[1.25] font-bold text-ink sm:text-[22px]">{it.insight}</p>
+                        <p className="text-[15px] leading-[1.55] text-ink-body">{it.evidence}</p>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-[12px] rounded-[14px] bg-white p-[12px] ring-1 ring-shell-border sm:p-[14px]">
-                      <span className="grid size-[34px] shrink-0 place-items-center rounded-full bg-accent text-[13px] font-bold text-white">
-                        P{it.id}
-                      </span>
-                      <span className="flex flex-col">
-                        <span className="font-mono text-[11px] tracking-[0.04em] text-accent uppercase">Principle</span>
-                        <span className="text-[15px] leading-[1.3] font-semibold text-ink">{it.principle}</span>
-                      </span>
+                    <div className="ml-[30px] sm:ml-[38px] md:ml-0 md:pt-[4px]">
+                      <Answers ids={[it.id]} />
                     </div>
                   </li>
                 ))}
@@ -710,41 +726,11 @@ export default function OrderTrackingPage() {
 
               <StoryTrack beats={c.turn.beats} />
 
-              <Band tone="blue" className="mt-[8px]">
-                <div className="grid gap-[24px] lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:items-center lg:gap-[64px]">
-                  <div className="flex flex-col gap-[20px] sm:gap-[24px]">
-                    <h3 className="font-display text-[32px] leading-[1] font-bold tracking-[-0.03em] text-white sm:text-[56px]">
-                      <span className="text-accent-lime">{c.execution.figure}</span> {c.execution.unit}
-                    </h3>
-                    <ScenePlaceholder
-                      tone="dark"
-                      motif="team"
-                      label="A week in Goa with support and operations"
-                      className="aspect-[4/3] w-full"
-                    />
-                  </div>
-                  <div className="flex flex-col gap-[20px]">
-                    <p className="max-w-[56ch] text-[16px] leading-[1.6] text-white sm:text-[18px]">
-                      {c.execution.body}
-                    </p>
-                    <ul className="flex flex-wrap gap-[10px]">
-                      {c.execution.who.map((w) => (
-                        <li
-                          key={w}
-                          className="rounded-full border border-white/30 px-[15px] py-[8px] text-[13px] font-medium text-white sm:text-[13px]"
-                        >
-                          {w}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </Band>
             </section>
 
-            {/* ── the solution: three parts, the flow, the prototype, the edges ── */}
+            {/* ── the solution: four parts, the prototype, the edges ── */}
             <div id="solution" className="flex scroll-mt-[96px] flex-col gap-[80px] sm:gap-[136px]">
-            {/* ── anatomy: three parts, each a question, each with its states ── */}
+            {/* ── anatomy: four parts, each a question, each with its states ── */}
             <section id="anatomy" className="flex scroll-mt-[96px] flex-col gap-[40px] sm:gap-[64px]">
               <div className="flex flex-col gap-[14px] sm:gap-[18px]">
                 <Heading>{c.anatomy.heading}</Heading>
@@ -787,7 +773,9 @@ export default function OrderTrackingPage() {
                       {pt.question}
                     </h3>
                     <p className="text-[16px] leading-[1.6] text-ink-body sm:text-[18px]">{pt.body}</p>
-                    <Answers ids={c.anatomy.answers[pt.id as "map" | "card" | "timeline"]} />
+                    {c.anatomy.answers[pt.id as keyof typeof c.anatomy.answers].length > 0 && (
+                      <Answers ids={c.anatomy.answers[pt.id as keyof typeof c.anatomy.answers]} />
+                    )}
                     <ul className="mt-[4px] flex flex-col divide-y divide-shell-border border-y border-shell-border">
                       {pt.points.map((x) => (
                         <li key={x.title} className="flex flex-col gap-[4px] py-[14px]">
@@ -799,11 +787,11 @@ export default function OrderTrackingPage() {
                   </div>
 
                   <div
-                    className={`flex min-w-0 flex-col gap-[28px] rounded-[var(--radius-card)] p-[18px] sm:p-[32px] ${
+                    className={`flex min-w-0 flex-col justify-center gap-[28px] rounded-[var(--radius-card)] p-[18px] sm:p-[32px] ${
                       pt.id === "map" ? "bg-beyond-surface" : "bg-white ring-1 ring-shell-border"
                     }`}
                   >
-                    <States items={pt.states} cols={pt.states.length === 3 ? 3 : 2} rounded={pt.id === "map"} />
+                    <States items={pt.states} cols={pt.states.length === 3 && pt.id !== "instructions" ? 3 : 2} rounded={pt.id === "map"} />
                     {pt.extra && (
                       <div className="flex flex-col gap-[14px] border-t border-shell-border pt-[24px]">
                         <p className="text-[15px] font-bold text-ink">{pt.extra.title}</p>
@@ -815,81 +803,16 @@ export default function OrderTrackingPage() {
               ))}
             </section>
 
-            {/* ── the flow ──────────────────────────────────── */}
-            <section id="flow" className="scroll-mt-[96px]">
-              <Band tone="blue">
-                <div className="flex flex-col gap-[12px] sm:gap-[16px]">
-                  <Heading light>{c.flow.heading}</Heading>
-                  <p className="max-w-[54ch] text-[15px] leading-[1.6] text-white/80 sm:text-[18px]">
-                    {c.flow.intro}
-                  </p>
-                </div>
-
-                <div className="mt-[32px] sm:mt-[48px]">
-                  <JourneyRail screens={c.flow.screens} dims={DIMS} />
-                </div>
-
-                <div className="mt-[40px] grid gap-[24px] border-t border-white/20 pt-[32px] sm:mt-[56px] sm:pt-[44px] lg:grid-cols-[1fr_auto] lg:items-center lg:gap-[56px]">
-                  <div className="flex flex-col gap-[10px]">
-                    <Answers ids={c.anatomy.answers.journeys} light />
-                    <h3 className="mt-[6px] font-display text-[18px] leading-[1.2] font-bold text-white sm:text-[22px]">
-                      {c.flow.journeys.title}
-                    </h3>
-                    <p className="max-w-[42ch] text-[15px] leading-[1.6] text-white/80 sm:text-[16px]">
-                      {c.flow.journeys.body}
-                    </p>
-                  </div>
-                  <div className="flex gap-[14px] sm:gap-[18px]">
-                    {c.flow.journeys.screens.map((s) => (
-                      <figure key={s.src} className="flex w-[140px] flex-col gap-[10px] sm:w-[170px]">
-                        <div className="aspect-[9/19.5] overflow-hidden rounded-[16px] bg-white shadow-[0_22px_44px_-22px_rgba(0,0,0,0.55)]">
-                          <Image
-                            src={s.src}
-                            alt={`B2C — ${s.state}`}
-                            width={DIMS[s.src].w}
-                            height={DIMS[s.src].h}
-                            sizes="170px"
-                            className="block size-full object-cover object-top"
-                          />
-                        </div>
-                        <figcaption className="flex flex-col gap-[2px]">
-                          <span className="font-mono text-[12px] text-white/70">B2C</span>
-                          <span className="text-[13px] font-semibold text-white sm:text-[13px]">{s.state}</span>
-                        </figcaption>
-                      </figure>
-                    ))}
-                  </div>
-                </div>
-
-                {/* the web, on the same system */}
-                <div className="mt-[40px] grid gap-[24px] border-t border-white/20 pt-[32px] sm:mt-[56px] sm:pt-[44px] lg:grid-cols-[1fr_minmax(0,1.3fr)] lg:items-center lg:gap-[56px]">
-                  <div className="flex flex-col gap-[10px]">
-                    <h3 className="font-display text-[18px] leading-[1.2] font-bold text-white sm:text-[22px]">
-                      {c.flow.web.title}
-                    </h3>
-                    <p className="max-w-[42ch] text-[15px] leading-[1.6] text-white/80 sm:text-[16px]">{c.flow.web.body}</p>
-                  </div>
-                  <ShotPlaceholder kind="browser" label={c.flow.web.label} className="aspect-[16/9] w-full" />
-                </div>
-              </Band>
-            </section>
-
             {/* ── the prototype ─────────────────────────────── */}
-            <section id="prototype" className="scroll-mt-[96px]">
-              <div className="flex flex-col gap-[32px] rounded-[var(--radius-card)] bg-beyond-surface p-[24px] sm:p-[56px] lg:flex-row lg:items-center lg:gap-[72px]">
-                <div className="flex flex-col gap-[14px] lg:max-w-[360px]">
-                  <Heading>{c.prototype.title}</Heading>
-                  <p className="text-[16px] leading-[1.6] text-ink-body sm:text-[18px]">{c.prototype.body}</p>
-                </div>
-                {/* a swipeable row on phones, three across from sm */}
-                <div className="-mx-[24px] flex flex-1 snap-x snap-mandatory gap-[12px] overflow-x-auto px-[24px] pb-[4px] [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-[18px] sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
-                  {c.prototype.screens.map((sc) => (
-                    <figure key={sc.label} className="flex w-[180px] shrink-0 snap-start flex-col gap-[10px] sm:w-full">
-                      <ShotPlaceholder label={sc.label} src={sc.src} alt={`Prototype screen: ${sc.label}`} className="w-full" />
-                      <figcaption className="text-center text-[13px] font-medium text-ink-body">{sc.label}</figcaption>
-                    </figure>
-                  ))}
-                </div>
+            <section id="prototype" className="flex scroll-mt-[96px] flex-col gap-[16px] sm:gap-[20px]">
+              <div className="rounded-[var(--radius-card)] bg-beyond-surface p-[24px] sm:p-[56px]">
+                {/* the journey states beside the phone, driving the app inside it */}
+                <PrototypePlayer src={c.prototype.src} title="Order tracking prototype" states={c.prototype.states}>
+                  <div className="flex flex-col gap-[14px]">
+                    <Heading>{c.prototype.title}</Heading>
+                    <p className="max-w-[56ch] text-[16px] leading-[1.6] text-ink-body sm:text-[18px]">{c.prototype.body}</p>
+                  </div>
+                </PrototypePlayer>
               </div>
             </section>
 

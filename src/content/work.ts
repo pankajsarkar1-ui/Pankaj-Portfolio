@@ -58,7 +58,7 @@ export const work = {
   product: [
     {
       id: "order-tracking",
-      title: "Order Tracking System",
+      title: "Unified Order Tracking System",
       blurb: "Track all your shipments from e-commerce sites and couriers in one place.",
       tags: ["Delhivery", "Case study"],
       href: "/work/order-tracking",

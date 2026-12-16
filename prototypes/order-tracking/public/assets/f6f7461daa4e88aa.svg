@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="223.721" height="223.736" viewBox="0 0 223.721 223.736" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Node/Drop/No Action" filter="url(#filter0_d_0_2100)">
+<rect x="42.3149" y="42.3149" width="139.091" height="139.107" rx="69.5457" fill="white" shape-rendering="crispEdges"/>
+<rect x="38.0834" y="38.0834" width="147.554" height="147.57" rx="73.7771" stroke="white" stroke-width="8.46297" shape-rendering="crispEdges"/>
+<path id="Vector" d="M105.256 42.4824C83.4936 44.744 64.4213 56.5799 52.8354 75.0138C40.0327 95.3833 38.8258 121.691 49.7113 143.111C62.0871 167.464 87.3347 182.405 114.365 181.37C121.635 181.092 126.989 180.141 133.678 177.941C154.616 171.054 171.125 154.55 178.031 133.599C180.505 126.095 181.407 120.277 181.407 111.829C181.407 103.392 180.502 97.5436 178.045 90.1136C174.554 79.5548 169.227 70.8734 161.349 62.9061C150.475 51.9077 137.053 45.1389 121.573 42.8469C118.237 42.3527 108.579 42.1373 105.256 42.4824ZM118.368 67.192C123.054 68.1024 126.873 69.645 130.751 72.194C140.385 78.5276 146.193 89.0244 146.285 100.269C146.309 103.166 146.199 104.247 145.676 106.253C142.77 117.408 132.391 133.574 115.945 152.563C113.839 154.995 112.027 156.984 111.917 156.984C111.319 156.984 100.548 143.998 95.1461 136.765C82.5342 119.878 76.8787 107.792 77.4943 99.0446C78.6139 83.1432 89.7809 70.3381 105.253 67.2148C108.713 66.5163 114.835 66.5057 118.368 67.192ZM108.789 87.7345C106.4 88.3324 104.773 89.2929 102.79 91.2767C100.74 93.3282 99.698 95.1564 99.1687 97.6299C97.1694 106.972 105.875 115.43 115.034 113.045C122.02 111.225 126.33 104.095 124.557 97.2879C123.312 92.5062 119.343 88.6294 114.692 87.6513C112.86 87.2658 110.53 87.2987 108.789 87.7345Z" fill-rule="evenodd" clip-rule="evenodd" fill="#ED4136"/>
+</g>
+<defs>
+<filter id="filter0_d_0_2100" x="0" y="0" width="223.721" height="223.736" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="16.9259"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_2100"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_2100" result="shape"/>
+</filter>
+</defs>
+</svg>
