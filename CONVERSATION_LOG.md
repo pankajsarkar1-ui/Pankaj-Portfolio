@@ -152,6 +152,11 @@ New `src/components/case/Placeholders.tsx`:
 
 Metrics have no invented numbers: missing figures are `null` and show as dashed boxes. Checked at 1440 and 375, with no overflow and no dev-overlay issues.
 
+**Hero subtext changes with the card (pushed 2026-12-20):** The user pointed out that the line under the home headline stayed on the Delhivery copy for every card. Each entry in `src/content/heroCards.ts` now has its own `sub`, and `Hero.tsx` re-animates it with the headline.
+- Work: `site.proof`, unchanged.
+- Comics: "Thought Circuit and Short Circuit, two anthologies with our collective, Brown Pencils." The user typed "Brownpencils"; the site already spells it "Brown Pencils" in `profile.ts`, so that was kept.
+- Cat: "My little companion, by my side through thick and thin, and every Figma file in between." (from the user's "my little companion, who is there in my thick and thin").
+
 **Insight 1 trimmed (pushed 2026-12-16):** At the user's request ("remove second line"), insight 1 now reads only "People don't want more updates." The sentence "They want a date they can plan around." was removed; its principle "Lead with the promise" is unchanged.
 
 **Em dashes removed site-wide (pushed 2026-12-16):** The user said "remove m-dash everywhere and keep just dash -". All 120 em dashes in `src/` (content, pages, components, CSS and comments, plus the `\u2014` in the Contact mail draft) became " - ". `Timeline.tsx` now splits periods on " - " and shows them as written (it used to split on the em dash and show an en dash). Two comments that the regex had joined across lines were restored (Intro.tsx, PhotoStack.tsx). Page titles now read "Name - Role" and "Work - Pankaj Sarkar". The live pages (home, about, all three case studies) show 0 em dashes, and timeline durations still compute. En dashes in ranges ("2–3 hours", "1–19 Apr") were left alone, as they weren't asked about. **From now on, write " - ", never an em dash, in site copy.**

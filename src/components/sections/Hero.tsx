@@ -10,10 +10,12 @@ const RISE =
   "hero-rise [animation:heroRise_680ms_cubic-bezier(.22,1,.36,1)_both] motion-reduce:[animation:none]";
 
 export function Hero() {
-  /** Which card is at the front of the deck; its headline sits beside it. */
+  /** Which card is at the front of the deck; its headline and subtext sit beside it. */
   const [active, setActive] = useState(0);
-  const headline = heroCards[active].title;
-  const words = headline.split(" ");
+  const { title, sub } = heroCards[active];
+  const words = title.split(" ");
+  /** The subtext follows the last word of whichever headline is up. */
+  const afterHeadline = 80 + words.length * 70;
   /** The scroll cue picks up where the last word of the headline left off. */
   const afterRole = 140 + heroCards[0].title.split(" ").length * 70;
 
@@ -72,13 +74,14 @@ export function Hero() {
             ))}
           </h1>
 
-          {/* Stays put while the headline above changes with the deck: the
-              work is the reason to keep scrolling, whichever card is up. */}
+          {/* Changes with the headline. Two lines are always reserved, so a
+              shorter one does not pull the scroll cue up. */}
           <p
-            style={{ animationDelay: `${afterRole - 60}ms` }}
-            className={`max-w-[440px] text-[15px] leading-[1.55] text-ink-body text-pretty sm:text-[17px] ${RISE}`}
+            key={`sub-${active}`}
+            style={{ animationDelay: `${afterHeadline}ms` }}
+            className={`max-w-[440px] min-h-[3.1em] text-[15px] leading-[1.55] text-ink-body text-pretty sm:text-[17px] ${RISE}`}
           >
-            {site.proof}
+            {sub}
           </p>
 
           <a
