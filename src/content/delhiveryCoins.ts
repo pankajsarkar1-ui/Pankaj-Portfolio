@@ -71,13 +71,21 @@ export const delhiveryCoins = {
       { src: `${A}/sketch-2.png`, w: 1176, h: 880, alt: "Notebook spread with a coins hub wireframe and a hexagon coin with a D" },
     ],
     steps: [
-      { src: `${A}/step-1-shape.png`, label: "1. Shape" },
-      { src: `${A}/step-2-rim.png`, label: "2. Rim" },
-      { src: `${A}/step-3-depth.png`, label: "3. Depth" },
-      { src: `${A}/step-4-face.png`, label: "4. Face" },
-      { src: `${A}/step-5-facets.png`, label: "5. Facets" },
-      { src: `${A}/step-6-mark.png`, label: "6. Mark" },
+      { src: `${A}/coin-step-1-shape.png`, label: "1. Shape" },
+      { src: `${A}/coin-step-2-rim.png`, label: "2. Rim" },
+      { src: `${A}/coin-step-3-depth.png`, label: "3. Depth" },
+      { src: `${A}/coin-step-4-face.png`, label: "4. Face" },
+      { src: `${A}/coin-step-5-facets.png`, label: "5. Facets" },
+      { src: `${A}/coin-step-6-mark.png`, label: "6. Mark" },
     ],
+    /** The same clip as "Delhivery Coins Animation" under Experiments. */
+    motion: {
+      video: "/assets/video/coins-animation.mp4",
+      poster: "/assets/ai/posters/coins-animation.jpg",
+      alt: "The finished gold coin spins, tilts and settles above the Delhivery Coins logo",
+      title: "In motion",
+      body: "The finished coin spins, then settles into the logo",
+    },
     finals: [
       { src: `${A}/coin-active.png`, title: "Active", body: "Coins you can spend" },
       { src: `${A}/coin-disabled.png`, title: "Disabled", body: "Expired or unavailable" },
@@ -124,6 +132,32 @@ export const delhiveryCoins = {
       { src: `${A}/screens/exp-review.png`, title: "Review", body: "Every coin earned and spent" },
       { src: `${A}/screens/exp-filter.png`, title: "Filter", body: "Earned, spent or expired" },
     ],
+  },
+
+  /**
+   * Live figures from the program dashboard. City figures are kept out of the
+   * repo, in private/coins-city-share-of-wallet.md; that file says how to add them.
+   */
+  results: {
+    heading: "Coins get redeemed, and shippers with them choose us more.",
+    lede: "Share of wallet is how much of a shipper's local shipping comes to Delhivery. With coins active it's 15.1%; without, it's 2.7%. It holds for light trucks and two-wheelers alike.",
+    numbers: [
+      { value: "49.5K", body: "customers enrolled so far" },
+      { value: "2.87M", body: "coins earned" },
+      { value: "1.1M", body: "coins redeemed, 38% of everything earned" },
+    ],
+    wallet: {
+      total: { active: 15.08, inactive: 2.66 },
+      totalLabel: "All cities combined",
+      statLabel: "higher share of wallet when coins are active",
+      vehiclesLabel: "By vehicle",
+      vehicles: [
+        { name: "Light trucks", active: 18.51, inactive: 3.31 },
+        { name: "Two-wheelers", active: 10.6, inactive: 2.19 },
+      ],
+      keys: { active: "Coins active", inactive: "Not active" },
+      note: "This compares two groups, it isn't a controlled test: shippers who already book often are also more likely to activate coins.",
+    },
   },
 
   outcome: {

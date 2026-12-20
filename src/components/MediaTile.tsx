@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useInViewVideo } from "@/components/useInViewVideo";
 import type { MediaCard } from "@/content/aiExperiments";
 
 const PLAY_ICON = "/assets/ai/play.svg";
@@ -20,61 +20,7 @@ export function MediaTile({
   /** When set, the tile becomes a button that opens the lightbox. */
   onOpen?: () => void;
 }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  /** The clip itself is fetched only once the tile nears the screen; until
-   *  then the poster stands in, so the homepage doesn't download every video
-   *  in the gallery on first load. */
-  const [near, setNear] = useState(false);
-
-  useEffect(() => {
-    const el = videoRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        setNear(true);
-        observer.disconnect();
-      },
-      { rootMargin: "300px" },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  // The `autoPlay` attribute starts playback; this only pauses clips that are
-  // off screen so a row of them doesn't decode all at once, and resumes when
-  // the tab comes back. Honours prefers-reduced-motion by staying on the poster.
-  // Runs once the clip has a source: an earlier pause() would clear the
-  // element's autoplay, so playback is started here rather than left to it.
-  useEffect(() => {
-    const el = videoRef.current;
-    if (!el || !near) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      el.pause();
-      return;
-    }
-
-    let onScreen = true;
-    const sync = () => {
-      if (onScreen && !document.hidden) void el.play().catch(() => {});
-      else el.pause();
-    };
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        onScreen = entry.isIntersecting;
-        sync();
-      },
-      { threshold: 0.2 },
-    );
-    observer.observe(el);
-    document.addEventListener("visibilitychange", sync);
-
-    return () => {
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", sync);
-    };
-  }, [near]);
+  const { ref: videoRef, near } = useInViewVideo();
 
   const isMedia = variant === "media";
   // Both galleries shrink their tiles on small screens via a scale set on the

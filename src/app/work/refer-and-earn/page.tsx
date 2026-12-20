@@ -305,9 +305,9 @@ export default function ReferAndEarnPage() {
                 </div>
                 <dl className="mt-[36px] grid grid-cols-2 gap-x-[20px] gap-y-[32px] sm:mt-[56px] lg:grid-cols-4 lg:gap-[32px]">
                   {c.results.numbers.map((n) => (
-                    <div key={n.body} className="flex flex-col gap-[10px] border-t-2 border-accent-lime/40 pt-[20px]">
+                    <div key={n.body} className="@container flex flex-col gap-[10px] border-t-2 border-accent-lime/40 pt-[20px]">
                       <dt className="order-last text-[15px] leading-[1.45] text-white/80 sm:text-[16px]">{n.body}</dt>
-                      <dd className="font-display text-[48px] leading-[0.95] font-bold tracking-[-0.03em] text-accent-lime sm:text-[72px]">{n.value}</dd>
+                      <dd className="font-display text-[min(48px,28cqi)] leading-[0.95] font-bold tracking-[-0.03em] text-accent-lime sm:text-[min(72px,28cqi)]">{n.value}</dd>
                     </div>
                   ))}
                 </dl>

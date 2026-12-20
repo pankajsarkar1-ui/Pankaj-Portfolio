@@ -98,8 +98,8 @@ export const projects: Project[] = [
     href: "/work/delhivery-coins",
     design: { w: 1000, h: 438 },
     theme: {
-      bg: "#FF6C6C",
-      title: "#FFF375",
+      bg: "#121926",
+      title: "#F7C04A",
     },
     // Coins has no baked static - CoinCardAnimation renders continuously (still
     // frame at rest, pointer parallax on hover), so there is no swap to smooth.

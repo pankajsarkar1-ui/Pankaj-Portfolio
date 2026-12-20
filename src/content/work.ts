@@ -73,7 +73,7 @@ export const work = {
       tags: ["Delhivery", "Case study"],
       href: "/work/delhivery-coins",
       read: "3 min read",
-      theme: { bg: "#FF6C6C", ink: "#FFF375" },
+      theme: { bg: "#121926", ink: "#F7C04A" },
       screens: ["/assets/work/coins/screens/hero-intro.png", "/assets/work/coins/screens/exp-track.png"],
     },
     {

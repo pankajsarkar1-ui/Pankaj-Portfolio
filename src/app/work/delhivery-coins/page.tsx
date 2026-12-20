@@ -6,7 +6,9 @@ import { MoreWork } from "@/components/MoreWork";
 import { Icon } from "@/components/case/CaseIcons";
 import { BAND_STRIP, Band, CaseHeroNav, FactStrip, Heading, Intro, Lede, STRIP, Shell } from "@/components/case/CasePrimitives";
 import { CaseBanner } from "@/components/case/CaseBanner";
+import { LoopClip } from "@/components/case/LoopClip";
 import { Phone } from "@/components/case/Phone";
+import { WalletShare } from "@/components/case/WalletShare";
 import { delhiveryCoins as c } from "@/content/delhiveryCoins";
 import { site } from "@/content/site";
 
@@ -28,24 +30,18 @@ const SECTIONS: readonly CaseSection[] = [
 ];
 
 /**
- * The page's palette. Warm and celebratory, led by the project's own coral (the
- * homepage card), with navy as the dark and the coin's golds as highlight:
- * - accent: deep gold, holds up as text on white and cream
- * - accent-soft: cream, the coin-design paper
- * - accent-lime: bright gold, for highlights on navy
- * - ink: navy instead of black, so dark bands and text sit warm beside gold
+ * Two colours only: the coin's gold and navy, with white and light grey as
+ * neutrals. Gold is a fill, or text on navy; on light grounds it is too pale to
+ * read, so text and numbers there are navy.
  */
 const THEME = {
-  "--color-accent": "#a15c07",
-  "--color-accent-soft": "#fff7eb",
+  "--color-accent": "#121926",
+  "--color-accent-soft": "#f4f5f7",
   "--color-accent-lime": "#f7c04a",
   "--color-ink": "#121926",
 } as CSSProperties;
 
-/** Coral owns the big regions; navy text on it (white fails contrast there). */
-const CORAL = "bg-[#ff6c6c]";
-const CORAL_SOFT = "bg-[#ffe4df]";
-const YELLOW = "bg-[#fff375]";
+const GOLD = "bg-accent-lime";
 
 /** The Figma exports carry their frame's fills; tiles behind them match exactly. */
 const MIST = "bg-[#f9f9fb]";
@@ -108,7 +104,7 @@ export default function DelhiveryCoinsPage() {
                     <p className="text-[15px] leading-[1.5] text-ink-body sm:text-[16px]">{b.body}</p>
                   </li>
                 ))}
-                <li className={`flex flex-col gap-[12px] rounded-[var(--radius-tile)] p-[24px] sm:p-[32px] ${CORAL}`}>
+                <li className={`flex flex-col gap-[12px] rounded-[var(--radius-tile)] p-[24px] sm:p-[32px] ${GOLD}`}>
                   <span className="text-[13px] font-semibold text-ink">{c.problem.result.label}</span>
                   <h3 className="font-display text-[28px] leading-[1.08] font-bold tracking-[-0.02em] text-ink sm:text-[40px]">
                     {c.problem.result.title}
@@ -117,9 +113,9 @@ export default function DelhiveryCoinsPage() {
                 </li>
               </ul>
 
-              <div className={`flex flex-col gap-[10px] rounded-[var(--radius-tile)] px-[24px] py-[26px] sm:flex-row sm:items-baseline sm:gap-[24px] sm:px-[40px] sm:py-[36px] ${YELLOW}`}>
-                <span className="shrink-0 text-[15px] font-semibold text-ink sm:text-[16px]">{c.problem.hmw.lead}</span>
-                <p className="font-display text-[24px] leading-[1.2] font-bold text-ink sm:text-[36px]">{c.problem.hmw.question}</p>
+              <div className="flex flex-col gap-[10px] rounded-[var(--radius-tile)] bg-ink px-[24px] py-[26px] sm:flex-row sm:items-baseline sm:gap-[24px] sm:px-[40px] sm:py-[36px]">
+                <span className="shrink-0 text-[15px] font-semibold text-accent-lime sm:text-[16px]">{c.problem.hmw.lead}</span>
+                <p className="font-display text-[24px] leading-[1.2] font-bold text-white sm:text-[36px]">{c.problem.hmw.question}</p>
               </div>
             </section>
 
@@ -127,10 +123,11 @@ export default function DelhiveryCoinsPage() {
             <section id="context" className="scroll-mt-[96px]">
               <Band tone="black" roomy>
                 <Heading light>{c.context.heading}</Heading>
+                {/* the numbers scale with their card (cqi), so none can outgrow it */}
                 <ul className="mt-[36px] grid gap-[16px] sm:mt-[56px] md:grid-cols-3 md:gap-[20px]">
                   {c.context.numbers.map((n) => (
-                    <li key={n.value} className="flex flex-col gap-[12px] rounded-[var(--radius-tile)] bg-white/[0.06] p-[24px] sm:p-[32px]">
-                      <span className="font-display text-[48px] leading-[0.95] font-bold tracking-[-0.03em] text-accent-lime sm:text-[72px]">
+                    <li key={n.value} className="@container flex flex-col gap-[12px] rounded-[var(--radius-tile)] bg-white/[0.06] p-[24px] sm:p-[32px]">
+                      <span className="font-display text-[48px] leading-[0.95] font-bold tracking-[-0.03em] text-accent-lime sm:text-[min(72px,32cqi)]">
                         {n.value}
                       </span>
                       <p className="max-w-[32ch] text-[15px] leading-[1.5] text-white/80 sm:text-[16px]">{n.body}</p>
@@ -140,16 +137,16 @@ export default function DelhiveryCoinsPage() {
               </Band>
             </section>
 
-            {/* ── the program - the answer, on coral ───────── */}
+            {/* ── the program - the answer, on gold ───────── */}
             <section id="program" className="scroll-mt-[96px]">
-              <Band tone="plain" floor roomy className={CORAL}>
+              <Band tone="plain" floor roomy className={GOLD}>
                 <Intro>
                   <Heading>{c.program.heading}</Heading>
                   <Lede tone="ink">{c.program.body}</Lede>
                 </Intro>
                 <dl className="mt-[36px] grid grid-cols-2 gap-[16px] sm:mt-[56px] lg:grid-cols-4 lg:gap-[20px]">
                   {c.program.rules.map((r) => (
-                    <div key={r.body} className="flex flex-col gap-[8px] rounded-[var(--radius-tile)] bg-accent-soft p-[24px] sm:p-[32px]">
+                    <div key={r.body} className="flex flex-col gap-[8px] rounded-[var(--radius-tile)] bg-white p-[24px] sm:p-[32px]">
                       <dt className="order-last text-[15px] text-ink-body sm:text-[16px]">{r.body}</dt>
                       <dd className="font-display text-[48px] leading-[0.95] font-bold tracking-[-0.03em] text-accent sm:text-[72px]">
                         {r.value}
@@ -177,7 +174,7 @@ export default function DelhiveryCoinsPage() {
                       width={s.w}
                       height={s.h}
                       sizes="(max-width: 640px) 92vw, 540px"
-                      className="block h-auto w-full"
+                      className="block h-auto w-full rounded-[18px]"
                     />
                   ))}
                 </div>
@@ -185,14 +182,28 @@ export default function DelhiveryCoinsPage() {
                 {/* the build, one layer at a time */}
                 <ol className="mt-[24px] grid grid-cols-3 gap-[12px] sm:mt-[32px] sm:grid-cols-6 sm:gap-[16px]">
                   {c.coin.steps.map((s) => (
-                    <li key={s.src} className="flex flex-col items-center gap-[12px] rounded-[16px] bg-[#3a3a3a] p-[12px] pb-[16px] sm:p-[18px]">
+                    <li key={s.src} className="flex flex-col items-center gap-[12px] rounded-[16px] bg-ink p-[12px] pb-[16px] sm:p-[18px]">
                       <Image src={s.src} alt="" width={438} height={438} sizes="(max-width: 640px) 30vw, 146px" className="block h-auto w-full max-w-[146px]" />
                       <span className="text-[13px] text-white/85">{s.label}</span>
                     </li>
                   ))}
                 </ol>
 
-                <ul className="mt-[24px] grid gap-[16px] sm:mt-[32px] sm:grid-cols-2 sm:gap-[24px]">
+                {/* the finished coin: moving on the left, its two states on the right */}
+                <ul className="mt-[24px] grid gap-[16px] sm:mt-[32px] sm:gap-[24px] lg:grid-cols-2 lg:grid-rows-2">
+                  <li className="flex flex-col items-center gap-[20px] rounded-[var(--radius-tile)] bg-white p-[20px] pb-[24px] sm:p-[32px] lg:row-span-2">
+                    {/* the clip is mostly empty white; the crop keeps the coin and logo */}
+                    <LoopClip
+                      src={c.coin.motion.video}
+                      poster={c.coin.motion.poster}
+                      label={c.coin.motion.alt}
+                      className="aspect-[772/860] w-full max-w-[380px] object-cover object-[50%_33%]"
+                    />
+                    <div className="flex flex-col gap-[6px] text-center">
+                      <h3 className="font-display text-[22px] leading-[1.1] font-bold text-ink sm:text-[28px]">{c.coin.motion.title}</h3>
+                      <p className="text-[15px] text-ink-body sm:text-[16px]">{c.coin.motion.body}</p>
+                    </div>
+                  </li>
                   {c.coin.finals.map((f) => (
                     <li key={f.title} className="flex items-center gap-[20px] rounded-[var(--radius-tile)] bg-white p-[20px] sm:gap-[32px] sm:p-[32px]">
                       <Image src={f.src} alt={`${f.title} coin`} width={529} height={529} sizes="150px" className="size-[96px] shrink-0 sm:size-[150px]" />
@@ -259,7 +270,7 @@ export default function DelhiveryCoinsPage() {
                           <span
                             aria-hidden
                             className={`grid size-[32px] shrink-0 place-items-center rounded-full text-[13px] font-bold ${
-                              final ? `${CORAL} text-ink` : "bg-white text-ink-body ring-1 ring-shell-border"
+                              final ? `${GOLD} text-ink` : "bg-white text-ink-body ring-1 ring-shell-border"
                             }`}
                           >
                             {final ? <Icon name="check" className="size-[16px]" /> : i + 1}
@@ -293,9 +304,9 @@ export default function DelhiveryCoinsPage() {
               </div>
             </section>
 
-            {/* ── the experience - unlock to audit, on soft coral ── */}
+            {/* ── the experience - unlock to audit ── */}
             <section id="experience" className="scroll-mt-[96px]">
-              <Band tone="plain" roomy className={CORAL_SOFT}>
+              <Band tone="cream" roomy>
                 <Heading className="max-w-[20ch]">{c.experience.heading}</Heading>
                 <ol className={`${BAND_STRIP} mt-[40px] sm:mt-[64px] lg:grid lg:grid-cols-5 lg:gap-[24px]`}>
                   {c.experience.screens.map((s) => (
@@ -311,8 +322,25 @@ export default function DelhiveryCoinsPage() {
               </Band>
             </section>
 
-            {/* ── outcome - what shipped, what's open, on navy ── */}
-            <section id="outcome" className="scroll-mt-[96px]">
+            {/* ── outcome - the results, then what shipped and what's open on navy ── */}
+            <section id="outcome" className="flex scroll-mt-[96px] flex-col gap-[16px] sm:gap-[20px]">
+              <Band tone="cream" roomy>
+                <Intro>
+                  <Heading className="max-w-[22ch]">{c.results.heading}</Heading>
+                  <Lede>{c.results.lede}</Lede>
+                </Intro>
+                <ul className="mt-[36px] mb-[16px] grid gap-[16px] sm:mt-[56px] sm:mb-[20px] md:grid-cols-3 md:gap-[20px]">
+                  {c.results.numbers.map((n) => (
+                    <li key={n.value} className="@container flex flex-col gap-[8px] rounded-[var(--radius-tile)] bg-white p-[20px] sm:p-[32px]">
+                      <span className="font-display text-[40px] leading-[0.95] font-bold tracking-[-0.03em] text-accent sm:text-[min(56px,33cqi)]">
+                        {n.value}
+                      </span>
+                      <p className="max-w-[28ch] text-[15px] leading-[1.5] text-ink-body sm:text-[16px]">{n.body}</p>
+                    </li>
+                  ))}
+                </ul>
+                <WalletShare {...c.results.wallet} />
+              </Band>
               <Band tone="black" roomy>
                 <Heading light className="max-w-[20ch]">
                   {c.outcome.heading}
@@ -328,9 +356,9 @@ export default function DelhiveryCoinsPage() {
               </Band>
             </section>
 
-            {/* ── reflection - the closing thought, back on coral ── */}
+            {/* ── reflection - the closing thought, back on gold ── */}
             <section id="reflection" className="scroll-mt-[96px]">
-              <Band tone="plain" floor roomy className={CORAL}>
+              <Band tone="plain" floor roomy className={GOLD}>
                 <div className="flex flex-col gap-[16px] pb-[24px] sm:pb-[56px]">
                   <h2 className="text-[15px] font-semibold text-ink sm:text-[16px]">{c.outcome.reflection.title}</h2>
                   <p className="font-display max-w-[30ch] text-[28px] leading-[1.12] font-bold tracking-[-0.02em] text-ink sm:text-[48px]">
@@ -340,7 +368,7 @@ export default function DelhiveryCoinsPage() {
               </Band>
             </section>
 
-            <MoreWork exclude={c.slug} />
+            <MoreWork exclude={c.slug} cardBg="var(--color-ink)" />
           </div>
         </div>
       </Shell>

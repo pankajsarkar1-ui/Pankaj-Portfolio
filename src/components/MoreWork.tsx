@@ -1,7 +1,10 @@
 import { projects } from "@/content/projects";
 
-/** The other case studies, shown at the end of one. */
-export function MoreWork({ exclude }: { exclude: string }) {
+/**
+ * The other case studies, shown at the end of one. Each card wears its own
+ * project's colour, unless the page passes `cardBg` to keep to its own palette.
+ */
+export function MoreWork({ exclude, cardBg }: { exclude: string; cardBg?: string }) {
   const rest = projects.filter((p) => p.id !== exclude);
   if (rest.length === 0) return null;
 
@@ -26,7 +29,7 @@ export function MoreWork({ exclude }: { exclude: string }) {
                     ? "hover:-translate-y-1"
                     : "pointer-events-none opacity-70"
                 }`}
-                style={{ background: p.theme.bg }}
+                style={{ background: cardBg ?? p.theme.bg }}
               >
                 <img
                   src="/assets/work/grid.svg"

@@ -152,6 +152,25 @@ New `src/components/case/Placeholders.tsx`:
 
 Metrics have no invented numbers: missing figures are `null` and show as dashed boxes. Checked at 1440 and 375, with no overflow and no dev-overlay issues.
 
+**Coins numbers overflowing their cards (pushed 2026-12-21):** The user sent a screenshot of 18,991 and 92.5% running out of their cards. It happened from 768 to 1024px wide, and on the results numbers up to about 820px. Both rows now size the number from the card's own width (`@container` with `cqi`), capped at the old desktop size.
+- Same bug and same fix on Refer & Earn: "6,000+" ran out of its column at phone width.
+
+**Coin animation on the Coins page (pushed 2026-12-21):** The user asked to use the "Delhivery Coins Animation" clip from Experiments "somewhere". It now plays in the Coin design section, right after the six build steps: a tall white tile on the left ("In motion"), with Active and Disabled stacked on the right. It reuses the same video file and poster (`c.coin.motion`), and it stays in Experiments too.
+- New `LoopClip.tsx` for a clip that loops in place. The play/pause logic moved out of `MediaTile` into `useInViewVideo.ts`, so both share it: loads near the screen, pauses off screen, stays on the poster with reduced motion.
+
+**Coins page down to two colours (pushed 2026-12-21):** The user said "The entire page uses different colours use only 2 colours". The page is now gold (#f7c04a) and navy (#121926), with white and light grey as neutrals; coral, coral-pink, yellow, cream and brown are gone. Gold was picked over coral because the coins, screens and banner are already gold. Gold is used as a fill or as text on navy, since it is too pale to read as text on white.
+- `WalletShare` now sits on navy. `MoreWork` takes an optional `cardBg`, used on this page only, so its two cards are navy here instead of blue and purple.
+- The six coin step images had a dark grey background baked in; it was cut to transparent so they sit on navy. They are renamed `coin-step-*.png` so no browser shows the old cached versions.
+- The screenshots, sketches and hero banner keep their own colours.
+- The Coins block on the homepage and its card on `/work` went from coral (#FF6C6C) to navy (#121926) to match the page. The user tried it and confirmed: "Keep navy".
+
+**Coins results and share of wallet chart (pushed 2026-12-21):** The user sent two dashboard screenshots and asked for "a combined result & represent in graphically". The Coins `#outcome` section now opens with a cream band (`c.results`, new component `WalletShare.tsx`), above the existing "What shipped" band.
+- Totals: 49,524 customers enrolled, 2,871,555 coins earned, 1,097,242 redeemed (38%).
+- Share of wallet (SoW), coins active against not: all cities 15.08% vs 2.66% (467% higher, the same as 5.7x); light trucks (LCV) 18.51 vs 3.31 (+459%); two-wheelers (2W) 10.6 vs 2.19 (+384%). Shown as percentages at the user's request.
+- A version with two 100-tile "wallets" and columns was tried. The user preferred the previous horizontal bars ("I like the previous one"), so the bars are back.
+- City figures are not shown ("dont show the citi wise data but keep it"). They are saved locally in `private/coins-city-share-of-wallet.md`, with the snippet to bring them back. `/private/` is in `.gitignore` because the repo is public, so don't copy city numbers into tracked files, this log included. `WalletShare` draws cities again if a `cities` list is passed.
+- The page notes that this compares two groups and isn't a controlled test.
+
 **Hero subtext changes with the card (pushed 2026-12-20):** The user pointed out that the line under the home headline stayed on the Delhivery copy for every card. Each entry in `src/content/heroCards.ts` now has its own `sub`, and `Hero.tsx` re-animates it with the headline.
 - Work: `site.proof`, unchanged.
 - Comics: "Thought Circuit and Short Circuit, two anthologies with our collective, Brown Pencils." The user typed "Brownpencils"; the site already spells it "Brown Pencils" in `profile.ts`, so that was kept.
