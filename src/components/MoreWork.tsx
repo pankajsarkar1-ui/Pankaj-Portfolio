@@ -2,9 +2,9 @@ import { projects } from "@/content/projects";
 
 /**
  * The other case studies, shown at the end of one. Each card wears its own
- * project's colour, unless the page passes `cardBg` to keep to its own palette.
+ * project's colour, or plain light grey with `light`, for a page with its own palette.
  */
-export function MoreWork({ exclude, cardBg }: { exclude: string; cardBg?: string }) {
+export function MoreWork({ exclude, light = false }: { exclude: string; light?: boolean }) {
   const rest = projects.filter((p) => p.id !== exclude);
   if (rest.length === 0) return null;
 
@@ -29,7 +29,7 @@ export function MoreWork({ exclude, cardBg }: { exclude: string; cardBg?: string
                     ? "hover:-translate-y-1"
                     : "pointer-events-none opacity-70"
                 }`}
-                style={{ background: cardBg ?? p.theme.bg }}
+                style={{ background: light ? "var(--color-accent-soft)" : p.theme.bg }}
               >
                 <img
                   src="/assets/work/grid.svg"
@@ -38,11 +38,11 @@ export function MoreWork({ exclude, cardBg }: { exclude: string; cardBg?: string
                   className="pointer-events-none absolute inset-x-0 bottom-0 w-full select-none"
                 />
 
-                <h3 className="font-display relative text-[24px] leading-[1.05] font-extrabold text-white sm:text-[32px]">
+                <h3 className={`font-display relative text-[24px] leading-[1.05] font-extrabold sm:text-[32px] ${light ? "text-ink" : "text-white"}`}>
                   {title}
                 </h3>
 
-                <span className="relative flex items-center gap-[10px] text-[13px] font-medium text-white/85 sm:text-[14px]">
+                <span className={`relative flex items-center gap-[10px] text-[13px] font-medium sm:text-[14px] ${light ? "text-ink-body" : "text-white/85"}`}>
                   {/* the label carries its own arrow on the homepage; this one animates its own */}
                   {live ? p.readLabel.replace(/\s*→$/, "") : "Coming soon"}
                   {live ? (

@@ -1,0 +1,20 @@
+{
+  "name": "coins-explainer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The explainer film on the Delhivery Coins case study, made with Remotion.",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.518",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "remotion": "4.0.518"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "typescript": "^5"
+  }
+}

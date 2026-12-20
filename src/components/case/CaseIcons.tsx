@@ -99,6 +99,20 @@ const PATHS = {
       <path d="M10.2 8.8v6.4l5.2-3.2z" />
     </>
   ),
+  start: <path d="M8.5 5.8v12.4L18.5 12z" fill="currentColor" />,
+  pause: <path d="M9 6.5v11M15 6.5v11" strokeWidth="2.6" />,
+  sound: (
+    <>
+      <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" />
+      <path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" />
+    </>
+  ),
+  muted: (
+    <>
+      <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" />
+      <path d="M16 9.5l5 5M21 9.5l-5 5" />
+    </>
+  ),
   arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   cross: <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />,

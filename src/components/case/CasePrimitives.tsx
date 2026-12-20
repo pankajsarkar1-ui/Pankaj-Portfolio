@@ -75,10 +75,10 @@ export function Band({
 
 /** A row that swipes on phones and settles into a grid from `lg`. */
 export const STRIP =
-  "-mx-[16px] flex snap-x snap-mandatory gap-[16px] overflow-x-auto px-[16px] pb-[8px] [scrollbar-width:none] sm:-mx-[20px] sm:px-[20px] lg:mx-0 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden";
+  "-mx-[16px] flex snap-x snap-mandatory scroll-px-[16px] gap-[16px] overflow-x-auto px-[16px] pb-[8px] [scrollbar-width:none] sm:-mx-[20px] sm:scroll-px-[20px] sm:px-[20px] lg:mx-0 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden";
 /** The same strip inside a roomy band, bleeding to the band's own edge. */
 export const BAND_STRIP =
-  "-mx-[24px] flex snap-x snap-mandatory gap-[16px] overflow-x-auto px-[24px] pb-[8px] [scrollbar-width:none] sm:-mx-[56px] sm:px-[56px] lg:mx-0 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden";
+  "-mx-[24px] flex snap-x snap-mandatory scroll-px-[24px] gap-[16px] overflow-x-auto px-[24px] pb-[8px] [scrollbar-width:none] sm:-mx-[56px] sm:scroll-px-[56px] sm:px-[56px] lg:mx-0 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden";
 
 /** A section's opening paragraph; `ink` for coloured surfaces, `light` for dark. */
 export function Lede({ children, tone = "body" }: { children: React.ReactNode; tone?: "body" | "ink" | "light" }) {

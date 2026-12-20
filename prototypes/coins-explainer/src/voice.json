@@ -1,0 +1,747 @@
+{
+ "shop": {
+  "length": 4.577,
+  "words": [
+   {
+    "text": "Every",
+    "from": 0.0,
+    "to": 0.314
+   },
+   {
+    "text": "week,",
+    "from": 0.314,
+    "to": 0.56
+   },
+   {
+    "text": "a",
+    "from": 0.74,
+    "to": 0.899
+   },
+   {
+    "text": "small",
+    "from": 0.899,
+    "to": 1.18
+   },
+   {
+    "text": "shop",
+    "from": 1.18,
+    "to": 1.4
+   },
+   {
+    "text": "books",
+    "from": 1.4,
+    "to": 1.682
+   },
+   {
+    "text": "a",
+    "from": 1.682,
+    "to": 1.841
+   },
+   {
+    "text": "truck",
+    "from": 1.841,
+    "to": 2.122
+   },
+   {
+    "text": "with",
+    "from": 2.122,
+    "to": 2.342
+   },
+   {
+    "text": "us.",
+    "from": 2.342,
+    "to": 2.501
+   },
+   {
+    "text": "₹300",
+    "from": 2.851,
+    "to": 3.998
+   },
+   {
+    "text": "a",
+    "from": 3.998,
+    "to": 4.189
+   },
+   {
+    "text": "trip.",
+    "from": 4.189,
+    "to": 4.527
+   }
+  ]
+ },
+ "rival": {
+  "length": 3.498,
+  "words": [
+   {
+    "text": "A",
+    "from": 0.0,
+    "to": 0.168
+   },
+   {
+    "text": "rival",
+    "from": 0.168,
+    "to": 0.594
+   },
+   {
+    "text": "app",
+    "from": 0.594,
+    "to": 0.762
+   },
+   {
+    "text": "gave",
+    "from": 0.762,
+    "to": 1.059
+   },
+   {
+    "text": "*coins*",
+    "from": 1.059,
+    "to": 1.421
+   },
+   {
+    "text": "on",
+    "from": 1.421,
+    "to": 1.589
+   },
+   {
+    "text": "every",
+    "from": 1.589,
+    "to": 1.886
+   },
+   {
+    "text": "trip.",
+    "from": 1.886,
+    "to": 2.183
+   },
+   {
+    "text": "We",
+    "from": 2.533,
+    "to": 2.719
+   },
+   {
+    "text": "gave",
+    "from": 2.719,
+    "to": 3.047
+   },
+   {
+    "text": "nothing.",
+    "from": 3.047,
+    "to": 3.448
+   }
+  ]
+ },
+ "leave": {
+  "length": 1.871,
+  "words": [
+   {
+    "text": "So",
+    "from": 0.0,
+    "to": 0.214
+   },
+   {
+    "text": "our",
+    "from": 0.214,
+    "to": 0.429
+   },
+   {
+    "text": "regulars",
+    "from": 0.429,
+    "to": 0.94
+   },
+   {
+    "text": "began",
+    "from": 0.94,
+    "to": 1.274
+   },
+   {
+    "text": "booking",
+    "from": 1.274,
+    "to": 1.607
+   },
+   {
+    "text": "there.",
+    "from": 1.607,
+    "to": 1.821
+   }
+  ]
+ },
+ "check": {
+  "length": 3.333,
+  "words": [
+   {
+    "text": "Should",
+    "from": 0.0,
+    "to": 0.239
+   },
+   {
+    "text": "we",
+    "from": 0.239,
+    "to": 0.412
+   },
+   {
+    "text": "copy",
+    "from": 0.412,
+    "to": 0.717
+   },
+   {
+    "text": "its",
+    "from": 0.717,
+    "to": 0.957
+   },
+   {
+    "text": "coins?",
+    "from": 0.957,
+    "to": 1.329
+   },
+   {
+    "text": "First,",
+    "from": 1.679,
+    "to": 2.529
+   },
+   {
+    "text": "we",
+    "from": 2.609,
+    "to": 2.706
+   },
+   {
+    "text": "checked",
+    "from": 2.706,
+    "to": 2.916
+   },
+   {
+    "text": "if",
+    "from": 2.916,
+    "to": 3.013
+   },
+   {
+    "text": "they",
+    "from": 3.013,
+    "to": 3.148
+   },
+   {
+    "text": "work.",
+    "from": 3.148,
+    "to": 3.283
+   }
+  ]
+ },
+ "earn": {
+  "length": 4.38,
+  "words": [
+   {
+    "text": "A",
+    "from": 0.0,
+    "to": 0.173
+   },
+   {
+    "text": "₹300",
+    "from": 0.173,
+    "to": 1.146
+   },
+   {
+    "text": "trip",
+    "from": 1.146,
+    "to": 1.452
+   },
+   {
+    "text": "earns",
+    "from": 1.452,
+    "to": 1.692
+   },
+   {
+    "text": "6",
+    "from": 1.692,
+    "to": 1.998
+   },
+   {
+    "text": "coins.",
+    "from": 1.998,
+    "to": 2.371
+   },
+   {
+    "text": "You",
+    "from": 2.721,
+    "to": 2.867
+   },
+   {
+    "text": "need",
+    "from": 2.867,
+    "to": 3.07
+   },
+   {
+    "text": "25",
+    "from": 3.07,
+    "to": 3.666
+   },
+   {
+    "text": "to",
+    "from": 3.666,
+    "to": 3.813
+   },
+   {
+    "text": "spend",
+    "from": 3.813,
+    "to": 4.128
+   },
+   {
+    "text": "any.",
+    "from": 4.128,
+    "to": 4.33
+   }
+  ]
+ },
+ "short": {
+  "length": 4.073,
+  "words": [
+   {
+    "text": "By",
+    "from": 0.0,
+    "to": 0.213
+   },
+   {
+    "text": "its",
+    "from": 0.213,
+    "to": 0.426
+   },
+   {
+    "text": "fifth",
+    "from": 0.426,
+    "to": 0.699
+   },
+   {
+    "text": "booking,",
+    "from": 0.699,
+    "to": 1.03
+   },
+   {
+    "text": "the",
+    "from": 1.28,
+    "to": 1.439
+   },
+   {
+    "text": "shop",
+    "from": 1.439,
+    "to": 1.66
+   },
+   {
+    "text": "holds",
+    "from": 1.66,
+    "to": 2.064
+   },
+   {
+    "text": "24.",
+    "from": 2.064,
+    "to": 2.652
+   },
+   {
+    "text": "*One*",
+    "from": 3.002,
+    "to": 3.289
+   },
+   {
+    "text": "*coin*",
+    "from": 3.289,
+    "to": 3.656
+   },
+   {
+    "text": "*short.*",
+    "from": 3.656,
+    "to": 4.023
+   }
+  ]
+ },
+ "expire": {
+  "length": 4.027,
+  "words": [
+   {
+    "text": "Then",
+    "from": 0.0,
+    "to": 0.212
+   },
+   {
+    "text": "the",
+    "from": 0.212,
+    "to": 0.365
+   },
+   {
+    "text": "oldest",
+    "from": 0.365,
+    "to": 0.812
+   },
+   {
+    "text": "coins",
+    "from": 0.812,
+    "to": 1.142
+   },
+   {
+    "text": "expire.",
+    "from": 1.142,
+    "to": 1.589
+   },
+   {
+    "text": "24",
+    "from": 1.939,
+    "to": 2.667
+   },
+   {
+    "text": "again.",
+    "from": 2.667,
+    "to": 3.017
+   },
+   {
+    "text": "And",
+    "from": 3.367,
+    "to": 3.635
+   },
+   {
+    "text": "again.",
+    "from": 3.635,
+    "to": 3.977
+   }
+  ]
+ },
+ "change": {
+  "length": 4.99,
+  "words": [
+   {
+    "text": "So",
+    "from": 0.0,
+    "to": 0.214
+   },
+   {
+    "text": "we",
+    "from": 0.214,
+    "to": 0.369
+   },
+   {
+    "text": "changed",
+    "from": 0.369,
+    "to": 0.882
+   },
+   {
+    "text": "*two*",
+    "from": 0.882,
+    "to": 1.036
+   },
+   {
+    "text": "*numbers.*",
+    "from": 1.036,
+    "to": 1.43
+   },
+   {
+    "text": "3",
+    "from": 1.78,
+    "to": 2.029
+   },
+   {
+    "text": "coins",
+    "from": 2.029,
+    "to": 2.417
+   },
+   {
+    "text": "per",
+    "from": 2.417,
+    "to": 2.597
+   },
+   {
+    "text": "₹100,",
+    "from": 2.597,
+    "to": 3.47
+   },
+   {
+    "text": "and",
+    "from": 3.75,
+    "to": 3.954
+   },
+   {
+    "text": "only",
+    "from": 3.954,
+    "to": 4.271
+   },
+   {
+    "text": "10",
+    "from": 4.271,
+    "to": 4.475
+   },
+   {
+    "text": "to",
+    "from": 4.475,
+    "to": 4.622
+   },
+   {
+    "text": "spend.",
+    "from": 4.622,
+    "to": 4.94
+   }
+  ]
+ },
+ "fixed": {
+  "length": 2.454,
+  "words": [
+   {
+    "text": "Now",
+    "from": 0.0,
+    "to": 0.216
+   },
+   {
+    "text": "the",
+    "from": 0.216,
+    "to": 0.373
+   },
+   {
+    "text": "same",
+    "from": 0.373,
+    "to": 0.649
+   },
+   {
+    "text": "shop",
+    "from": 0.649,
+    "to": 0.865
+   },
+   {
+    "text": "can",
+    "from": 0.865,
+    "to": 1.082
+   },
+   {
+    "text": "spend",
+    "from": 1.082,
+    "to": 1.418
+   },
+   {
+    "text": "by",
+    "from": 1.418,
+    "to": 1.635
+   },
+   {
+    "text": "its",
+    "from": 1.635,
+    "to": 1.851
+   },
+   {
+    "text": "*third*",
+    "from": 1.851,
+    "to": 2.067
+   },
+   {
+    "text": "*booking.*",
+    "from": 2.067,
+    "to": 2.404
+   }
+  ]
+ },
+ "toggle": {
+  "length": 2.968,
+  "words": [
+   {
+    "text": "At",
+    "from": 0.0,
+    "to": 0.153
+   },
+   {
+    "text": "checkout,",
+    "from": 0.153,
+    "to": 0.6
+   },
+   {
+    "text": "one",
+    "from": 0.82,
+    "to": 1.062
+   },
+   {
+    "text": "*toggle*",
+    "from": 1.062,
+    "to": 1.439
+   },
+   {
+    "text": "turns",
+    "from": 1.439,
+    "to": 1.748
+   },
+   {
+    "text": "coins",
+    "from": 1.748,
+    "to": 2.124
+   },
+   {
+    "text": "into",
+    "from": 2.124,
+    "to": 2.434
+   },
+   {
+    "text": "money",
+    "from": 2.434,
+    "to": 2.743
+   },
+   {
+    "text": "off.",
+    "from": 2.743,
+    "to": 2.918
+   }
+  ]
+ },
+ "hexagon": {
+  "length": 4.097,
+  "words": [
+   {
+    "text": "Why",
+    "from": 0.0,
+    "to": 0.224
+   },
+   {
+    "text": "a",
+    "from": 0.224,
+    "to": 0.386
+   },
+   {
+    "text": "*hexagon?*",
+    "from": 0.386,
+    "to": 0.922
+   },
+   {
+    "text": "We",
+    "from": 1.272,
+    "to": 1.475
+   },
+   {
+    "text": "move",
+    "from": 1.475,
+    "to": 1.757
+   },
+   {
+    "text": "boxes,",
+    "from": 1.757,
+    "to": 2.272
+   },
+   {
+    "text": "and",
+    "from": 2.492,
+    "to": 2.691
+   },
+   {
+    "text": "that's",
+    "from": 2.691,
+    "to": 2.944
+   },
+   {
+    "text": "the",
+    "from": 2.944,
+    "to": 3.088
+   },
+   {
+    "text": "outline",
+    "from": 3.088,
+    "to": 3.507
+   },
+   {
+    "text": "of",
+    "from": 3.507,
+    "to": 3.65
+   },
+   {
+    "text": "a",
+    "from": 3.65,
+    "to": 3.794
+   },
+   {
+    "text": "box.",
+    "from": 3.794,
+    "to": 4.047
+   }
+  ]
+ },
+ "result": {
+  "length": 3.08,
+  "words": [
+   {
+    "text": "So",
+    "from": 0.0,
+    "to": 0.3
+   },
+   {
+    "text": "far,",
+    "from": 0.3,
+    "to": 0.6
+   },
+   {
+    "text": "*1.1*",
+    "from": 0.81,
+    "to": 1.514
+   },
+   {
+    "text": "*million*",
+    "from": 1.514,
+    "to": 1.914
+   },
+   {
+    "text": "coins",
+    "from": 1.914,
+    "to": 2.254
+   },
+   {
+    "text": "have",
+    "from": 2.254,
+    "to": 2.472
+   },
+   {
+    "text": "been",
+    "from": 2.472,
+    "to": 2.691
+   },
+   {
+    "text": "spent.",
+    "from": 2.691,
+    "to": 3.03
+   }
+  ]
+ },
+ "end": {
+  "length": 3.983,
+  "words": [
+   {
+    "text": "Delhivery",
+    "from": 0.0,
+    "to": 0.622
+   },
+   {
+    "text": "Coins.",
+    "from": 0.622,
+    "to": 1.027
+   },
+   {
+    "text": "Loyalty",
+    "from": 1.377,
+    "to": 1.903
+   },
+   {
+    "text": "that",
+    "from": 1.903,
+    "to": 2.152
+   },
+   {
+    "text": "gets",
+    "from": 2.152,
+    "to": 2.47
+   },
+   {
+    "text": "redeemed,",
+    "from": 2.47,
+    "to": 2.927
+   },
+   {
+    "text": "not",
+    "from": 3.177,
+    "to": 3.389
+   },
+   {
+    "text": "just",
+    "from": 3.389,
+    "to": 3.72
+   },
+   {
+    "text": "earned.",
+    "from": 3.72,
+    "to": 3.933
+   }
+  ]
+ }
+}

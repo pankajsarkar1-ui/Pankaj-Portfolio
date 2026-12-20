@@ -3,6 +3,7 @@
 # dependencies
 /node_modules
 /prototypes/*/node_modules
+/prototypes/*/out
 /.pnp
 .pnp.*
 .yarn/*

@@ -152,6 +152,34 @@ New `src/components/case/Placeholders.tsx`:
 
 Metrics have no invented numbers: missing figures are `null` and show as dashed boxes. Checked at 1440 and 375, with no overflow and no dev-overlay issues.
 
+**Box icon tape closed (pushed 2026-12-21):** The user said the tape's two loose ends on the box icon looked bad. The tape is now one closed strip with a cut edge on the side, in the page's box-to-coin row and in the film (both cuts rendered again).
+
+**Coins entry rule reworded (pushed 2026-12-21):** The user found "Only regulars get in" unclear and picked "Coins are for repeat shippers". The line under it now reads "4 orders and ₹1,000 within 30 days. After that, coins stay on for good."
+
+**Coins film rebuilt, with a voice-over (pushed 2026-12-21):** The user shared their list of animation skills and asked to "install these skills to make a better animation and add voiceover as well".
+- **Skills:** the 15 Emil Kowalski skills from their list, `playwright-cli` and `taste-skill` were installed into `~/.claude/skills` from their public sources (emilkowalski/skills, microsoft/playwright-cli, Leonxlnx/taste-skill), read first. `design-md-library` and `tarmac-design-system` are the user's own and weren't available here.
+- **Voice:** recorded with Kokoro, an open model that runs on this Mac (the user chose it over recording themselves or the Mac's voice). Voice `af_heart`, American English. `prototypes/coins-explainer/voice.py` records it and writes each word's timing; the film takes every cue from those timings.
+- **Animation, reviewed against the skills:** no more fades to black between scenes; the rival's coin, the 25, the 10 and our coin travel from scene to scene. Blocks fall with weight, the camera pushes in on the missing coin, the truck makes four trips that speed up, the coin turns over to show the box, and the 38 spent coins gather into the end logo. Nothing scales in from nothing.
+- **Script additions:** "3 coins per ₹100, and only 10 to spend" and the closing line are now spoken; `problem.film.script` matches the voice word for word.
+- **Player:** starts muted (browsers block autoplay with sound); "Play with sound" starts it over with the voice, and a button in the bar mutes it. The play button's hover only runs with a mouse.
+- **Files:** both cuts are 61 s with AAC audio (5.7 MB and 5.4 MB); the posters are the "one coin short" close-up. Checked: line starts land within 0.06 s of plan, speech at about -20 dBFS, contact sheets of both cuts, player on desktop and phone, types, lint and the production build.
+
+**Coins page reads as a light page (pushed 2026-12-21):** The user said "use the coal BG on the important sections. now its so much, I was not able to understand if it's light or dark mode". Coal (navy #121926) is now kept for three key moments only: the film, the two sets of rules side by side, and the share of wallet result.
+- Turned light: Research, the box-to-coin tiles, the coin build steps, "What you'll earn", the 38% card and the More work cards. On light grounds the threshold lines are navy, since gold is too pale there.
+- `CoinRun` and `RunKey` take `light`; `BookingWindow`, `CoinGrid` and `BoxToCoin` are light only. `MoreWork` takes `light` in place of `cardBg`, used on this page only.
+
+**Coins rebuilt as one story, with a one-minute film (pushed 2026-12-21):** The user shared the PRD and said the story wasn't clear: what is the problem statement, how was it researched, how was it approached, did it really solve the problem and where is the proof, why a hexagon (it's the silhouette of a box), with good visuals, and an explainer video in the style of a reel they linked. `page.tsx` and `delhiveryCoins.ts` are rewritten; the hero, facts strip and reflection are unchanged. Sections are now Problem, Research, Approach, The coin, The app, Proof, Reflection.
+- **The thread:** one average shipper, a ₹300 trip every week, runs through the page, its charts and the film. All booking charts are computed from `c.rules`.
+- **Problem:** the film, then a gold "Problem statement" band beside the same trip on two apps. **Research:** the rival's rules and one real account, what they mean for our average shipper (always one coin short), and which services book often enough; it ends in the reframed question. **Approach:** two changed numbers, the same shipper on both sets of rules with a booking-pace control, both tried on May 2026 orders, and who gets in. **The coin:** box, outline, coin, drawn on scroll, then the sketches and build steps. **The app:** what you'll earn, what you can spend, what's about to expire. **Proof:** 38% of coins spent, the share of wallet chart, then what it doesn't prove yet.
+- **Corrected:** the old page said shippers can redeem by their second booking. It is the third (9 coins after one booking, 10 needed).
+- **New components** in `src/components/case/`: `FilmPlayer`, `BoxToCoin`, `CoinRun`, `RuleCompare`, `BookingWindow`, `NumberChange`, `CoinShapes`. Visual language: the rival's coin is round, ours is a hexagon; gold is enough to spend, grey is not enough, dashed is expired.
+- **The film:** silent with burned-in captions, 60 seconds, a wide cut and a tall one for phones. Source and README are in `prototypes/coins-explainer` (Remotion); `npm install && npm run render` writes both cuts and posters into `public/assets`. It loads near the screen, plays once when half visible, keeps a visitor's pause, and waits for a tap with reduced motion.
+- **Shared fix:** `STRIP` and `BAND_STRIP` now have scroll padding, so on phones the first card no longer rests against the band's edge (also affects Refer & Earn).
+- **Private on purpose:** the rival is "a rival app" on the site, and the PRD is never committed. How each number was worked out, and what stays off the page, is in `private/coins-story-notes.md`. Don't copy that list into tracked files.
+- **Numbers settled by the user:** two figures on who qualifies were taken off the page ("keep the rest"); they are named only in the private notes. The other figures are approved to publish.
+- **Waiting on the user:** whether any shipper interviews or tests should be added to Research.
+- Checked: no overflow at 26 widths from 320 to 1728, stills from both film cuts (every half second wide, every second tall), player and pace control, lint on the changed files, types and the production build. `eslint .` still reports one older error in `SelectedWork.tsx`.
+
 **Coins numbers overflowing their cards (pushed 2026-12-21):** The user sent a screenshot of 18,991 and 92.5% running out of their cards. It happened from 768 to 1024px wide, and on the results numbers up to about 820px. Both rows now size the number from the card's own width (`@container` with `cqi`), capped at the old desktop size.
 - Same bug and same fix on Refer & Earn: "6,000+" ran out of its column at phone width.
 
