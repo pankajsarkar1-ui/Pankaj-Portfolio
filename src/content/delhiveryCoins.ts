@@ -41,8 +41,8 @@ export const delhiveryCoins = {
   },
 
   problem: {
-    heading: "Our regulars were booking with a rival for its coins.",
-    lede: "Small businesses book a bike or a truck with us every week. A rival app gave them coins on every booking. We gave them nothing for coming back.",
+    heading: "Our regulars were booking with a competitor for its coins.",
+    lede: "Small businesses book a bike or a truck with us every week. A competitor gave them coins on every booking. We gave them nothing for coming back.",
     /** Made with Remotion; source in prototypes/coins-explainer. */
     film: {
       title: "The story in 30 seconds",
@@ -60,10 +60,10 @@ export const delhiveryCoins = {
     },
     statement: {
       title: "Problem statement",
-      text: "Frequent shippers had a reason to book with a rival, and no reason to stay with us.",
-      then: "The obvious fix was to copy the rival's coins.",
+      text: "Frequent shippers had a reason to book with a competitor, and no reason to stay with us.",
+      then: "The obvious fix was to copy the competitor's coins.",
       trips: [
-        { app: "A rival app", coins: "+6 coins" },
+        { app: "A competitor", coins: "+6 coins" },
         { app: "Delhivery", coins: null },
       ],
       fare: { label: "Trip fare", value: "₹300" },
@@ -73,35 +73,71 @@ export const delhiveryCoins = {
   },
 
   research: {
-    heading: "Before copying its coins, we checked if they work.",
+    heading: "Before building our own, we checked if theirs get used.",
+    /** Screens from the user's Figma benchmark; the competitor's name and a personal order are blurred. */
+    benchmark: {
+      title: "We looked at four loyalty programs",
+      body: "Four apps that reward people for coming back, the competitor's included.",
+      apps: [
+        {
+          name: "CRED",
+          src: "/assets/work/coins/benchmark-cred.webp",
+          finding: "16,028 coins, but no rupee value shown. They go to a separate store or a rewards game.",
+        },
+        {
+          name: "Zomato Gold",
+          src: "/assets/work/coins/benchmark-zomato.webp",
+          finding: "Not coins, but it shows savings in rupees: ₹572 off across 12 deliveries.",
+        },
+        {
+          name: "A competitor",
+          src: "/assets/work/coins/benchmark-competitor.webp",
+          finding: "0 coins to spend. To use them, you first turn them into credits or gift cards.",
+        },
+        {
+          name: "Flipkart SuperCoins",
+          src: "/assets/work/coins/benchmark-flipkart.webp",
+          finding: "Coins expired before they were spent. 84 gone in one day, balance back to 0.",
+        },
+      ],
+      verdict: "Rewards get used when they show their worth in rupees and come off right at checkout.",
+    },
     rival: {
-      title: "We studied the rival's program",
+      title: "We studied the competitor's program",
+      /** Each rule with what it means for one ₹300 booking a week. */
       rules: [
-        { value: "2", body: "coins per ₹100" },
-        { value: "25", body: "coins needed to spend" },
-        { value: "30", body: "days until they expire" },
+        { value: "2", body: "coins per ₹100", means: "A ₹300 booking earns 6 coins.", coins: 6, filled: 6 },
+        { value: "25", body: "coins to spend", means: "One booking gets you 6 of the 25.", coins: 25, filled: 6 },
+        { value: "30", body: "days until they expire", means: "Only 4 weekly bookings stay alive at once: 24 coins, 1 short.", coins: 25, filled: 24 },
       ],
       account: {
-        title: "One real account",
-        earned: 28,
-        body: "28 coins earned over several months. ₹0 spent. Every one expired.",
+        title: "One real account we looked at",
+        stats: [
+          { value: "28", label: "coins earned" },
+          { value: "₹0", label: "spent" },
+          { value: "28", label: "expired" },
+        ],
       },
-      verdict: "The promise wins bookings. The payout rarely comes.",
+      verdict: "Coins expire before a weekly shipper can spend them.",
+      next: "So we kept the 30-day expiry and lowered the bar: 10 coins, reached by the second booking.",
     },
     average: {
       title: "What that means for our average shipper",
-      body: "One ₹300 booking a week earns 6 coins. They last 30 days, so every new batch pushes out the oldest.",
-      chart: "Coins in hand at each booking",
-      callout: "1 coin short, every time",
-      keys: { held: "Coins in hand", gone: "Expired since the last booking", needed: "Needed to spend" },
+      body: "They book about once a week. Each booking adds 6 coins, but from the sixth booking the oldest 6 expire at the same time. So the total climbs to 24 and stops there.",
+      chart: "Coins in hand at each weekly booking",
+      callout: "Stuck at 24, 1 short",
+      booking: "Booking",
       verdict: "Book every week, and you still never get to spend.",
       note: "Our average business shipper books 4.39 Local orders a month, at about ₹300 each.",
     },
     frequency: {
       title: "We checked who books often enough",
       body: "Coins only work if the next booking comes before they expire.",
-      start: "Coins earned",
-      end: "Coins expire",
+      start: "Day 1: coin earned",
+      end: "A booking where it can be spent",
+      late: "A booking after it expired",
+      alive: "Coin alive: 30 days",
+      gone: "Expired",
       /** Days between two bookings: 30 divided by orders a month. */
       services: [
         { name: "Local", every: 30 / 4.39, pace: "Books every 7 days" },
@@ -112,7 +148,7 @@ export const delhiveryCoins = {
       note: "Orders a month: 4.39 on average for Local, about 1.25 for part-truck, and 0.67 at the median for courier.",
     },
     reframe: {
-      from: "How do we match the rival's coins?",
+      from: "How do we match the competitor's coins?",
       lead: "How might we",
       to: "reward frequent shippers with coins they actually get to spend?",
     },
@@ -125,6 +161,7 @@ export const delhiveryCoins = {
       { label: "Coins earned per ₹100", from: 2, to: 3 },
       { label: "Coins needed to spend", from: 25, to: 10 },
     ],
+    changeNames: { rival: "Competitor", ours: "Delhivery Coins" },
     compare: {
       title: "The same shipper, on both sets of rules",
       paceLabel: "Books a ₹300 trip",
@@ -133,7 +170,7 @@ export const delhiveryCoins = {
         { label: "Every week", days: 7 },
         { label: "Every two weeks", days: 14 },
       ],
-      rival: "The rival's rules",
+      rival: "The competitor's rules",
       ours: "Our rules",
       keys: { short: "Not enough yet", enough: "Enough to spend", gone: "Expired" },
       note: "Coins in hand at each booking, if none are spent along the way.",
@@ -143,7 +180,7 @@ export const delhiveryCoins = {
       title: "Then we tried both on 18,991 real shippers",
       label: "Could spend their coins by the end of the month",
       rows: [
-        { name: "The rival's rules", value: 50.5 },
+        { name: "The competitor's rules", value: 50.5 },
         { name: "Our rules", value: 83.1 },
       ],
       note: "Modelled on May 2026 orders from the shippers who'd qualify, before any coins are spent.",
@@ -207,22 +244,78 @@ export const delhiveryCoins = {
         { src: `${A}/screens/explore-4.png`, label: "Exploration 4" },
       ],
       final: { src: `${A}/screens/landing-final.png`, label: "Final" },
+      /** The final page top to bottom; `at` is where each part starts, as a share of its height (from the Figma frame, 2052px tall). */
+      structure: {
+        title: "How the page is built",
+        body: "One scroll answers four questions in order: what is it, how does it work, what will I get, and what's the catch. Then it asks for one booking.",
+        src: `${A}/screens/landing-full.webp`,
+        w: 360,
+        h: 2053,
+        parts: [
+          {
+            at: 0.03,
+            title: "Lead with the deal",
+            body: "\"Book Order - Earn Coins\" is the whole program in four words. \"Exclusive for you\" because coins are only for repeat shippers.",
+          },
+          {
+            at: 0.2,
+            title: "Two steps, no homework",
+            body: "Coins arrive on their own after each delivery, and spending them is one toggle at checkout. Nothing to sign up for or claim.",
+          },
+          {
+            at: 0.32,
+            title: "Show the maths",
+            body: "₹100 earns 3 coins, worked through on a real order: ₹370 is three full ₹100s, so 9 coins. And 1 coin is ₹1, because rewards with no rupee value don't get used.",
+          },
+          {
+            at: 0.52,
+            title: "Answer the doubts up front",
+            body: "Ten questions, folded away: when coins expire, the minimum to spend, coupons, which orders count, and whether coins can go to a bank.",
+          },
+          {
+            at: 0.84,
+            title: "End on one action",
+            body: "The drawing sums up the loop: book, earn, save. The only button is \"Book Local Order - Earn Coins\", pinned to the bottom.",
+          },
+        ],
+      },
+      /** A clickable prototype from the Figma file: screens in public/assets/work/coins/proto. Nothing is blurred: the user asked for the addresses and localities to be shown. */
+      prototype: {
+        title: "Try the prototype",
+        body: "The same tab in two states: a shipper who has just unlocked coins, and one who already has some.",
+        states: [
+          {
+            label: "Landing page",
+            note: "A new shipper sees a nudge on the home screen. The Coins tab opens the landing page: the offer, the earn rate and the questions.",
+          },
+          {
+            label: "Existing user",
+            note: "Once coins are earned, the tab opens on the balance: what's been earned, redeemed and expired, what's about to expire, and every booking that moved the total.",
+          },
+        ],
+        home: `${A}/proto/home-nudge.webp`,
+        landing: { src: `${A}/proto/landing.webp`, h: 3968, cta: `${A}/proto/landing-cta.webp`, ctaH: 137 },
+        existing: { src: `${A}/proto/existing-balance.webp`, h: 3350, cta: `${A}/proto/existing-cta.webp`, ctaH: 152 },
+        history: `${A}/proto/history.webp`,
+        hint: {
+          tap: "Tap the Coins tab",
+          scroll: "Scroll inside the phone",
+          showAll: "Scroll, or tap Show All for the full history",
+          back: "The back arrow returns to the balance",
+          restart: "Start again",
+        },
+      },
     },
     checkout: {
       title: "What you can spend",
-      body: "The coin card sits inside the booking review: one toggle, with the saving in rupees. It starts off, and it's never switched on for you. It took three rounds to get there.",
-      rounds: [
-        { phone: `${A}/checkout-iter-1.png`, card: `${A}/card-iter-1.png`, title: "Iteration 1", when: "June 15 to 22" },
-        { phone: `${A}/checkout-iter-2.png`, card: `${A}/card-iter-2.png`, title: "Iteration 2", when: "From June 23" },
-        { phone: `${A}/checkout-final.png`, card: `${A}/card-final.png`, title: "Final", when: "Shipped on Tarmac, June 29" },
-      ],
+      body: "The coin card sits inside the booking review: one toggle, with the saving in rupees. It starts off, and it's never switched on for you.",
       states: {
         title: "Every balance gets a clear answer",
         items: [
-          { src: `${A}/state-no-coins.png`, h: 476, title: "No coins yet", body: "The toggle stays disabled; the card shows what this order will earn." },
-          { src: `${A}/state-under-10.png`, h: 476, title: "Under 10 coins", body: "Progress, not a dead end: exactly how many more coins you need." },
-          { src: `${A}/state-ready.png`, h: 476, title: "Ready to use", body: "One toggle, off by default, with the saving shown in rupees." },
-          { src: `${A}/state-expiring.png`, h: 544, title: "Expiring tonight", body: "A nudge only when coins are about to lapse." },
+          { src: `${A}/state-no-coins-clean.webp`, h: 370, title: "No coins yet", body: "The toggle stays disabled; the card shows what this order will earn." },
+          { src: `${A}/state-under-10-clean.webp`, h: 370, title: "Under 10 coins", body: "Progress, not a dead end: exactly how many more coins you need." },
+          { src: `${A}/state-ready-clean.webp`, h: 370, title: "Ready to use", body: "One toggle, off by default, with the saving shown in rupees." },
+          { src: `${A}/state-expiring-clean.webp`, h: 479, title: "Expiring tonight", body: "A nudge only when coins are about to lapse." },
         ],
       },
     },
@@ -250,7 +343,7 @@ export const delhiveryCoins = {
       /** 1,097,242 redeemed of 2,871,555 earned, by 49,524 enrolled. */
       percent: 38,
       label: "of all coins earned have been spent",
-      body: "1.1M of 2.87M coins so far, across 49.5K enrolled customers. The rival account we studied had spent none.",
+      body: "1.1M of 2.87M coins so far, across 49.5K enrolled customers. The competitor account we studied had spent none.",
     },
     wallet: {
       title: "Shippers with coins choose us more",
@@ -286,6 +379,6 @@ export const delhiveryCoins = {
 
   reflection: {
     title: "Reflection",
-    text: "The best loyalty UI turned out to be mostly arithmetic: a toggle that starts off, a count of coins still to go, and a date on every coin.",
+    text: "The fix was in the rules, not the screens. Once coins were within reach, the design just had to make them easy to see.",
   },
 } as const;

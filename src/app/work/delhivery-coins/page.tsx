@@ -7,9 +7,10 @@ import { BookingWindow } from "@/components/case/BookingWindow";
 import { BoxToCoin } from "@/components/case/BoxToCoin";
 import { CaseBanner } from "@/components/case/CaseBanner";
 import { Icon } from "@/components/case/CaseIcons";
-import { BAND_STRIP, Band, CaseHeroNav, FactStrip, Heading, Intro, Lede, STRIP, Shell } from "@/components/case/CasePrimitives";
-import { CoinRun, RunKey } from "@/components/case/CoinRun";
+import { BAND_STRIP, Band, CaseHeroNav, FactStrip, Heading, Intro, Lede, Shell } from "@/components/case/CasePrimitives";
+import { runBookings } from "@/components/case/CoinRun";
 import { CoinGrid } from "@/components/case/CoinShapes";
+import { CoinsPrototype } from "@/components/case/CoinsPrototype";
 import { FilmPlayer } from "@/components/case/FilmPlayer";
 import { LoopClip } from "@/components/case/LoopClip";
 import { NumberChange } from "@/components/case/NumberChange";
@@ -52,8 +53,6 @@ const GOLD = "bg-accent-lime";
  * The page is light. Navy is kept for its three key moments only: the film, the
  * two sets of rules side by side, and the share of wallet result.
  */
-/** The Figma exports carry their frame's fills; tiles behind them match exactly. */
-const MIST = "bg-[#f9f9fb]";
 
 /** A part's heading and its one paragraph, inside a section. */
 function Part({ title, body }: { title: string; body?: string }) {
@@ -66,7 +65,7 @@ function Part({ title, body }: { title: string; body?: string }) {
 }
 
 /** One research step: what we did on the left, what we found on the right. */
-function Step({ title, body, verdict, children }: { title: string; body?: string; verdict: string; children: ReactNode }) {
+function Step({ title, body, verdict, next, children }: { title: string; body?: string; verdict: string; next?: string; children: ReactNode }) {
   return (
     <li className="grid gap-[24px] border-t border-ink/15 py-[36px] sm:py-[52px] lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-[56px]">
       <div className="flex flex-col gap-[10px]">
@@ -81,8 +80,121 @@ function Step({ title, body, verdict, children }: { title: string; body?: string
           </span>
           {verdict}
         </p>
+        {/* a pointer ahead, so the problem doesn't sit unanswered for two sections */}
+        {next ? (
+          <a href="#approach" className="-mt-[8px] text-[15px] leading-[1.5] text-ink-body underline decoration-ink/30 underline-offset-[3px] hover:text-ink sm:-mt-[16px] sm:pl-[40px] sm:text-[16px]">
+            {next}
+          </a>
+        ) : null}
       </div>
     </li>
+  );
+}
+
+/**
+ * The average shipper's coins at each weekly booking, as plain bars against the
+ * 25 needed. The bars that stall at 24 are the point, so they get the label.
+ */
+function WeeklyCoins({ perBooking, minimum, life, callout, booking }: { perBooking: number; minimum: number; life: number; callout: string; booking: string }) {
+  const run = runBookings({ perBooking, gap: 7, life, bookings: 8 });
+  const top = 30;
+  const pct = (n: number) => `${(n / top) * 100}%`;
+  // the first booking at the ceiling: from here on the total stops growing
+  const stall = run.findIndex((b) => b.held === Math.max(...run.map((r) => r.held)));
+  return (
+    <div role="img" aria-label={`Coins in hand at weekly bookings 1 to 8: ${run.map((b) => b.held).join(", ")}. ${minimum} are needed to spend.`} className="pl-[30px] sm:pl-[36px]">
+      <div aria-hidden className="relative flex h-[200px] items-end gap-[6px] border-b border-ink/40 sm:h-[260px] sm:gap-[10px]">
+        {run.map((b, i) => (
+          <div key={b.n} className="relative flex h-full min-w-0 flex-1 flex-col justify-end">
+            {/* the count sits inside the top of its bar, clear of the 25 line */}
+            {b.held === 0 ? <span className="mb-[6px] text-center text-[14px] leading-[1] font-bold text-ink-body tabular-nums sm:text-[17px]">0</span> : null}
+            <span
+              className={`flex justify-center rounded-t-[4px] text-[14px] ${b.held ? "pt-[8px]" : ""} leading-[1] font-bold text-white tabular-nums sm:text-[17px] ${i >= stall ? "bg-ink" : "bg-[#8b8f98]"}`}
+              style={{ height: pct(b.held) }}
+            >
+              {b.held || null}
+            </span>
+          </div>
+        ))}
+        <span className="absolute inset-x-0 border-t-2 border-dashed border-ink" style={{ bottom: pct(minimum) }} />
+        <span className="absolute right-full mr-[6px] translate-y-1/2 text-[15px] leading-[1] font-bold text-ink tabular-nums sm:mr-[8px] sm:text-[18px]" style={{ bottom: pct(minimum) }}>
+          {minimum}
+        </span>
+        <span
+          className="absolute rounded-full bg-accent-lime px-[10px] py-[5px] text-center text-[12px] leading-[1.2] font-bold whitespace-nowrap text-ink sm:text-[14px]"
+          style={{ left: `${(stall / run.length) * 100}%`, right: 0, bottom: `calc(${pct(minimum)} + 10px)` }}
+        >
+          {callout}
+        </span>
+      </div>
+      <div aria-hidden className="flex gap-[6px] pt-[8px] sm:gap-[10px]">
+        {run.map((b) => (
+          <span key={b.n} className="min-w-0 flex-1 text-center text-[12px] text-ink-body tabular-nums sm:text-[13px]">
+            {b.n}
+          </span>
+        ))}
+      </div>
+      <p aria-hidden className="pt-[4px] text-center text-[12px] text-ink-body sm:text-[13px]">{booking}</p>
+    </div>
+  );
+}
+
+/**
+ * The final landing page at full length, with a numbered marker where each part
+ * starts and the decision behind it alongside. On large screens each note sits
+ * level with its part; on small ones the notes follow the page.
+ */
+function PageStructure({ title, body, src, w, h, parts }: typeof c.app.landing.structure) {
+  return (
+    <div className="mt-[48px] flex flex-col gap-[28px] sm:mt-[72px] sm:gap-[40px]">
+      <div className="flex max-w-[60ch] flex-col gap-[10px]">
+        <h4 className="font-display text-[20px] leading-[1.2] font-bold text-ink sm:text-[24px]">{title}</h4>
+        <p className="text-[15px] leading-[1.55] text-ink-body sm:text-[16px]">{body}</p>
+      </div>
+      <div className="grid gap-[32px] lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-[56px]">
+        <div className="relative mx-auto w-[240px] sm:w-[280px]">
+          <Image
+            src={src}
+            alt="The final coins landing page, top to bottom: the offer, two steps, the earn rate with an example, questions, and one button"
+            width={w}
+            height={h}
+            sizes="280px"
+            className="block h-auto w-full rounded-[24px] shadow-[0_30px_60px_-30px_rgba(18,25,38,0.5)] ring-1 ring-ink/10"
+          />
+          {parts.map((p, i) => (
+            <span
+              key={p.title}
+              aria-hidden
+              className={`absolute -left-[14px] grid size-[28px] place-items-center rounded-full text-[14px] font-bold text-ink shadow-[0_4px_10px_-4px_rgba(18,25,38,0.4)] ${GOLD}`}
+              style={{ top: `${p.at * 100}%` }}
+            >
+              {i + 1}
+            </span>
+          ))}
+        </div>
+        <ol className="relative flex flex-col gap-[24px] lg:block">
+          {parts.map((p, i) => (
+            <li
+              key={p.title}
+              className="flex gap-[14px] lg:absolute lg:inset-x-0 lg:top-[var(--at)]"
+              style={{ "--at": `${p.at * 100}%` } as React.CSSProperties}
+            >
+              <span aria-hidden className={`grid size-[28px] shrink-0 place-items-center rounded-full text-[14px] font-bold text-ink lg:hidden ${GOLD}`}>
+                {i + 1}
+              </span>
+              <span className="sr-only">{`${i + 1}. `}</span>
+              <div className="flex max-w-[46ch] flex-col gap-[6px] border-ink/15 lg:border-t lg:pt-[12px]">
+                <h5 className="font-display text-[17px] leading-[1.25] font-bold text-ink sm:text-[19px]">
+                  <span aria-hidden className="mr-[8px] hidden text-ink-body lg:inline">{String(i + 1).padStart(2, "0")}</span>
+                  {p.title}
+                </h5>
+                <p className="text-[14px] leading-[1.55] text-ink-body sm:text-[15px]">{p.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
   );
 }
 
@@ -94,7 +206,13 @@ function TwoTrips({ trips, fare, back, caption }: Pick<typeof c.problem.statemen
         {trips.map((t) => (
           <li key={t.app} className="flex flex-col gap-[14px] rounded-[20px] bg-white p-[18px] shadow-[0_24px_48px_-24px_rgba(18,25,38,0.45)] sm:p-[22px]">
             <p className="flex items-center gap-[10px] text-[16px] font-bold text-ink sm:text-[18px]">
-              <Icon name="phone" className="size-[20px]" />
+              {/* who rewards the trip: a green tick for coins, a cross for nothing */}
+              <span
+                aria-hidden
+                className={`grid size-[26px] shrink-0 place-items-center rounded-full ${t.coins ? "bg-[#1f9d55] text-white" : "bg-ink/10 text-ink"}`}
+              >
+                <Icon name={t.coins ? "check" : "cross"} className="size-[16px] [&_path]:[stroke-width:2.6]" />
+              </span>
               {t.app}
             </p>
             <dl className="flex flex-col gap-[10px] border-t border-shell-border pt-[14px] text-[14px] sm:text-[15px]">
@@ -183,7 +301,7 @@ export default function DelhiveryCoinsPage() {
               </Band>
             </section>
 
-            {/* ── research - three checks, and the question they changed ── */}
+            {/* ── research - a benchmark, three checks, and the question they changed ── */}
             <section id="research" className="scroll-mt-[96px]">
               <Band tone="cream" roomy>
                 <Heading className="max-w-[20ch]">
@@ -191,43 +309,76 @@ export default function DelhiveryCoinsPage() {
                 </Heading>
 
                 <ol className="mt-[36px] flex flex-col sm:mt-[56px]">
-                  <Step title={c.research.rival.title} verdict={c.research.rival.verdict}>
-                    <dl className="grid grid-cols-3 gap-[12px] sm:gap-[24px]">
-                      {c.research.rival.rules.map((r) => (
-                        <div key={r.body} className="flex flex-col gap-[6px]">
-                          <dt className="order-last text-[13px] leading-[1.4] text-ink-body sm:text-[15px]">{r.body}</dt>
-                          <dd className="font-display text-[40px] leading-[1] font-bold tracking-[-0.03em] text-ink sm:text-[56px]">{r.value}</dd>
-                        </div>
+                  <Step title={c.research.benchmark.title} body={c.research.benchmark.body} verdict={c.research.benchmark.verdict}>
+                    <ul className="grid grid-cols-2 gap-x-[12px] gap-y-[24px] sm:gap-x-[20px] xl:grid-cols-4">
+                      {c.research.benchmark.apps.map((a) => (
+                        <li key={a.name} className="flex min-w-0 flex-col gap-[12px]">
+                          <Image
+                            src={a.src}
+                            alt={`${a.name}'s rewards screen`}
+                            width={712}
+                            height={1490}
+                            sizes="(min-width: 1280px) 220px, (min-width: 640px) 40vw, 45vw"
+                            className="h-auto w-full rounded-[16px] shadow-[0_20px_40px_-24px_rgba(18,25,38,0.5)] ring-1 ring-ink/10"
+                          />
+                          <div className="flex flex-col gap-[4px]">
+                            <h4 className="text-[14px] font-bold text-ink sm:text-[15px]">{a.name}</h4>
+                            <p className="text-[13px] leading-[1.45] text-ink-body sm:text-[14px]">{a.finding}</p>
+                          </div>
+                        </li>
                       ))}
-                    </dl>
-                    <div className="flex flex-col gap-[18px] rounded-[var(--radius-tile)] bg-white p-[20px] sm:p-[32px]">
+                    </ul>
+                  </Step>
+
+                  <Step title={c.research.rival.title} verdict={c.research.rival.verdict} next={c.research.rival.next}>
+                    {/* each rule, then what it does to one ₹300 booking a week */}
+                    <ol className="grid gap-[12px] sm:grid-cols-3 sm:gap-[16px]">
+                      {c.research.rival.rules.map((r) => (
+                        <li key={r.body} className="flex flex-col gap-[16px] rounded-[var(--radius-tile)] bg-white p-[18px] sm:p-[22px]">
+                          <p className="flex flex-col gap-[6px]">
+                            <span className="font-display text-[36px] leading-[1] font-bold tracking-[-0.03em] text-ink sm:text-[44px]">{r.value}</span>
+                            <span className="text-[14px] leading-[1.3] text-ink-body sm:text-[15px]">{r.body}</span>
+                          </p>
+                          {/* same coin size and same height in every card: an invisible 25 sets the box */}
+                          <div className="relative">
+                            <CoinGrid total={25} round className="invisible grid-cols-[repeat(13,minmax(0,1fr))] gap-[4px]" />
+                            <CoinGrid
+                              total={r.coins}
+                              spent={r.filled}
+                              round
+                              expired={r.filled > 6}
+                              className="absolute inset-x-0 top-0 grid-cols-[repeat(13,minmax(0,1fr))] gap-[4px]"
+                            />
+                          </div>
+                          <p className="border-t border-shell-border pt-[14px] text-[15px] leading-[1.45] font-semibold text-ink sm:text-[16px]">{r.means}</p>
+                        </li>
+                      ))}
+                    </ol>
+                    <div className="flex flex-col gap-[12px]">
                       <h4 className="text-[14px] font-semibold text-ink sm:text-[15px]">{c.research.rival.account.title}</h4>
-                      <CoinGrid total={c.research.rival.account.earned} round expired className="grid-cols-7 gap-[8px] sm:grid-cols-14 sm:gap-[10px]" />
-                      <p className="text-[15px] leading-[1.5] text-ink sm:text-[16px]">{c.research.rival.account.body}</p>
+                      <ul className="flex flex-wrap items-center gap-x-[14px] gap-y-[8px]">
+                        {c.research.rival.account.stats.map((s, n) => (
+                          <li key={s.label} className="flex items-center gap-[14px]">
+                            {n > 0 ? <Icon name="arrow" className="size-[16px] text-ink/40" /> : null}
+                            <p className="flex items-baseline gap-[6px]">
+                              <span className="font-display text-[24px] leading-[1] font-bold text-ink sm:text-[28px]">{s.value}</span>
+                              <span className="text-[14px] text-ink-body sm:text-[15px]">{s.label}</span>
+                            </p>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </Step>
 
                   <Step title={c.research.average.title} body={c.research.average.body} verdict={c.research.average.verdict}>
                     <figure className="flex flex-col gap-[20px]">
                       <h4 className="text-[14px] font-semibold text-ink sm:text-[15px]">{c.research.average.chart}</h4>
-                      <CoinRun
-                        name={c.approach.compare.rival}
+                      <WeeklyCoins
                         perBooking={(c.rules.fare / 100) * c.rules.rival.per100}
                         minimum={c.rules.rival.minimum}
-                        gap={7}
                         life={c.rules.life}
-                        top={30}
                         callout={c.research.average.callout}
-                        plotClass="h-[220px] sm:h-[300px]"
-                        light
-                      />
-                      <RunKey
-                        light
-                        items={[
-                          { mark: "held", text: c.research.average.keys.held },
-                          { mark: "line", text: c.research.average.keys.needed },
-                          { mark: "gone", text: c.research.average.keys.gone },
-                        ]}
+                        booking={c.research.average.booking}
                       />
                       <figcaption className="max-w-[70ch] text-[13px] leading-[1.55] text-ink-body">{c.research.average.note}</figcaption>
                     </figure>
@@ -238,6 +389,9 @@ export default function DelhiveryCoinsPage() {
                       <BookingWindow
                         start={c.research.frequency.start}
                         end={c.research.frequency.end}
+                        late={c.research.frequency.late}
+                        alive={c.research.frequency.alive}
+                        gone={c.research.frequency.gone}
                         life={c.rules.life}
                         services={c.research.frequency.services}
                       />
@@ -266,7 +420,7 @@ export default function DelhiveryCoinsPage() {
 
               <div className="grid gap-[16px] sm:gap-[20px] md:grid-cols-2">
                 {c.approach.changes.map((x) => (
-                  <NumberChange key={x.label} {...x} />
+                  <NumberChange key={x.label} {...x} names={c.approach.changeNames} />
                 ))}
               </div>
 
@@ -418,48 +572,26 @@ export default function DelhiveryCoinsPage() {
                     <span className="text-[15px] font-bold text-ink">{c.app.landing.final.label}</span>
                   </li>
                 </ol>
+                <PageStructure {...c.app.landing.structure} />
+                <div className="mt-[56px] flex flex-col gap-[24px] sm:mt-[80px] sm:gap-[36px]">
+                  <div className="flex max-w-[60ch] flex-col gap-[10px]">
+                    <h4 className="font-display text-[20px] leading-[1.2] font-bold text-ink sm:text-[24px]">{c.app.landing.prototype.title}</h4>
+                    <p className="text-[15px] leading-[1.55] text-ink-body sm:text-[16px]">{c.app.landing.prototype.body}</p>
+                  </div>
+                  <CoinsPrototype {...c.app.landing.prototype} />
+                </div>
               </Band>
 
-              {/* what you can spend: one card, three rounds, four balances */}
+              {/* what you can spend: one card, four balances */}
               <div className="mt-[24px] flex flex-col gap-[28px] sm:mt-[48px] sm:gap-[40px]">
                 <Part title={c.app.checkout.title} body={c.app.checkout.body} />
 
-                <div className={`rounded-[var(--radius-card)] p-[16px] pt-[28px] sm:px-[20px] sm:py-[48px] lg:p-[48px] ${MIST}`}>
-                  <ol className={`${STRIP} lg:grid lg:grid-cols-3 lg:gap-[48px]`}>
-                    {c.app.checkout.rounds.map((r, i) => {
-                      const final = i === c.app.checkout.rounds.length - 1;
-                      return (
-                        <li key={r.title} className="flex w-[270px] shrink-0 snap-start flex-col gap-[10px] lg:w-auto">
-                          <Image src={r.phone} alt={`Booking review screen, ${r.title.toLowerCase()}`} width={700} height={1638} quality={90} sizes="(max-width: 1024px) 270px, 350px" className="block h-auto w-full" />
-                          <Image src={r.card} alt={`The coin card, ${r.title.toLowerCase()}`} width={700} height={285} quality={90} sizes="(max-width: 1024px) 270px, 350px" className="block h-auto w-full" />
-                          <div className="mt-[12px] flex items-center gap-[12px]">
-                            <span
-                              aria-hidden
-                              className={`grid size-[32px] shrink-0 place-items-center rounded-full text-[13px] font-bold ${
-                                final ? `${GOLD} text-ink` : "bg-white text-ink-body ring-1 ring-shell-border"
-                              }`}
-                            >
-                              {final ? <Icon name="check" className="size-[16px]" /> : i + 1}
-                            </span>
-                            <div className="flex flex-col gap-[2px]">
-                              <h4 className="font-display text-[18px] leading-[1.2] font-bold text-ink sm:text-[22px]">{r.title}</h4>
-                              <p className="text-[13px] text-ink-body sm:text-[15px]">{r.when}</p>
-                            </div>
-                          </div>
-                        </li>
-                      );
-                    })}
-                  </ol>
-                </div>
-
-                <div className="mt-[8px] flex flex-col gap-[24px] sm:mt-[16px] sm:gap-[32px]">
+                <div className="flex flex-col gap-[24px] sm:gap-[32px]">
                   <h4 className="font-display text-[20px] leading-[1.2] font-bold text-ink sm:text-[24px]">{c.app.checkout.states.title}</h4>
                   <ul className="grid gap-[36px] sm:grid-cols-2 sm:gap-x-[32px] sm:gap-y-[48px]">
                     {c.app.checkout.states.items.map((s) => (
                       <li key={s.title} className="flex flex-col gap-[18px]">
-                        <div className={`overflow-hidden rounded-[var(--radius-tile)] border border-shell-border ${MIST}`}>
-                          <Image src={s.src} alt={`Coin card: ${s.title.toLowerCase()}`} width={1170} height={s.h} quality={90} sizes="(max-width: 640px) 92vw, 560px" className="block h-auto w-full" />
-                        </div>
+                        <Image src={s.src} alt={`Coin card: ${s.title.toLowerCase()}`} width={1108} height={s.h} quality={90} sizes="(max-width: 640px) 92vw, 560px" className="block h-auto w-full rounded-[19px] shadow-[0_12px_32px_-18px_rgba(18,25,38,0.35)] ring-1 ring-shell-border" />
                         <div className="flex flex-col gap-[6px]">
                           <h5 className="font-display text-[18px] leading-[1.2] font-bold text-ink sm:text-[22px]">{s.title}</h5>
                           <p className="max-w-[48ch] text-[15px] leading-[1.5] text-ink-body sm:text-[16px]">{s.body}</p>

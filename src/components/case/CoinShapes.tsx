@@ -1,6 +1,6 @@
 /**
  * The two coins this case study draws, on one 24px grid. Ours is a hexagon, the
- * outline of a box; the rival's is plain and round, so no chart mixes them up.
+ * outline of a box; the competitor's is plain and round, so no chart mixes them up.
  */
 export const HEX = "M12 1.6 21 6.8v10.4l-9 5.2-9-5.2V6.8z";
 /** The three edges that turn the hexagon back into a box. */

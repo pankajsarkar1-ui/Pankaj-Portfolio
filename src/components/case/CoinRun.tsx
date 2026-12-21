@@ -4,6 +4,8 @@
  * so once the first ones run out each new batch only replaces an old one: that
  * old batch is drawn dropping out under the axis. Sits on navy, or on a light
  * ground with `light`, where the threshold is navy because gold would be too pale.
+ * With `explain`, each block names the booking that earned it, the coins still
+ * missing are filled in gold, and the totals sit under the axis.
  */
 type Run = { n: number; batches: number; held: number; dropped: number };
 
@@ -26,6 +28,7 @@ export function CoinRun({
   callout,
   plotClass,
   light = false,
+  explain = false,
 }: {
   /** Whose rules these are, for screen readers. */
   name: string;
@@ -42,6 +45,8 @@ export function CoinRun({
   /** The plot's height. */
   plotClass: string;
   light?: boolean;
+  /** Name each batch, fill the gap to the threshold and put the totals under the axis. */
+  explain?: boolean;
 }) {
   const soft = light ? "text-ink-body" : "text-white/75";
   const run = runBookings({ perBooking, gap, life, bookings });
@@ -69,8 +74,26 @@ export function CoinRun({
                     style={{ bottom: pct(i * perBooking), height: i < b.batches ? `calc(${pct(perBooking)} - 2px)` : 0 }}
                   />
                 ))}
+                {explain && !enough ? (
+                  // what's still missing, up to the line
+                  <span
+                    className="absolute inset-x-0 rounded-[3px] bg-accent-lime/50"
+                    style={{ bottom: pct(b.held), height: `max(6px, calc(${pct(minimum - b.held)} - 2px))` }}
+                  />
+                ) : null}
+                {explain
+                  ? Array.from({ length: b.batches }, (_, i) => (
+                      <span
+                        key={i}
+                        className="absolute inset-x-0 grid place-items-center text-[11px] leading-[1] font-bold text-white tabular-nums sm:text-[14px]"
+                        style={{ bottom: pct(i * perBooking), height: `calc(${pct(perBooking)} - 2px)` }}
+                      >
+                        #{b.n - b.batches + i}
+                      </span>
+                    ))
+                  : null}
                 {/* the total, centred in the newest batch */}
-                <span
+                <span hidden={explain}
                   className={`absolute inset-x-0 grid place-items-center text-[13px] leading-[1] font-bold tabular-nums transition-[bottom] duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none sm:text-[15px] ${
                     b.held === 0 ? soft : "text-ink"
                   }`}
@@ -97,12 +120,13 @@ export function CoinRun({
         <div className="flex gap-[4px] pt-[8px] sm:gap-[8px]">
           {run.map((b) => (
             <div key={b.n} className="flex min-w-0 flex-1 flex-col items-center gap-[6px]">
+              {explain ? <span className="text-[14px] leading-[1] font-bold text-ink tabular-nums sm:text-[17px]">{b.held}</span> : null}
               <span
                 className={`grid h-[22px] w-full place-items-center rounded-[3px] border border-dashed text-[11px] leading-[1] tabular-nums transition-opacity duration-300 sm:text-[12px] ${
                   b.dropped > 0 ? `${light ? "border-ink/45" : "border-white/50"} ${soft}` : "border-transparent opacity-0"
-                }`}
+                } ${explain ? "line-through" : ""}`}
               >
-                -{perBooking}
+                {explain ? `#${b.n - b.batches - 1}` : `-${perBooking}`}
               </span>
               <span className={`text-[12px] tabular-nums sm:text-[13px] ${soft}`}>{b.n}</span>
             </div>
@@ -114,7 +138,7 @@ export function CoinRun({
 }
 
 /** What the marks mean. */
-export function RunKey({ items, light = false }: { items: readonly { mark: "held" | "enough" | "gone" | "line"; text: string }[]; light?: boolean }) {
+export function RunKey({ items, light = false }: { items: readonly { mark: "held" | "enough" | "gone" | "line" | "missing"; text: string }[]; light?: boolean }) {
   return (
     <ul className={`flex flex-wrap gap-x-[20px] gap-y-[8px] text-[13px] ${light ? "text-ink-body" : "text-white/75"}`}>
       {items.map((i) => (
@@ -124,7 +148,7 @@ export function RunKey({ items, light = false }: { items: readonly { mark: "held
             className={
               i.mark === "line"
                 ? `h-[2px] w-[18px] ${light ? "bg-ink" : "bg-accent-lime"}`
-                : `size-[12px] rounded-[3px] ${i.mark === "enough" ? "bg-accent-lime" : i.mark === "held" ? "bg-[#8b8f98]" : `border border-dashed ${light ? "border-ink/50" : "border-white/60"}`}`
+                : `size-[12px] rounded-[3px] ${i.mark === "enough" ? "bg-accent-lime" : i.mark === "missing" ? "bg-accent-lime/50" : i.mark === "held" ? "bg-[#8b8f98]" : `border border-dashed ${light ? "border-ink/50" : "border-white/60"}`}`
             }
           />
           {i.text}
