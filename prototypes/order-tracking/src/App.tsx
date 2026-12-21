@@ -951,7 +951,7 @@ function CallUs() {
   return (
     <a className="call-us" href="tel:+918069856101">
       <span className="call-us__icon">
-        <img src={img("56d40da9bb591056.svg")} alt="" width="16" height="16" />
+        <img src={img("phone-red.svg")} alt="" width="16" height="16" />
       </span>
       Call Us
     </a>

@@ -301,6 +301,10 @@ export const orderTracking = {
     unit: "days in Goa",
     body: "Before designing anything, my manager and I spent a week at our Goa head office. I sat with customer support to hear why people ask, talked to operations and the other stakeholders about what we really know about a parcel, and designed there, with them in the room.",
     scene: "A week on site in Goa",
+    image: {
+      src: "/assets/work/tracking/goa-team.webp",
+      alt: "Four of us in a meeting room by the sea: one sketching ideas on a whiteboard, three at a table with laptops",
+    },
     who: ["Customer support", "Operations", "Stakeholders", "Designed on site"],
   },
 
@@ -391,6 +395,28 @@ export const orderTracking = {
   },
 
 
+
+  /** The same order at the same stage, on the old screen (Figma: C2C - Direct - Final Designs) and the new one. */
+  beforeAfter: {
+    title: "Before and after",
+    body: "The same order, waiting for pickup, on the old screen and the new one.",
+    sides: [
+      {
+        label: "Before",
+        src: "/assets/work/tracking/screens/before.webp",
+        h: 1556,
+        alt: "The old order screen: a date, a status list and a help ticket",
+        points: ["A date and a status, nothing else", "No map, so no way to see where the parcel is", "Help means opening a ticket"],
+      },
+      {
+        label: "After",
+        src: "/assets/work/tracking/screens/after.webp",
+        h: 1571,
+        alt: "The new order screen: the route on a map, the pickup date in a card, and a timeline",
+        points: ["The route on a map, with hubs and expected dates", "The date up front, in its own card", "Every step with a time, and what happens next"],
+      },
+    ],
+  },
 
   /** From the user's Figma Make prototype write-up (shipment-tracking-prototype.md). */
   prototype: {

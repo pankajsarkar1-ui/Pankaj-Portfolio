@@ -2140,6 +2140,8 @@
 .summary__status-block {
   display: flex;
   flex-direction: column;
+  /* the top area aligns left; this row spans it so Call Us sits at the right edge */
+  align-self: stretch;
 }
 
 .summary__label-row {

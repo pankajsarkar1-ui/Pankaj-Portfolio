@@ -11,7 +11,7 @@ import { ParcelArt, TicketsArt } from "@/components/case/GoalArt";
 import { PrototypePlayer } from "@/components/case/PrototypePlayer";
 import { KnowledgeGap } from "@/components/case/KnowledgeGap";
 import { PlatformShots } from "@/components/case/PlatformShots";
-import { ScenePlaceholder, ShotPlaceholder } from "@/components/case/Placeholders";
+import { ShotPlaceholder } from "@/components/case/Placeholders";
 import { StoryTrack } from "@/components/case/StoryTrack";
 import { TrackingStates } from "@/components/case/TrackingStates";
 import { TicketTrend } from "@/components/case/TicketTrend";
@@ -358,7 +358,7 @@ export default function OrderTrackingPage() {
 
               <ul className="grid gap-[16px] sm:gap-[20px] lg:grid-cols-2">
                 {[
-                  { n: 1, g: c.goals.business, tone: "bg-beyond-surface", art: <TicketsArt bg="#f6f6f6" /> },
+                  { n: 1, g: c.goals.business, tone: "bg-beyond-surface", art: <TicketsArt /> },
                   { n: 2, g: c.goals.human, tone: "bg-accent-soft", art: <ParcelArt things={c.goals.human.things} /> },
                 ].map(({ n, g, tone, art }) => (
                   <li key={n} className={`flex flex-col overflow-hidden rounded-[var(--radius-tile)] ${tone}`}>
@@ -396,28 +396,36 @@ export default function OrderTrackingPage() {
             {/* ── research ──────────────────────────────────── */}
             <section id="research" className="flex scroll-mt-[96px] flex-col gap-[16px] sm:gap-[20px]">
               {/* it started on site: a week in Goa with the people who live with tracking */}
-              <Band tone="blue">
-                <div className="grid gap-[24px] lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:items-center lg:gap-[64px]">
+              <Band tone="plain" className="bg-wash ring-1 ring-[#e6edf7]">
+                <div className="grid gap-[24px] lg:grid-cols-[minmax(0,580px)_minmax(0,1fr)] lg:items-center lg:gap-[56px]">
                   <div className="flex flex-col gap-[20px] sm:gap-[24px]">
-                    <h3 className="font-display text-[32px] leading-[1] font-bold tracking-[-0.03em] text-white sm:text-[56px]">
-                      <span className="text-accent-lime">{c.execution.figure}</span> {c.execution.unit}
-                    </h3>
-                    <ScenePlaceholder
-                      tone="dark"
-                      motif="team"
-                      label={c.execution.scene}
-                      className="aspect-[4/3] w-full"
-                    />
+                    {/* the team at work, on the same wash as the band; multiply lets it show through the drawing's pale ground */}
+                    <figure className="bg-wash relative w-full overflow-hidden rounded-[var(--radius-tile)] border-[2.4px] border-white">
+                      <Image
+                        src={c.execution.image.src}
+                        alt={c.execution.image.alt}
+                        width={1672}
+                        height={941}
+                        sizes="(max-width: 1024px) 92vw, 580px"
+                        className="block h-auto w-full mix-blend-multiply"
+                      />
+                      <figcaption className="absolute bottom-[10px] left-[10px] rounded-full bg-white/85 px-[12px] py-[6px] text-[12px] font-semibold text-ink backdrop-blur-sm sm:text-[13px]">
+                        {c.execution.scene}
+                      </figcaption>
+                    </figure>
                   </div>
-                  <div className="flex flex-col gap-[20px]">
-                    <p className="max-w-[56ch] text-[16px] leading-[1.6] text-white sm:text-[18px]">
+                  <div className="flex flex-col gap-[20px] max-lg:order-first">
+                    <h3 className="font-display text-[32px] leading-[1] font-bold tracking-[-0.03em] text-ink sm:text-[56px]">
+                      <span className="text-accent">{c.execution.figure}</span> {c.execution.unit}
+                    </h3>
+                    <p className="max-w-[56ch] text-[16px] leading-[1.6] text-ink-body sm:text-[18px]">
                       {c.execution.body}
                     </p>
                     <ul className="flex flex-wrap gap-[10px]">
                       {c.execution.who.map((w) => (
                         <li
                           key={w}
-                          className="rounded-full border border-white/30 px-[15px] py-[8px] text-[13px] font-medium text-white sm:text-[13px]"
+                          className="rounded-full border border-ink/15 bg-white/60 px-[15px] py-[8px] text-[13px] font-medium text-ink sm:text-[13px]"
                         >
                           {w}
                         </li>
@@ -745,6 +753,44 @@ export default function OrderTrackingPage() {
                   </div>
                 </article>
               ))}
+            </section>
+
+            {/* ── before and after: the old screen beside the new one ── */}
+            <section className="flex flex-col gap-[28px] rounded-[var(--radius-card)] bg-white p-[24px] ring-1 ring-shell-border sm:gap-[40px] sm:p-[56px]">
+              <div className="flex flex-col gap-[14px]">
+                <Heading>{c.beforeAfter.title}</Heading>
+                <p className="max-w-[56ch] text-[16px] leading-[1.6] text-ink-body sm:text-[18px]">{c.beforeAfter.body}</p>
+              </div>
+              <ul className="grid gap-[48px] sm:grid-cols-2 sm:gap-[32px] lg:gap-[64px]">
+                {c.beforeAfter.sides.map((side, i) => (
+                  <li key={side.label} className="flex flex-col items-center gap-[24px]">
+                    <span
+                      className={`rounded-full px-[14px] py-[6px] text-[13px] font-bold tracking-[0.06em] uppercase ${
+                        i ? "bg-ink text-white" : "bg-ink/[0.07] text-ink-body"
+                      }`}
+                    >
+                      {side.label}
+                    </span>
+                    {/* a slim bezel like the prototype's; the inner corners stay tight so the baked-in status bar isn't clipped */}
+                    <div className="w-[min(280px,78vw)] overflow-hidden rounded-[24px] border-[6px] border-ink bg-white shadow-[0_30px_60px_-30px_rgba(0,0,0,0.45)]">
+                      <Image src={side.src} alt={side.alt} width={720} height={side.h} sizes="280px" quality={90} className="block h-auto w-full" />
+                    </div>
+                    <ul className="flex w-full max-w-[320px] flex-col gap-[10px]">
+                      {side.points.map((pt) => (
+                        <li key={pt} className="flex items-start gap-[10px] text-[15px] leading-[1.5] text-ink-body sm:text-[16px]">
+                          <span
+                            aria-hidden
+                            className={`mt-[2px] grid size-[20px] shrink-0 place-items-center rounded-full ${i ? "bg-ink text-white" : "bg-ink/[0.07] text-ink-body"}`}
+                          >
+                            <Icon name={i ? "check" : "cross"} className="size-[12px]" />
+                          </span>
+                          {pt}
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
             </section>
 
             {/* ── the prototype ─────────────────────────────── */}
