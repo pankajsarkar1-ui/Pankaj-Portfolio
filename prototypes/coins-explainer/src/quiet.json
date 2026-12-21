@@ -1,0 +1,12 @@
+{
+ "ship": 0.9,
+ "leave": 0.8,
+ "ask": 1.15,
+ "built": 0.75,
+ "earn": 1.05,
+ "spend": 0.95,
+ "hexagon": 1.1,
+ "result": 1.0,
+ "end": 1.1,
+ "tail": 1.7
+}

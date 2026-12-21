@@ -1,6 +1,6 @@
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { end, type Line, START, words } from "./cues";
-import { GOLD, t, WHITE } from "./kit";
+import { AMBER, INK, t } from "./kit";
 
 /** A spoken line, burned in: each word lights up as it is said. Words in *asterisks* turn gold. */
 export const Caption = ({ line }: { line: Line }) => {
@@ -36,7 +36,7 @@ export const Caption = ({ line }: { line: Line }) => {
         {words(line).map((word, i) => {
           const said = START[line] + word.from * 30;
           return (
-            <span key={i} style={{ color: word.text.includes("*") ? GOLD : WHITE, opacity: t(frame, said - 2, said + 3, 0.3, 1) }}>
+            <span key={i} style={{ color: word.text.includes("*") ? AMBER : INK, opacity: t(frame, said - 2, said + 3, 0.28, 1) }}>
               {word.text.replaceAll("*", "")}{" "}
             </span>
           );

@@ -19,22 +19,18 @@ SENTENCE_GAP, RMS = 0.30, 0.14
 
 # Words in *asterisks* are gold in the caption. SAY is how a written word is spoken.
 LINES = {
-    "shop": "Every week, a small shop books a truck with us. ₹300 a trip.",
-    "rival": "A rival app gave *coins* on every trip. We gave nothing.",
-    "leave": "So our regulars began booking there.",
-    "check": "Should we copy its coins? First, we checked if they work.",
-    "earn": "A ₹300 trip earns 6 coins. You need 25 to spend any.",
-    "short": "By its fifth booking, the shop holds 24. *One* *coin* *short.*",
-    "expire": "Then the oldest coins expire. 24 again. And again.",
-    "change": "So we changed *two* *numbers.* 3 coins per ₹100, and only 10 to spend.",
-    "fixed": "Now the same shop can spend by its *third* *booking.*",
-    "toggle": "At checkout, one *toggle* turns coins into money off.",
-    "hexagon": "Why a *hexagon?* We move boxes, and that's the outline of a box.",
+    "ship": "Small businesses ship with us every week.",
+    "leave": "But many book once, and don't come back.",
+    "ask": "So how do we get them to ship with us *more,* and *stay?*",
+    "built": "We built *Delhivery* *Coins.*",
+    "earn": "Every booking earns *coins.*",
+    "spend": "Coins turn into *money* *off* the next booking.",
+    "hexagon": "Why a *hexagon?* It's the outline of a *box.*",
     "result": "So far, *1.1* *million* coins have been spent.",
     "end": "Delhivery Coins. Loyalty that gets redeemed, not just earned.",
 }
-SAY = {"₹300": "three hundred rupee", "₹100": "hundred rupees", "1.1": "one point one", "24": "twenty four", "25": "twenty five", "10": "ten", "3": "three", "6": "six"}
-SAY_IN = {("shop", "₹300"): "three hundred rupees"}
+SAY = {"1.1": "one point one"}
+SAY_IN = {}
 PHONEMES = {"Delhivery": "dˈɛlivəɹi"}
 
 kokoro = Kokoro(str(MODEL / "kokoro-v1.0.onnx"), str(MODEL / "voices-v1.0.bin"))

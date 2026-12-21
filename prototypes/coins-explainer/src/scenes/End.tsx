@@ -1,26 +1,24 @@
 import { useCurrentFrame } from "remotion";
-import { CUT, on, START } from "../cues";
-import { Canvas, Coin, GOLD, hex, Label, SOFT, spring, t } from "../kit";
+import { CUT, on } from "../cues";
+import { Coin, GOLD, Label, mix, MUTED, spring, t } from "../kit";
 import { layout } from "../layout";
 
-/** The spent coins become one, and the film signs off. */
+/** The coin, the name and the line. */
 export const EndScene = ({ tall }: { tall: boolean }) => {
   const frame = useCurrentFrame();
-  const { W, H, end } = layout(tall);
-  const { x, y, size } = end;
-  const meet = CUT.end + 16;
-  const ring = t(frame, meet + 6, meet + 30);
-  const tag = on("end", "Loyalty") - 4;
+  const { end } = layout(tall);
+  const at = CUT.end + 2;
+  const p = spring(frame, at, 0.5, 0.62);
+  const ring = t(frame, at + 4, at + 26);
+  const line = on("end", "Loyalty");
   return (
     <>
-      <Canvas w={W} h={H}>
-        <path d={hex(x, y, size * (0.5 + ring * 0.28))} fill="none" stroke={GOLD} strokeWidth={6 * (1 - ring)} opacity={ring > 0 ? 1 - ring : 0} />
-      </Canvas>
-      <Coin x={x} y={y} size={size * (0.7 + 0.3 * spring(frame, meet, 0.5, 0.55))} opacity={t(frame, meet, meet + 5)} turn={t(frame, meet, meet + 30, 1.5, 0)} />
-      <Label x={x} y={y + 270 + t(frame, START.end - 4, START.end + 14, 40, 0)} size={tall ? 112 : 120} weight={700} opacity={t(frame, START.end - 4, START.end + 8)} width={1000}>
-        Delhivery Coins
+      <div style={{ position: "absolute", left: end.x - end.size / 2, top: end.y - end.size / 2, width: end.size, height: end.size, borderRadius: 999, border: `5px solid ${GOLD.deep}`, opacity: ring > 0 ? 1 - ring : 0, scale: String(1 + ring * 0.5) }} />
+      <Coin x={end.x} y={end.y} size={end.size * mix(0.7, 1, p)} opacity={Math.min(1, p * 1.6)} />
+      <Label x={end.x} y={end.y + end.size / 2 + 90} size={tall ? 92 : 96} weight={800} opacity={t(frame, at + 8, at + 18)}>
+        <span style={{ display: "inline-block", translate: `0 ${t(frame, at + 8, at + 22, 24, 0)}px` }}>Delhivery Coins</span>
       </Label>
-      <Label x={x} y={y + (tall ? 400 : 374) + t(frame, tag, tag + 14, 18, 0)} size={46} color={SOFT} opacity={t(frame, tag, tag + 12)} width={tall ? 760 : 1200}>
+      <Label x={end.x} y={end.y + end.size / 2 + (tall ? 190 : 180)} size={tall ? 44 : 42} weight={500} color={MUTED} width={tall ? 900 : 1200} opacity={t(frame, line - 4, line + 8)}>
         Loyalty that gets redeemed, not just earned.
       </Label>
     </>

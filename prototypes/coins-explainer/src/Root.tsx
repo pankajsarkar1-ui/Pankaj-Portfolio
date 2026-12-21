@@ -3,9 +3,9 @@ import { end, LAST } from "./cues";
 import "./fonts";
 import { Film } from "./Film";
 
-/** "One coin short": the moment that tells the problem on its own. */
+/** The coin in the loop, between the shop and the truck: problem and answer in one frame. */
 const Poster = ({ tall }: { tall: boolean }) => (
-  <Freeze frame={end("short") + 4}>
+  <Freeze frame={end("built") + 6}>
     <Film tall={tall} />
   </Freeze>
 );

@@ -28,7 +28,7 @@ export const delhiveryCoins = {
   ],
 
   /**
-   * One shipper runs through the whole page, its charts and the film: a ₹300
+   * One shipper runs through the page and its charts: a ₹300
    * trip every week, which is our average Local business shipper (4.39 orders a
    * month). The charts work everything out from these numbers.
    */
@@ -45,20 +45,16 @@ export const delhiveryCoins = {
     lede: "Small businesses book a bike or a truck with us every week. A rival app gave them coins on every booking. We gave them nothing for coming back.",
     /** Made with Remotion; source in prototypes/coins-explainer. */
     film: {
-      title: "The story in one minute",
+      title: "The story in 30 seconds",
       wide: { src: `${V}/coins-explainer-wide.mp4`, poster: `${A}/explainer-wide.jpg` },
       tall: { src: `${V}/coins-explainer-tall.mp4`, poster: `${A}/explainer-tall.jpg` },
       /** The voice-over, word for word, for anyone who can't watch or hear it. */
       script: [
-        "Every week, a small shop books a truck with us. ₹300 a trip.",
-        "A rival app gave coins on every trip. We gave nothing. So our regulars began booking there.",
-        "Should we copy its coins? First, we checked if they work.",
-        "A ₹300 trip earns 6 coins. You need 25 to spend any. By its fifth booking, the shop holds 24. One coin short.",
-        "Then the oldest coins expire. 24 again. And again.",
-        "So we changed two numbers. 3 coins per ₹100, and only 10 to spend. Now the same shop can spend by its third booking.",
-        "At checkout, one toggle turns coins into money off.",
-        "Why a hexagon? We move boxes, and that's the outline of a box.",
-        "So far, 1.1 million coins have been spent: 38% of all coins earned.",
+        "Small businesses ship with us every week. But many book once, and don't come back.",
+        "So how do we get them to ship with us more, and stay?",
+        "We built Delhivery Coins. Every booking earns coins. Coins turn into money off the next booking.",
+        "Why a hexagon? It's the outline of a box.",
+        "So far, 1.1 million coins have been spent.",
         "Delhivery Coins. Loyalty that gets redeemed, not just earned.",
       ],
     },

@@ -128,7 +128,7 @@ export function FilmPlayer({ title, wide, tall, script }: { title: string; wide:
           <button
             type="button"
             onClick={listen}
-            className="absolute top-[12px] right-[12px] flex items-center gap-[8px] rounded-full bg-white py-[9px] pr-[16px] pl-[12px] text-[14px] font-bold text-ink shadow-[0_12px_32px_-12px_rgba(0,0,0,0.6)] transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-[0.97] sm:top-[20px] sm:right-[20px] sm:text-[15px]"
+            className="absolute top-[12px] right-[12px] flex items-center gap-[8px] rounded-full bg-ink py-[9px] pr-[16px] pl-[12px] text-[14px] font-bold text-white shadow-[0_12px_32px_-14px_rgba(18,25,38,0.55)] transition-transform duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink active:scale-[0.97] sm:top-[20px] sm:right-[20px] sm:text-[15px]"
           >
             <Icon name="sound" className="size-[20px]" />
             Play with sound
